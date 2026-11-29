@@ -1,0 +1,52 @@
+<Window
+	x:Class="AvalonDock.FrameWorklessMVVMTestApp.Dialogs.AboutWindow"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	Title="{Binding WindowTitle, Mode=OneWay}"
+	Width="560"
+	ResizeMode="NoResize"
+	ShowInTaskbar="False"
+	SizeToContent="Height"
+	UseLayoutRounding="True"
+	WindowStartupLocation="CenterOwner">
+	<!--
+		Strictly WPF / Windows OS system defaults: zero custom brushes, hex colors, border overrides,
+		or Font* attributes so OS font scaling and Windows High Contrast themes work natively.
+	-->
+	<Grid Margin="12">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="*" />
+			<RowDefinition Height="Auto" />
+		</Grid.RowDefinitions>
+
+		<TextBlock
+			x:Name="AboutTitleTextBlock"
+			Grid.Row="0"
+			Margin="0,0,0,8"
+			Text="{Binding AboutTitle, Mode=OneWay}"
+			TextWrapping="Wrap" />
+
+		<TextBox
+			x:Name="AboutBodyTextBox"
+			Grid.Row="1"
+			MaxHeight="380"
+			Margin="0,0,0,12"
+			Padding="8"
+			IsReadOnly="True"
+			Text="{Binding AboutText, Mode=OneWay}"
+			TextWrapping="Wrap"
+			VerticalScrollBarVisibility="Auto" />
+
+		<Button
+			x:Name="OkButton"
+			Grid.Row="2"
+			MinWidth="75"
+			Padding="12,3"
+			HorizontalAlignment="Right"
+			Click="OnOkClick"
+			Content="OK"
+			IsCancel="True"
+			IsDefault="True" />
+	</Grid>
+</Window>

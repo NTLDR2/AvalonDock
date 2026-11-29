@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net48</TargetFramework>
+		<UseWPF>true</UseWPF>
+		<RootNamespace>AvalonDock.FrameWorklessMVVMTestApp</RootNamespace>
+		<AssemblyName>FrameWorklessMVVMTestApp</AssemblyName>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Remove="Images\*.png" />
+		<Resource Include="Images\*.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Components\AvalonDock\AvalonDock.csproj" />
+		<ProjectReference Include="..\Components\AvalonDock.Serializer.Xml\AvalonDock.Serializer.Xml.csproj" />
+		<ProjectReference Include="..\Components\AvalonDock.Themes.Type1Legacy\AvalonDock.Themes.Type1Legacy.csproj" />
+		<ProjectReference Include="..\Components\AvalonDock.Themes.Type2Hybrid\AvalonDock.Themes.Type2Hybrid.csproj" />
+		<ProjectReference Include="..\Components\AvalonDock.Themes.Type3New\AvalonDock.Themes.Type3New.csproj" />
+	</ItemGroup>
+
+</Project>

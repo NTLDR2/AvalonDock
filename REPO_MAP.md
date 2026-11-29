@@ -40,7 +40,7 @@ AvalonDock-V5-NEW/
 │   ├── contributing.md                # Contributor workflow & quality gates (nav_order: 9)
 │   └── images/                        # AvalonDockCodeApp Dark/Light PNG screenshots
 ├── source/
-│   ├── AvalonDock.sln                 # Master Visual Studio solution (17 projects)
+│   ├── AvalonDock.sln                 # Master Visual Studio solution (16 projects; WinFormsTestApp deleted)
 │   ├── Directory.Build.props          # Centralized TFMs, VersionPrefix (5.1.0), analyzers, TreatWarningsAsErrors
 │   ├── .editorconfig                  # Code formatting & analyzer rules
 │   ├── Components/                    # 9 shipped Dirkster.AvalonDock* NuGet library & theme category projects
@@ -49,14 +49,13 @@ AvalonDock-V5-NEW/
 │   ├── AutomationTest/
 │   │   └── AvalonDockTest/            # NUnit unit/STA tests + FlaUI UI automation suite
 │   ├── AvalonDockCodeApp/             # Flagship v5 sample app (ToggleDockingManager + CommunityToolkit.Mvvm + Type3New)
-│   ├── MVVMTestApp/                   # Classic MVVM + XmlLayoutSerializer sample app
+│   ├── FrameWorklessMVVMTestApp/      # Pure-BCL frameworkless Mode-B MVVM + 18-theme + XmlLayoutSerializer sample (explicit frameworkless / edge-case use only)
 │   ├── TestApp/                       # Classic XAML code-behind sample app
 │   ├── MLibTest/                      # Multi-project MLib theming sample
 │   ├── CaliburnDockTestApp/           # Caliburn.Micro 6 + classic DockingManager (DocumentsSource vs TabControl) sync harness
 │   ├── ExperimentalTestApp/           # Caliburn.Micro 6 + classic DockingManager (DockLayout) reference sample
 │   ├── ThemeSuperTestApp/             # Caliburn.Micro 6 + classic DockingManager 18-theme visual debugger, 6-tool profiler/auditor & Antigravity XML AgentBridge
-│   ├── WinFormsTestApp/               # WindowsFormsHost interop sample
-│   └── AvalonDocPanelMemoryLeaks/     # Memory-leak regression harness
+│   └── AvalonDocPanelMemoryLeaks/     # Memory-leak regression harness (note: source/WinFormsTestApp was completely deleted — pure WPF net48 only)
 ├── AGENTS.md                          # Build, test, code-style, and commit instructions for AI agents
 ├── CONTRIBUTING.md                    # Root contributor guidelines
 ├── LICENSE                            # Open-source license packed into all 9 NuGet packages
@@ -167,13 +166,13 @@ All 3 theme category packages target `net48` exclusively with **zero external Nu
 | Path | Role & Key Details |
 |:---|:---|
 | `source/AvalonDockCodeApp/` | **Primary v5 Reference App.** Demonstrates `ToggleDockingManager`, `AvalonDock.Mvvm.CommunityToolkit`, toggle sidebars, detached windows, and `VS2026DarkTheme` / `VS2026LightTheme` (`Type3New`). Also serves as the target executable for the FlaUI ToggleDock UI automation suite. |
-| `source/MVVMTestApp/` | Classic MVVM sample demonstrating `DocumentsSource`, `AnchorablesSource`, `LayoutInitializer`, and `XmlLayoutSerializer`. |
+| `source/FrameWorklessMVVMTestApp/` | *(NTLDR2 Fork — Modernized & Renamed)* **100% Frameworkless Pure-BCL Mode-B Reference** (`net48`, zero NuGet packages): `DocumentsSource` + 2-tool `AnchorablesSource` (`FileStatsViewModel`, `RecentFilesToolViewModel`), 3-way lockstep sync (`Open Documents` active-blue `ListBox` ↔ `AvalonDock` tabs ↔ dynamic `0..N` `_Window` single-checkmark menu), `LayoutInitializer`, `ActiveDocumentConverter`, pure-WPF `DocumentCloseSynchronizer`, `DocumentActivationSynchronizer` & `AnchorableVisibilitySynchronizer`, `%LOCALAPPDATA%` `XmlLayoutSerializer` (`Save`/`Load`/`Reset`), and all 18 themes (`VS 2010` default). **Scope-gated:** for bold frameworkless engineers only, and consulted by AI agents **only** when explicitly instructed to go frameworkless or circumvent `Caliburn.Micro` for a unique feature or peculiar edge case. See its `README.md` and `AGENTS.md`. |
 | `source/TestApp/` | Classic XAML-first `DockingManager` sample application. |
 | `source/ExperimentalTestApp/` | *(NTLDR2 Fork)* Reference sample: Caliburn.Micro 6.0.15-beta (`SimpleContainer`, conductor, actions, `IEventAggregator`) hosting the classic `DockingManager` through `DockLayout` + `IDockLayoutService`. Sample-internal `IDockable`/`IToolbox` boilerplate (`Boilerplate/`) and WPF glue (`Docking/`). Targets `net48`, in `AvalonDock.sln`. See its `README.md`. |
 | `source/ThemeSuperTestApp/` | *(NTLDR2 Fork)* Caliburn.Micro 6.0.15-beta + classic `DockingManager` (`DockLayout` + `IDockLayoutService`) **18-theme visual debugger, 6-tool profiler/auditor, dual-mode WPF/Win32 DWM screenshot stitcher, and Antigravity XML `AgentBridge`** (`F12` snapshot push + 16-verb `inbox/` -> `outbox/` command loop, paired with `.agents/skills/theme-super-test-bridge/SKILL.md`). Targets `net48` with zero `System.Text.Json`, in `AvalonDock.sln`. See its `README.md`. |
 | `source/CaliburnDockTestApp/` | *(NTLDR2 Fork — Modernized)* Side-by-side Caliburn.Micro 6.0.15-beta (`SimpleContainer`, pure `x:Name` conventions, `DocumentCloseBehavior`, system-default async `ConfirmCloseView`) diagnostic harness comparing `DockingManager.DocumentsSource` against WPF `TabControl.ItemsSource` (`cal:View.Context="TabControl"` isolation). Targets `net48` with zero `System.Text.Json`, in `AvalonDock.sln`. See its `README.md`. |
-| `source/MLibTest/`, `source/WinFormsTestApp/`, `source/AvalonDocPanelMemoryLeaks/` | Specialized test harnesses for MLib theming, WinForms `WindowsFormsHost` interop, and memory-leak regression checks. |
-| `source/AutomationTest/AvalonDockTest/` | Automated test suite (`net48`):<br>• **Unit & STA Tests (`Category!=FlaUI`):** Layout tree manipulation, XML serialization & `LayoutDtoMapper` round-trips, `LayoutSyncBridge`, MVVM/DI, theme & parser verification (`VsJsonThemeParserTests`, `VsThemeParserTests`, `VsThemeToggleDockingManagerTests`), `CaliburnDockTestApp` synchronization & async close verification (`CaliburnDockTestAppTests`), `ThemeSuperTestApp` diagnostics & XML bridge verification (`ThemeSuperTestAppDiagnosticsTests`, `ThemeSuperTestAppAgentBridgeTests`), and memory/unload tests.<br>• **FlaUI UI Tests (`FlaUI/`, `Category=FlaUI`):** End-to-end Windows UI Automation driving real WPF windows (`TestApp` and `AvalonDockCodeApp`). |
+| `source/MLibTest/`, `source/AvalonDocPanelMemoryLeaks/` | Specialized test harnesses for MLib theming and memory-leak regression checks. *(Note: `source/WinFormsTestApp` was **completely deleted** in the NTLDR2 fork — this repository is strictly pure WPF `net48` with zero WinForms samples.)* |
+| `source/AutomationTest/AvalonDockTest/` | Automated test suite (`net48`):<br>• **Unit & STA Tests (`Category!=FlaUI`):** Layout tree manipulation, XML serialization & `LayoutDtoMapper` round-trips, `LayoutSyncBridge`, MVVM/DI, theme & parser verification (`VsJsonThemeParserTests`, `VsThemeParserTests`, `VsThemeToggleDockingManagerTests`), `CaliburnDockTestApp` synchronization & async close verification (`CaliburnDockTestAppTests`), `FrameWorklessMVVMTestApp` pure-BCL ViewModel & STA lifecycle verification (`FrameWorklessMVVMTestAppTests`), `ThemeSuperTestApp` diagnostics & XML bridge verification (`ThemeSuperTestAppDiagnosticsTests`, `ThemeSuperTestAppAgentBridgeTests`), and memory/unload tests.<br>• **FlaUI UI Tests (`FlaUI/`, `Category=FlaUI`):** End-to-end Windows UI Automation driving real WPF windows (`TestApp` and `AvalonDockCodeApp`). |
 
 ---
 
@@ -225,5 +224,5 @@ dotnet test source/AvalonDock.sln --configuration Release --no-restore --filter 
 | Add a serialized layout property (XML & DTOs) | `Components/AvalonDock.Core/Serialization/Dto/*.cs`, `Components/AvalonDock/Serialization/LayoutDtoMapper.cs`, `Components/AvalonDock.Serializer.Xml/` | `guides/serialization.md`, `tutorials/layout-persistence.md` |
 | Modify drag-drop docking targets or `Ctrl+Tab` navigator | `Components/AvalonDock/Controls/OverlayWindow.cs`, `*DropTarget.cs`, `DragService.cs`, `NavigatorWindow.cs`, `Components/AvalonDock.Core/Controls/Overlay*.cs` | `concepts/floating-windows.md`, `api-reference/controls.md` |
 | Add, debug, profile, or fix a theme or brush key | `Components/AvalonDock/Themes/*.cs`, `Components/AvalonDock.Themes.*`, `Components/THEMES.md`, `Components/THEMES-ANALYSIS-AND-BEST-PRACTICES.md`, `ThemeSuperTestApp/` | `themes/index.md`, `themes/vs.md`, `themes/vs2013.md`, `guides/theming.md`, `guides/custom-themes.md`, `.agents/skills/theme-super-test-bridge/SKILL.md` |
-| Add unit tests or FlaUI UI automation tests | `AutomationTest/AvalonDockTest/*.cs` (`VsJsonThemeParserTests.cs`, `VsThemeParserTests.cs`, `VsThemeToggleDockingManagerTests.cs`, `ThemeSuperTestAppDiagnosticsTests.cs`, `ThemeSuperTestAppAgentBridgeTests.cs`), `AutomationTest/AvalonDockTest/FlaUI/*.cs` | `getting-started/building-from-source.md`, `contributing.md` |
+| Add unit tests or FlaUI UI automation tests | `AutomationTest/AvalonDockTest/*.cs` (`VsJsonThemeParserTests.cs`, `VsThemeParserTests.cs`, `VsThemeToggleDockingManagerTests.cs`, `CaliburnDockTestAppTests.cs`, `FrameWorklessMVVMTestAppTests.cs`, `ThemeSuperTestAppDiagnosticsTests.cs`, `ThemeSuperTestAppAgentBridgeTests.cs`), `AutomationTest/AvalonDockTest/FlaUI/*.cs` | `getting-started/building-from-source.md`, `contributing.md` |
 | Host AvalonDock in a Caliburn.Micro app, or implement the optional `AvalonDock.Mvvm.CaliburnMicro` | `ExperimentalTestApp/` (`Boilerplate/`, `Docking/`, `README.md`), `ThemeSuperTestApp/`, `Components/AvalonDock.Mvvm.CommunityToolkit/*.cs`, `Components/AvalonDock.Mvvm/*.cs` | `documentation/guides/caliburn-micro.md`, root `ROADMAP.md` + AI-ready Caliburn.Micro internals repo (`https://github.com/NTLDR2/Caliburn.Micro`) |

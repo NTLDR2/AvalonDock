@@ -294,6 +294,9 @@ public class PanesStyleSelector : StyleSelector
 
 Applications that manage raw `ObservableCollection<T>` properties without `IDockLayoutService` can continue binding `DocumentsSource` and `AnchorablesSource` directly on `DockingManager`:
 
+{: .warning }
+**Going 100% FrameWorkless (`source/FrameWorklessMVVMTestApp`):** If you intentionally forgo `AvalonDock.Mvvm`, `CommunityToolkit.Mvvm`, and `Caliburn.Micro` altogether (strictly for bold engineers going frameworkless on raw `INotifyPropertyChanged` + `ICommand`, or when circumventing `Caliburn.Micro` for a low-level edge case), inspect `source/FrameWorklessMVVMTestApp/README.md` for the five required Mode-B synchronization seams: filtering `ActiveContent` (`ActiveDocumentConverter`), three-way active tab / `Open Documents` / dynamic `0..N` `_Window` single-checkmark menu sync (`DocumentActivationSynchronizer`), leaving `LayoutDocumentItem.CloseCommand` unset (`DocumentCloseSynchronizer`), setting `CanClose = false` on singleton tools, and syncing `ToolViewModel.IsVisible` in code (`AnchorableVisibilitySynchronizer`) rather than a local-value-shadowed `Visibility` style setter.
+
 ```csharp
 using AvalonDock.Mvvm;
 

@@ -13,7 +13,7 @@ In this tutorial you will add reliable XML layout persistence to an AvalonDock v
 {: .fs-6 .fw-300 }
 
 {: .tip }
-The patterns in this tutorial are modeled directly on the `AvalonDockCodeApp` (`ToggleDockingManager` + `IDockLayoutService`), `MVVMTestApp` (`DocumentsSource` + `AnchorablesSource`), and `TestApp` sample projects in `source/`.
+The patterns in this tutorial are modeled directly on the `AvalonDockCodeApp` (`ToggleDockingManager` + `IDockLayoutService`), `FrameWorklessMVVMTestApp` (`DocumentsSource` + `AnchorablesSource` pure-BCL reference), and `TestApp` sample projects in `source/`.
 
 ## Table of Contents
 {: .no_toc .text-delta }
@@ -368,7 +368,7 @@ public partial class DocumentViewModel : ObservableDockableBase
 ```
 
 {: .note }
-If you author custom ViewModels from scratch without `AvalonDock.Mvvm` (such as `PaneViewModel` in `source/MVVMTestApp`) and name your property `ContentId` instead of `Id`, bind `ContentId="{Binding Model.ContentId}"` in XAML and compare `t.ContentId == contentId` in `LayoutSerializationCallback`.
+If you author custom pure-BCL ViewModels from scratch without `AvalonDock.Mvvm` (such as `PaneViewModel` in `source/FrameWorklessMVVMTestApp`—reserved for engineers intentionally going frameworkless) and name your property `ContentId` instead of `Id`, bind `ContentId="{Binding Model.ContentId}"` in XAML and compare `t.ContentId == contentId` in `LayoutSerializationCallback` (see `source/FrameWorklessMVVMTestApp/Services/WpfLayoutPersistenceService.cs`).
 
 ### Step 2: Add Layout Hooks to `WorkspaceViewModel`
 
@@ -490,7 +490,10 @@ public partial class MainWindow : Window
                 return;
             }
 
-            args.Cancel = true;
+            // Leave args.Content == null so UnresolvedContentHandling.Remove drops stale entries cleanly
+            // without cancelling the entire layout restore (and reattach any unsaved in-memory buffers afterwards,
+            // as shown in source/FrameWorklessMVVMTestApp/Services/WpfLayoutPersistenceService.cs).
+            args.Content = null;
         };
 
         serializer.Deserialize(path);

@@ -199,7 +199,7 @@ The classic manager consumes only part of `IToolbox`. `DockLayoutService` groups
 | `ToolTipText` | Container style `ToolTip` binding. |
 
 {: .warning }
-A two-way `Visibility` binding in the `LayoutAnchorableItem` container style (the `MVVMTestApp` pattern) does not keep `IsOpen` in sync. `LayoutAnchorableItem` assigns `Visibility` as a local value **after** the container style is applied, which shadows the style binding. Sync `IsOpen` in code instead.
+A two-way `Visibility` binding in the `LayoutAnchorableItem` container style (a legacy pre-v5 anti-pattern; see `AnchorableVisibilitySynchronizer` in `source/FrameWorklessMVVMTestApp` when circumventing Caliburn.Micro) does not keep `IsOpen` in sync. `LayoutAnchorableItem` assigns `Visibility` as a local value **after** the container style is applied, which shadows the style binding. Sync `IsOpen` in code instead.
 
 ---
 

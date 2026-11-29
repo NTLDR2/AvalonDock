@@ -67,13 +67,12 @@ source/
 │   └── AvalonDock.Themes.Type3New/         # VsTheme Visual Studio 2015, 2022 & 2026 themes + .vstheme / JSON loader
 ├── AutomationTest/                         # NUnit unit tests & FlaUI UI automation tests
 ├── AvalonDockCodeApp/                      # v5 reference app (ToggleDockingManager + MVVM + DI)
-├── MVVMTestApp/                            # Classic MVVM sample (DocumentsSource / AnchorablesSource + XML)
+├── FrameWorklessMVVMTestApp/               # Pure-BCL frameworkless MVVM sample (DocumentsSource / AnchorablesSource + 18 themes + XML)
 ├── TestApp/                                # Classic code-behind showcase (themes, serialization, interop)
 ├── MLibTest/                               # MLib application theming integration demo
-├── CaliburnDockTestApp/                    # Upstream Caliburn.Micro 4 integration sample (standalone)
+├── CaliburnDockTestApp/                    # Caliburn.Micro 6 side-by-side DockingManager vs TabControl sync harness
 ├── ExperimentalTestApp/                    # Caliburn.Micro 6 + classic DockingManager (DockLayout) reference sample
 ├── ThemeSuperTestApp/                      # 18-theme visual debugger, 6-tool profiler/auditor & Antigravity XML AgentBridge
-├── WinFormsTestApp/                        # Windows Forms ElementHost interop demo
 └── AvalonDocPanelMemoryLeaks/              # Memory-leak regression harness (standalone)
 ```
 
