@@ -7,8 +7,17 @@ namespace AvalonDock.Themes.Type1Legacy.Controls
 	/// <summary>
 	/// Represents a border control that renders a curved spline edge.
 	/// </summary>
+	/// <remarks>
+	/// The spline geometry and the stroke pen are built once, frozen, and reused on every render pass. They are
+	/// rebuilt only when the render size or a property that shapes them changes.
+	/// </remarks>
 	public class AeroSplineBorder : Control
 	{
+		private Geometry _fillGeometry;
+		private Geometry _borderGeometry;
+		private Size _geometrySize;
+		private Pen _strokePen;
+
 		/// <summary>
 		/// Initializes a new instance of the <see cref="AeroSplineBorder"/> class.
 		/// </summary>
@@ -25,7 +34,7 @@ namespace AvalonDock.Themes.Type1Legacy.Controls
 				"Thickness",
 				typeof(double),
 				typeof(AeroSplineBorder),
-				new FrameworkPropertyMetadata((double)1.0, FrameworkPropertyMetadataOptions.AffectsRender));
+				new FrameworkPropertyMetadata((double)1.0, FrameworkPropertyMetadataOptions.AffectsRender, OnShapePropertyChanged));
 
 		/// <summary>
 		/// Gets or sets the Thickness property. This dependency property
@@ -65,7 +74,7 @@ namespace AvalonDock.Themes.Type1Legacy.Controls
 				"Stroke",
 				typeof(Brush),
 				typeof(AeroSplineBorder),
-				new FrameworkPropertyMetadata(Brushes.Black, FrameworkPropertyMetadataOptions.AffectsRender));
+				new FrameworkPropertyMetadata(Brushes.Black, FrameworkPropertyMetadataOptions.AffectsRender, OnStrokeChanged));
 
 		/// <summary>
 		/// Gets or sets the Stroke property. This dependency property
@@ -85,7 +94,7 @@ namespace AvalonDock.Themes.Type1Legacy.Controls
 				"BottomBorderMargin",
 				typeof(double),
 				typeof(AeroSplineBorder),
-				new FrameworkPropertyMetadata((double)0.0, FrameworkPropertyMetadataOptions.AffectsRender));
+				new FrameworkPropertyMetadata((double)0.0, FrameworkPropertyMetadataOptions.AffectsRender, OnShapePropertyChanged));
 
 		/// <summary>
 		/// Gets or sets the BottomBorderMargin property. This dependency property
@@ -103,35 +112,77 @@ namespace AvalonDock.Themes.Type1Legacy.Controls
 		/// <param name="drawingContext">The drawing context used to render the control.</param>
 		protected override void OnRender(DrawingContext drawingContext)
 		{
-			var pgFill = new PathGeometry();
-			var pfFill = new PathFigure() { IsFilled = true, IsClosed = true };
-			pfFill.StartPoint = new Point(ActualWidth, 0.0);
+			var size = new Size(ActualWidth, ActualHeight);
+			if (_fillGeometry == null || _geometrySize != size)
+			{
+				BuildGeometry(size);
+			}
 
-			var q1Fill = new QuadraticBezierSegment() { Point1 = new Point(ActualWidth * 2 / 3, 0.0), Point2 = new Point(ActualWidth / 2.0, ActualHeight / 2.0), IsStroked = false };
-			pfFill.Segments.Add(q1Fill);
-			var q2Fill = new QuadraticBezierSegment() { Point1 = new Point(ActualWidth / 3, ActualHeight), Point2 = new Point(0, ActualHeight), IsStroked = false };
-			pfFill.Segments.Add(q2Fill);
-
-			pfFill.Segments.Add(new LineSegment() { Point = new Point(ActualWidth, ActualHeight), IsStroked = false });
-
-			pgFill.Figures.Add(pfFill);
-
-			drawingContext.DrawGeometry(Fill, null, pgFill);
-
-			var pgBorder = new PathGeometry();
-			var pfBorder = new PathFigure() { IsFilled = false, IsClosed = false };
-			pfBorder.StartPoint = new Point(ActualWidth, Thickness / 2);
-
-			var q1Border = new QuadraticBezierSegment() { Point1 = new Point(ActualWidth * 2 / 3, 0.0), Point2 = new Point(ActualWidth / 2.0, ActualHeight / 2.0) };
-			pfBorder.Segments.Add(q1Border);
-			var q2Border = new QuadraticBezierSegment() { Point1 = new Point(ActualWidth / 3, ActualHeight), Point2 = new Point(0.0, ActualHeight - BottomBorderMargin) };
-			pfBorder.Segments.Add(q2Border);
-
-			pgBorder.Figures.Add(pfBorder);
-
-			drawingContext.DrawGeometry(null, new Pen(Stroke, Thickness), pgBorder);
+			drawingContext.DrawGeometry(Fill, null, _fillGeometry);
+			drawingContext.DrawGeometry(null, GetStrokePen(), _borderGeometry);
 
 			base.OnRender(drawingContext);
+		}
+
+		private static void OnShapePropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+		{
+			var border = (AeroSplineBorder)d;
+			border._fillGeometry = null;
+			border._borderGeometry = null;
+			if (e.Property == ThicknessProperty)
+			{
+				border._strokePen = null;
+			}
+		}
+
+		private static void OnStrokeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+		{
+			((AeroSplineBorder)d)._strokePen = null;
+		}
+
+		private void BuildGeometry(Size size)
+		{
+			var width = size.Width;
+			var height = size.Height;
+
+			var pfFill = new PathFigure() { IsFilled = true, IsClosed = true, StartPoint = new Point(width, 0.0) };
+			pfFill.Segments.Add(new QuadraticBezierSegment() { Point1 = new Point(width * 2 / 3, 0.0), Point2 = new Point(width / 2.0, height / 2.0), IsStroked = false });
+			pfFill.Segments.Add(new QuadraticBezierSegment() { Point1 = new Point(width / 3, height), Point2 = new Point(0, height), IsStroked = false });
+			pfFill.Segments.Add(new LineSegment() { Point = new Point(width, height), IsStroked = false });
+			var pgFill = new PathGeometry();
+			pgFill.Figures.Add(pfFill);
+			pgFill.Freeze();
+
+			var pfBorder = new PathFigure() { IsFilled = false, IsClosed = false, StartPoint = new Point(width, Thickness / 2) };
+			pfBorder.Segments.Add(new QuadraticBezierSegment() { Point1 = new Point(width * 2 / 3, 0.0), Point2 = new Point(width / 2.0, height / 2.0) });
+			pfBorder.Segments.Add(new QuadraticBezierSegment() { Point1 = new Point(width / 3, height), Point2 = new Point(0.0, height - BottomBorderMargin) });
+			var pgBorder = new PathGeometry();
+			pgBorder.Figures.Add(pfBorder);
+			pgBorder.Freeze();
+
+			_fillGeometry = pgFill;
+			_borderGeometry = pgBorder;
+			_geometrySize = size;
+		}
+
+		private Pen GetStrokePen()
+		{
+			if (_strokePen == null)
+			{
+				var stroke = Stroke;
+				var pen = new Pen(stroke, Thickness);
+
+				// Freezing a pen also freezes its brush. Only do that when the brush is already frozen
+				// (theme brushes are), so a mutable brush owned by someone else is never frozen here.
+				if (stroke == null || stroke.IsFrozen)
+				{
+					pen.Freeze();
+				}
+
+				_strokePen = pen;
+			}
+
+			return _strokePen;
 		}
 	}
 }

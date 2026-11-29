@@ -209,14 +209,14 @@ namespace AvalonDock.Controls
 						targetScreenRect.Offset(-overlayWindow.Left, -overlayWindow.Top);
 						targetScreenRect.Offset(0.0, targetScreenRect.Height - targetScreenRect.Height / 3.0);
 						targetScreenRect.Height /= 3.0;
-						return new RectangleGeometry(targetScreenRect);
+						return new RectangleGeometry(targetScreenRect).Frozen();
 					}
 
 				case DropTargetType.DocumentPaneDockAsAnchorableTop:
 					{
 						targetScreenRect.Offset(-overlayWindow.Left, -overlayWindow.Top);
 						targetScreenRect.Height /= 3.0;
-						return new RectangleGeometry(targetScreenRect);
+						return new RectangleGeometry(targetScreenRect).Frozen();
 					}
 
 				case DropTargetType.DocumentPaneDockAsAnchorableRight:
@@ -224,14 +224,14 @@ namespace AvalonDock.Controls
 						targetScreenRect.Offset(-overlayWindow.Left, -overlayWindow.Top);
 						targetScreenRect.Offset(targetScreenRect.Width - targetScreenRect.Width / 3.0, 0.0);
 						targetScreenRect.Width /= 3.0;
-						return new RectangleGeometry(targetScreenRect);
+						return new RectangleGeometry(targetScreenRect).Frozen();
 					}
 
 				case DropTargetType.DocumentPaneDockAsAnchorableLeft:
 					{
 						targetScreenRect.Offset(-overlayWindow.Left, -overlayWindow.Top);
 						targetScreenRect.Width /= 3.0;
-						return new RectangleGeometry(targetScreenRect);
+						return new RectangleGeometry(targetScreenRect).Frozen();
 					}
 			}
 

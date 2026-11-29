@@ -90,7 +90,7 @@ namespace AvalonDock.Controls
 						var targetScreenRect = TargetElement.GetScreenArea();
 						targetScreenRect.Offset(-overlayWindow.Left, -overlayWindow.Top);
 
-						return new RectangleGeometry(targetScreenRect);
+						return new RectangleGeometry(targetScreenRect).Frozen();
 					}
 			}
 

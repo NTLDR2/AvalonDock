@@ -17,7 +17,10 @@
 	xmlns:avalonDockConverters="clr-namespace:AvalonDock.Converters"
 	xmlns:avalonDockLayout="clr-namespace:AvalonDock.Layout"
 	xmlns:avalonDockProperties="clr-namespace:AvalonDock.Properties"
-	xmlns:shell="clr-namespace:Microsoft.Windows.Shell">
+	xmlns:shell="clr-namespace:Microsoft.Windows.Shell"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+	mc:Ignorable="po">
 
 	<!--  DocumentPaneControlStyle  -->
 	<Style x:Key="DocumentPaneControlStyle" TargetType="{x:Type avalonDockControls:LayoutDocumentPaneControl}">
@@ -1476,7 +1479,7 @@
 		Every theme dictionary redefines this key from its own auto hide tab text brush so that
 		the sidebar buttons and the "hidden panels" button match the rest of the theme.
 	-->
-	<SolidColorBrush x:Key="{x:Static avalonDockControls:ToggleDockButton.ForegroundBrushKey}" Color="#C5C5C5" />
+	<SolidColorBrush x:Key="{x:Static avalonDockControls:ToggleDockButton.ForegroundBrushKey}" Color="#C5C5C5" po:Freeze="True" />
 
 	<!--  ToggleDockButton - modern square borderless styling  -->
 	<Style x:Key="{x:Type avalonDockControls:ToggleDockButton}" TargetType="{x:Type avalonDockControls:ToggleDockButton}">

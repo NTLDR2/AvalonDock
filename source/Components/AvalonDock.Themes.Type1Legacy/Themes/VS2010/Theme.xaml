@@ -6,7 +6,10 @@
 	xmlns:avalonDockConverters="clr-namespace:AvalonDock.Converters;assembly=AvalonDock"
 	xmlns:avalonDockLayout="clr-namespace:AvalonDock.Layout;assembly=AvalonDock"
 	xmlns:avalonDockProperties="clr-namespace:AvalonDock.Properties;assembly=AvalonDock"
-	xmlns:shell="clr-namespace:Microsoft.Windows.Shell;assembly=AvalonDock">
+	xmlns:shell="clr-namespace:Microsoft.Windows.Shell;assembly=AvalonDock"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+	mc:Ignorable="po">
 
 	<ResourceDictionary.MergedDictionaries>
 		<ResourceDictionary Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Brushes.xaml" />
@@ -1580,19 +1583,19 @@
 			</Setter.Value>
 		</Setter>
 	</Style>
-	<LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemHoverFill" StartPoint="0,0" EndPoint="0,1">
+	<LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemHoverFill" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
 		<GradientStop Offset="0" Color="#FFF1FBFF" />
 		<GradientStop Offset="1" Color="#FFD5F1FE" />
 	</LinearGradientBrush>
-	<LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemSelectedFill" StartPoint="0,0" EndPoint="0,1">
+	<LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemSelectedFill" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
 		<GradientStop Offset="0" Color="#FFD9F4FF" />
 		<GradientStop Offset="1" Color="#FF9BDDFB" />
 	</LinearGradientBrush>
-	<LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemSelectedInactiveFill" StartPoint="0,0" EndPoint="0,1">
+	<LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemSelectedInactiveFill" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
 		<GradientStop Offset="0" Color="#FFEEEDED" />
 		<GradientStop Offset="1" Color="#FFDDDDDD" />
 	</LinearGradientBrush>
-	<LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemSelectedHoverFill" StartPoint="0,0" EndPoint="0,1">
+	<LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemSelectedHoverFill" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
 		<GradientStop Offset="0" Color="#FFEAF9FF" />
 		<GradientStop Offset="1" Color="#FFC9EDFD" />
 	</LinearGradientBrush>
@@ -1895,7 +1898,7 @@
 	</Style>
 
 	<!--  Toggle sidebar foreground, kept in sync with the theme's auto hide tab text  -->
-	<SolidColorBrush x:Key="{x:Static avalonDockControls:ToggleDockButton.ForegroundBrushKey}" Color="White" />
+	<SolidColorBrush x:Key="{x:Static avalonDockControls:ToggleDockButton.ForegroundBrushKey}" Color="White" po:Freeze="True" />
 
 	<!--  ToggleDockingManager: VS2010 theme ToggleDockButton style  -->
 	<Style x:Key="{x:Type avalonDockControls:ToggleDockButton}" TargetType="{x:Type avalonDockControls:ToggleDockButton}">

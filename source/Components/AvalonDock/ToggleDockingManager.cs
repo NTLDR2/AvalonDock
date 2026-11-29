@@ -43,6 +43,21 @@ public enum DockLayoutPriority
 public class ToggleDockingManager : DockingManager
 {
 	/// <summary>
+	/// Stroke of the pane-title minimize glyph. Shared by every pane title, so it is frozen once.
+	/// </summary>
+	private static readonly Brush MinimizeIconStrokeBrush = new SolidColorBrush(Color.FromRgb(0x55, 0x55, 0x55)).Frozen();
+
+	/// <summary>
+	/// Background of the separators between sidebar zones. Shared by every separator, so it is frozen once.
+	/// </summary>
+	private static readonly Brush SeparatorBrush = new SolidColorBrush(Color.FromRgb(0x99, 0x99, 0x99)).Frozen();
+
+	/// <summary>
+	/// Hover background of the hidden-panels button.
+	/// </summary>
+	private static readonly Brush HiddenPanelsButtonHoverBrush = new SolidColorBrush(Color.FromArgb(0x30, 0x80, 0x80, 0x80)).Frozen();
+
+	/// <summary>
 	/// The layout engine used for all layout tree operations.
 	/// </summary>
 	private readonly ToggleLayoutEngine _layoutEngine = new ToggleLayoutEngine();
@@ -978,7 +993,7 @@ public class ToggleDockingManager : DockingManager
 		return new System.Windows.Shapes.Path
 		{
 			Data = Geometry.Parse("M2,11 L11,11"),
-			Stroke = new SolidColorBrush(Color.FromRgb(0x55, 0x55, 0x55)),
+			Stroke = MinimizeIconStrokeBrush,
 			StrokeThickness = 1.5,
 			Width = 13, Height = 13,
 			Stretch = Stretch.None,
@@ -1393,7 +1408,7 @@ public class ToggleDockingManager : DockingManager
 		{
 			Height = 1,
 			Margin = new Thickness(4, 6, 4, 6),
-			Background = new SolidColorBrush(Color.FromRgb(0x99, 0x99, 0x99))
+			Background = SeparatorBrush
 		};
 	}
 
@@ -1728,7 +1743,7 @@ public class ToggleDockingManager : DockingManager
 
 		var hoverTrigger = new Trigger { Property = UIElement.IsMouseOverProperty, Value = true };
 		hoverTrigger.Setters.Add(
-			new Setter(Border.BackgroundProperty, new SolidColorBrush(Color.FromArgb(0x30, 0x80, 0x80, 0x80)), "Bd"));
+			new Setter(Border.BackgroundProperty, HiddenPanelsButtonHoverBrush, "Bd"));
 		template.Triggers.Add(hoverTrigger);
 
 		return template;

@@ -182,6 +182,28 @@ Clicking the OS title-bar close (`X`) button on a floating anchorable window now
 
 Pane insertion order for `DocumentPaneDockRight` / `DocumentPaneDockBottom` and bottom panel restacking were corrected in v5. Verify hardcoded index assumptions if you manipulate `LayoutPanel.Children` directly by index.
 
+### Built-in Theme Brushes and Geometries Are Frozen (**`NTLDR2 Fork v5.1.0`**)
+
+**Impact:** Low. It only affects code that fetches a built-in theme resource and then changes it.
+
+Every constant `Brush`, `Pen`, and icon `Geometry` in the 18 built-in themes is now frozen. That covers `po:Freeze="True"` in the `Type1Legacy` and `generic.xaml` dictionaries and the `Type2Hybrid`/`Type3New` icon geometries. The drawing resources that AvalonDock creates in code are frozen too. Frozen resources are immutable, so WPF no longer tracks every element that uses them, which saves CPU and memory.
+
+Changing a frozen resource throws `InvalidOperationException` ("Cannot set a property on object '…' because it is in a read-only state"):
+
+```csharp
+// Throws in v5.1.0 (NTLDR2 Fork): theme brushes are frozen.
+var brush = (SolidColorBrush)dockManager.FindResource("AvalonDock_Expression_BaseColor1");
+brush.Color = Colors.Red;
+```
+
+**Fix:** clone the resource and use or replace the copy. For theme-wide colour changes, override the key in your own dictionary or `DictionaryTheme` instead (see [Custom Themes]({{ site.baseurl }}{% link guides/custom-themes.md %})).
+
+```csharp
+var brush = ((SolidColorBrush)dockManager.FindResource("AvalonDock_Expression_BaseColor1")).Clone();
+brush.Color = Colors.Red;
+dockManager.Resources["AvalonDock_Expression_BaseColor1"] = brush;
+```
+
 ---
 
 ## 5. New Non-Breaking Features (`Upstream v5.0.0`)
@@ -218,3 +240,4 @@ Pane insertion order for `DocumentPaneDockRight` / `DocumentPaneDockBottom` and 
 | **Binary API** | `Suspend*SourceBinding` fields became properties | `Upstream v5.0.0` | Low | Recompile assemblies against v5 |
 | **Behavior** | Unresolved deserialized items default to `Remove` | `Upstream v5.0.0` | Low | Set `UnresolvedContentHandling.Hide` for lazy plugins |
 | **Behavior** | `ToolTip` excluded from serialized layout files | `Upstream v5.0.0` | Low | Set tooltips in views, styles, or view models |
+| **Themes** | Built-in theme brushes, pens, and icon geometries are frozen (immutable) | **`NTLDR2 Fork v5.1.0`** | Low | `Clone()` a theme resource before changing it, or override the key in your own dictionary |

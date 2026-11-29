@@ -285,7 +285,7 @@ namespace AvalonDock.Controls
 								height);
 						}
 
-						return new RectangleGeometry(targetScreenRect);
+						return new RectangleGeometry(targetScreenRect).Frozen();
 					}
 
 				case DropTargetType.AnchorablePaneDockInside:
@@ -295,7 +295,7 @@ namespace AvalonDock.Controls
 
 						if (_tabIndex == -1)
 						{
-							return new RectangleGeometry(targetScreenRect);
+							return new RectangleGeometry(targetScreenRect).Frozen();
 						}
 						else
 						{
@@ -315,7 +315,7 @@ namespace AvalonDock.Controls
 							pathFigure.IsFilled = true;
 							pathFigure.Freeze();
 
-							return new PathGeometry(new PathFigure[] { pathFigure });
+							return new PathGeometry(new PathFigure[] { pathFigure }).Frozen();
 						}
 					}
 			}

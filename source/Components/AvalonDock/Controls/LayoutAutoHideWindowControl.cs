@@ -258,7 +258,7 @@ namespace AvalonDock.Controls
 							var newTransformGroup = new TransformGroup();
 							newTransformGroup.Children.Add(transform);
 							newTransformGroup.Children.Add(new TranslateTransform(-origin.X, -origin.Y));
-							return newTransformGroup;
+							return newTransformGroup.Frozen();
 						}
 					}
 				}

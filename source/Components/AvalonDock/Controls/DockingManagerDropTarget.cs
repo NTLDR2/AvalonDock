@@ -217,7 +217,7 @@ namespace AvalonDock.Controls
 					width,
 					height);
 
-				return new RectangleGeometry(previewBoxRect);
+				return new RectangleGeometry(previewBoxRect).Frozen();
 			}
 
 			throw new InvalidOperationException();

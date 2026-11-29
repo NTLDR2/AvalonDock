@@ -429,7 +429,7 @@ namespace AvalonDock.Controls
 
 						if (_tabIndex == -1)
 						{
-							return new RectangleGeometry(targetScreenRect);
+							return new RectangleGeometry(targetScreenRect).Frozen();
 						}
 						else
 						{
@@ -448,7 +448,7 @@ namespace AvalonDock.Controls
 							pathFigure.IsClosed = true;
 							pathFigure.IsFilled = true;
 							pathFigure.Freeze();
-							return new PathGeometry(new PathFigure[] { pathFigure });
+							return new PathGeometry(new PathFigure[] { pathFigure }).Frozen();
 						}
 					}
 
@@ -476,7 +476,7 @@ namespace AvalonDock.Controls
 								height);
 						}
 
-						return new RectangleGeometry(targetScreenRect);
+						return new RectangleGeometry(targetScreenRect).Frozen();
 					}
 			}
 

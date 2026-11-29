@@ -375,10 +375,34 @@ namespace AvalonDock.Controls
 	/// </summary>
 	internal class ToggleDockDragOverlay : Window
 	{
+		// Shared, frozen drawing resources. OnRender runs on every mouse move during a drag, so
+		// these are created once and frozen: frozen Freezables need no change tracking, carry no
+		// per-consumer bookkeeping and are free-threaded (safe to share between STA dispatchers).
+		private static readonly Brush ZoneFillBrush = FreezableExtensions.Frozen(new SolidColorBrush(Color.FromArgb(0x30, 0x00, 0x7A, 0xCC)));
+		private static readonly Brush ZoneHoverFillBrush = FreezableExtensions.Frozen(new SolidColorBrush(Color.FromArgb(0x60, 0x00, 0x7A, 0xCC)));
+		private static readonly Pen ZoneBorderPen = FreezableExtensions.Frozen(new Pen(new SolidColorBrush(Color.FromArgb(0x80, 0x00, 0x7A, 0xCC)), 1.5));
+		private static readonly Brush BarZoneHighlightBrush = FreezableExtensions.Frozen(new SolidColorBrush(Color.FromArgb(0x20, 0x00, 0x7A, 0xCC)));
+		private static readonly Brush InsertionMarkerBrush = FreezableExtensions.Frozen(new SolidColorBrush(Color.FromArgb(0xCC, 0x00, 0x7A, 0xCC)));
+		private static readonly Pen InsertionLinePen = FreezableExtensions.Frozen(new Pen(InsertionMarkerBrush, 3)
+		{
+			DashCap = PenLineCap.Round,
+			StartLineCap = PenLineCap.Round,
+			EndLineCap = PenLineCap.Round,
+		});
+
+		private static readonly Brush LabelBrush = FreezableExtensions.Frozen(new SolidColorBrush(Color.FromArgb(0x66, 0x00, 0x7A, 0xCC)));
+		private static readonly Brush LabelHoverBrush = FreezableExtensions.Frozen(new SolidColorBrush(Color.FromArgb(0xCC, 0x00, 0x7A, 0xCC)));
+		private static readonly Pen GhostBorderPen = FreezableExtensions.Frozen(new Pen(new SolidColorBrush(Color.FromRgb(0x00, 0x7A, 0xCC)), 1));
+		private static readonly Typeface LabelTypeface = new Typeface("Segoe UI");
+
 		private readonly LayoutAnchorable _sourceAnchorable;
 		private readonly ToggleDockingManager _manager;
 		private readonly Window _ownerWindow;
 		private readonly List<DropZone> _dropZones = new List<DropZone>();
+
+		// Zone labels are laid out once per label and hover state instead of on every repaint.
+		private readonly Dictionary<string, FormattedText> _labelTextCache = new Dictionary<string, FormattedText>(StringComparer.Ordinal);
+		private readonly Dictionary<string, FormattedText> _hoveredLabelTextCache = new Dictionary<string, FormattedText>(StringComparer.Ordinal);
 
 		// Visual for the dragged button ghost
 		private readonly VisualBrush _ghostBrush;
@@ -754,11 +778,6 @@ namespace AvalonDock.Controls
 
 			var mousePos = Mouse.GetPosition(this);
 
-			var normalBrush = new SolidColorBrush(Color.FromArgb(0x30, 0x00, 0x7A, 0xCC));
-			var hoverBrush = new SolidColorBrush(Color.FromArgb(0x60, 0x00, 0x7A, 0xCC));
-			var borderPen = new Pen(new SolidColorBrush(Color.FromArgb(0x80, 0x00, 0x7A, 0xCC)), 1.5);
-			var labelTypeface = new Typeface("Segoe UI");
-
 			// Check bottom zones first for hover priority (same as drop)
 			int hoveredIndex = -1;
 			for (int i = _dropZones.Count - 1; i >= 0; i--)
@@ -782,29 +801,20 @@ namespace AvalonDock.Controls
 					if (isHovered)
 					{
 						// Light highlight on the zone
-						dc.DrawRoundedRectangle(
-							new SolidColorBrush(Color.FromArgb(0x20, 0x00, 0x7A, 0xCC)),
-							null, zone.Rect, 2, 2);
+						dc.DrawRoundedRectangle(BarZoneHighlightBrush, null, zone.Rect, 2, 2);
 
 						// Draw insertion line if available
 						if (zone.InsertionLineStart.HasValue && zone.InsertionLineEnd.HasValue)
 						{
-							var linePen = new Pen(new SolidColorBrush(Color.FromArgb(0xCC, 0x00, 0x7A, 0xCC)), 3)
-							{
-								DashCap = PenLineCap.Round,
-								StartLineCap = PenLineCap.Round,
-								EndLineCap = PenLineCap.Round
-							};
-							dc.DrawLine(linePen, zone.InsertionLineStart.Value, zone.InsertionLineEnd.Value);
+							dc.DrawLine(InsertionLinePen, zone.InsertionLineStart.Value, zone.InsertionLineEnd.Value);
 
 							// Draw small circles at each end
-							var circleBrush = new SolidColorBrush(Color.FromArgb(0xCC, 0x00, 0x7A, 0xCC));
-							dc.DrawEllipse(circleBrush, null, zone.InsertionLineStart.Value, 3, 3);
-							dc.DrawEllipse(circleBrush, null, zone.InsertionLineEnd.Value, 3, 3);
+							dc.DrawEllipse(InsertionMarkerBrush, null, zone.InsertionLineStart.Value, 3, 3);
+							dc.DrawEllipse(InsertionMarkerBrush, null, zone.InsertionLineEnd.Value, 3, 3);
 						}
 						else
 						{
-							dc.DrawRoundedRectangle(hoverBrush, borderPen, zone.Rect, 2, 2);
+							dc.DrawRoundedRectangle(ZoneHoverFillBrush, ZoneBorderPen, zone.Rect, 2, 2);
 						}
 					}
 				}
@@ -812,20 +822,12 @@ namespace AvalonDock.Controls
 				{
 					// Content area zones: always visible with label
 					dc.DrawRoundedRectangle(
-						isHovered ? hoverBrush : normalBrush,
-						borderPen,
+						isHovered ? ZoneHoverFillBrush : ZoneFillBrush,
+						ZoneBorderPen,
 						zone.Rect,
 						4, 4);
 
-					var formattedText = new FormattedText(
-						zone.Label,
-						System.Globalization.CultureInfo.CurrentCulture,
-						FlowDirection.LeftToRight,
-						labelTypeface,
-						14,
-						new SolidColorBrush(Color.FromArgb(isHovered ? (byte)0xCC : (byte)0x66, 0x00, 0x7A, 0xCC)),
-						1.0);
-
+					var formattedText = GetLabelText(zone.Label, isHovered);
 					var textX = zone.Rect.X + (zone.Rect.Width - formattedText.Width) / 2;
 					var textY = zone.Rect.Y + (zone.Rect.Height - formattedText.Height) / 2;
 					dc.DrawText(formattedText, new Point(textX, textY));
@@ -838,7 +840,32 @@ namespace AvalonDock.Controls
 				mousePos.Y - _ghostSize.Height / 2,
 				_ghostSize.Width,
 				_ghostSize.Height);
-			dc.DrawRectangle(_ghostBrush, new Pen(new SolidColorBrush(Color.FromRgb(0x00, 0x7A, 0xCC)), 1), ghostRect);
+			dc.DrawRectangle(_ghostBrush, GhostBorderPen, ghostRect);
+		}
+
+		/// <summary>
+		/// Returns the laid-out text for a zone label, creating it only on first use.
+		/// </summary>
+		/// <param name="label">The zone label.</param>
+		/// <param name="isHovered">Whether the zone is hovered, which selects the label brush.</param>
+		/// <returns>The cached formatted text.</returns>
+		private FormattedText GetLabelText(string label, bool isHovered)
+		{
+			var cache = isHovered ? _hoveredLabelTextCache : _labelTextCache;
+			if (!cache.TryGetValue(label, out var text))
+			{
+				text = new FormattedText(
+					label,
+					CultureInfo.CurrentCulture,
+					FlowDirection.LeftToRight,
+					LabelTypeface,
+					14,
+					isHovered ? LabelHoverBrush : LabelBrush,
+					1.0);
+				cache[label] = text;
+			}
+
+			return text;
 		}
 	}
 }

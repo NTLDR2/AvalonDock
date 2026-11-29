@@ -2,7 +2,10 @@
 	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 	xmlns:reskeys="clr-namespace:AvalonDock.Themes.Type3New.Themes"
-	xmlns:sys="clr-namespace:System;assembly=mscorlib">
+	xmlns:sys="clr-namespace:System;assembly=mscorlib"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+	mc:Ignorable="po">
 
 	<!--
 		This file contains the resource definitions for the docking button indicators
@@ -59,7 +62,7 @@
 						RenderTransformOrigin="0.5,0.5"
 						Stretch="Fill">
 						<Path.RenderTransform>
-							<RotateTransform Angle="270" />
+							<RotateTransform Angle="270" po:Freeze="True" />
 						</Path.RenderTransform>
 					</Path>
 
@@ -109,7 +112,7 @@
 						RenderTransformOrigin="0.5,0.5"
 						Stretch="Fill">
 						<Path.RenderTransform>
-							<RotateTransform Angle="90" />
+							<RotateTransform Angle="90" po:Freeze="True" />
 						</Path.RenderTransform>
 					</Path>
 				</Grid>
@@ -206,7 +209,7 @@
 						RenderTransformOrigin="0.5,0.5"
 						Stretch="Fill">
 						<Path.RenderTransform>
-							<RotateTransform Angle="180" />
+							<RotateTransform Angle="180" po:Freeze="True" />
 						</Path.RenderTransform>
 					</Path>
 				</Grid>
@@ -476,7 +479,7 @@
 					RenderTransformOrigin="0.5,0.5"
 					Stretch="Fill">
 					<Path.RenderTransform>
-						<RotateTransform Angle="90" />
+						<RotateTransform Angle="90" po:Freeze="True" />
 					</Path.RenderTransform>
 				</Path>
 			</Grid>
@@ -524,7 +527,7 @@
 					RenderTransformOrigin="0.5,0.5"
 					Stretch="Fill">
 					<Path.RenderTransform>
-						<RotateTransform Angle="180" />
+						<RotateTransform Angle="180" po:Freeze="True" />
 					</Path.RenderTransform>
 				</Path>
 			</Grid>
@@ -572,7 +575,7 @@
 					RenderTransformOrigin="0.5,0.5"
 					Stretch="Fill">
 					<Path.RenderTransform>
-						<RotateTransform Angle="270" />
+						<RotateTransform Angle="270" po:Freeze="True" />
 					</Path.RenderTransform>
 				</Path>
 			</Grid>

@@ -57,9 +57,9 @@ namespace AvalonDockTest
 
 			foreach (var value in dict.Values)
 			{
-				if (value is SolidColorBrush brush)
+				if (value is Freezable freezable)
 				{
-					Assert.That(brush.IsFrozen, Is.True, $"Expected all SolidColorBrush values in {theme.Name} to be frozen.");
+					Assert.That(freezable.IsFrozen, Is.True, $"Expected all Freezable values ({freezable.GetType().Name}) in {theme.Name} to be frozen.");
 				}
 			}
 

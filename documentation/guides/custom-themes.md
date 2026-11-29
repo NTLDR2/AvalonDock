@@ -182,6 +182,38 @@ public sealed class BrandDarkTheme : Theme
 
 ---
 
+## Freeze Your Theme Resources
+
+All built-in AvalonDock themes ship with every constant brush, pen, and icon geometry **frozen**. Do the same in custom themes.
+
+A frozen `Freezable` (`SolidColorBrush`, `LinearGradientBrush`, `DrawingBrush`, `Pen`, `Geometry`, `Transform`) is immutable. WPF keeps no list of the elements that use it, raises no change notifications for it, and lets any thread use it. An unfrozen brush shared by many elements costs CPU and memory for every element that uses it.
+
+**In XAML**, declare the presentation options namespace and mark each keyed resource:
+
+```xml
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+    mc:Ignorable="po">
+    <SolidColorBrush x:Key="MyAccentBrush" Color="#FF7C4DFF" po:Freeze="True" />
+    <PathGeometry x:Key="MyPinGlyph" Figures="M0,0 L10,10" po:Freeze="True" />
+</ResourceDictionary>
+```
+
+**In C#** (`DictionaryTheme` subclasses), call `brush.Freeze()` before adding a brush to the dictionary, as the example in Approach 1 does.
+
+{: .important }
+`po:Freeze` only takes effect in **compiled** XAML (Build Action `Page`). It is ignored when XAML is parsed at runtime with `XamlReader`.
+
+**Do not freeze:**
+- Freezables that contain a `{Binding}`, `{DynamicResource}`, or `{TemplateBinding}`; they cannot be frozen.
+- A `VisualBrush` that wraps a live element.
+- Brushes your code intends to change at runtime. Call `Clone()` on a frozen brush to get a mutable copy instead.
+
+---
+
 ## Key `ResourceKeys` Reference (`AvalonDock.Themes.Type3New`)
 
 `AvalonDock.Themes.Type3New.Themes.ResourceKeys` (and `AvalonDock.Themes.Type2Hybrid.Themes.ResourceKeys`) exposes a comprehensive set of `ComponentResourceKey` properties grouped by UI area:

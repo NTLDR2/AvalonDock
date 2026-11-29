@@ -175,7 +175,7 @@ namespace AvalonDock.Controls
 		public static GeneralTransform TansformToAncestor(this FrameworkElement element)
 		{
 			if (PresentationSource.FromVisual(element) == null)
-				return new MatrixTransform(Matrix.Identity);
+				return Transform.Identity;
 
 			var parentWindow = PresentationSource.FromVisual(element).RootVisual;
 			return element.TransformToAncestor(parentWindow);
