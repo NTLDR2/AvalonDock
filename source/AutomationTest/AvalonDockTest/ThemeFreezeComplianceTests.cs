@@ -38,7 +38,7 @@ namespace AvalonDockTest
 			yield return new TestCaseData((Func<Theme>)(() => new ExpressionDarkTheme())).SetName("ExpressionDark");
 			yield return new TestCaseData((Func<Theme>)(() => new ExpressionLightTheme())).SetName("ExpressionLight");
 			yield return new TestCaseData((Func<Theme>)(() => new MetroTheme())).SetName("Metro");
-			yield return new TestCaseData((Func<Theme>)(() => new VS2010Theme())).SetName("VS2010");
+			yield return new TestCaseData((Func<Theme>)(() => new VisualStudio2010BlueTheme())).SetName("VisualStudio2010-Blue");
 			yield return new TestCaseData((Func<Theme>)(() => new Vs2013BlueTheme())).SetName("Vs2013Blue");
 			yield return new TestCaseData((Func<Theme>)(() => new Vs2013DarkTheme())).SetName("Vs2013Dark");
 			yield return new TestCaseData((Func<Theme>)(() => new Vs2013LightTheme())).SetName("Vs2013Light");

@@ -295,6 +295,10 @@ namespace ThemeSuperTestApp.Models
 			var memBefore = GC.GetTotalMemory(false);
 			var startTicks = Stopwatch.GetTimestamp();
 			var instance = _factory();
+
+			// DictionaryTheme builds its dictionary lazily on first access. Touch it inside the timed
+			// region so the cold figure still covers the full cost of making the theme usable.
+			var dictionary = (instance as DictionaryTheme)?.ThemeResourceDictionary;
 			var endTicks = Stopwatch.GetTimestamp();
 			var memAfter = GC.GetTotalMemory(false);
 
@@ -304,10 +308,10 @@ namespace ThemeSuperTestApp.Models
 			var uri = instance.GetResourceUri();
 			ResourceUriText = uri != null ? uri.ToString() : "<null - DictionaryTheme>";
 
-			if (instance is DictionaryTheme dictTheme && dictTheme.ThemeResourceDictionary != null)
+			if (dictionary != null)
 			{
-				DirectEntryCount = dictTheme.ThemeResourceDictionary.Count;
-				MergedDictionaryCount = dictTheme.ThemeResourceDictionary.MergedDictionaries.Count;
+				DirectEntryCount = dictionary.Count;
+				MergedDictionaryCount = dictionary.MergedDictionaries.Count;
 			}
 			else
 			{

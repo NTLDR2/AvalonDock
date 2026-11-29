@@ -73,7 +73,7 @@
                 <MenuItem Click="OnNewFloatingWindow" Header="New floating window" />
             </MenuItem>
             <MenuItem x:Name="themeMenu" Header="Theme">
-                <MenuItem Header="VS2010" Click="OnSwitchTheme" Tag="VS2010" IsCheckable="True" />
+                <MenuItem Header="Visual Studio 2010 Blue" Click="OnSwitchTheme" Tag="VisualStudio2010-Blue" IsCheckable="True" />
                 <MenuItem Header="Expression Dark" Click="OnSwitchTheme" Tag="ExpressionDark" IsCheckable="True" IsChecked="True" />
                 <MenuItem Header="Expression Light" Click="OnSwitchTheme" Tag="ExpressionLight" IsCheckable="True" />
                 <MenuItem Header="Metro" Click="OnSwitchTheme" Tag="Metro" IsCheckable="True" />

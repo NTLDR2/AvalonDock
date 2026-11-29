@@ -60,7 +60,7 @@ dotnet add package Dirkster.AvalonDock.Themes.Type3New
 # Category 2 (DictionaryTheme): Visual Studio 2013 Dark, Light & Blue themes
 dotnet add package Dirkster.AvalonDock.Themes.Type2Hybrid
 
-# Category 1 (Theme URI): Aero, Expression Dark/Light, Metro & VS2010 themes
+# Category 1 (Theme URI): Aero, Expression Dark/Light, Metro & VisualStudio2010-Blue themes
 dotnet add package Dirkster.AvalonDock.Themes.Type1Legacy
 ```
 

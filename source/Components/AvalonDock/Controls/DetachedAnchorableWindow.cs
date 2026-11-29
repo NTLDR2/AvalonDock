@@ -138,7 +138,10 @@ namespace AvalonDock.Controls
 		/// Merges the resources of the given theme into this window so that the hosted content is styled
 		/// like the content inside the docking manager.
 		/// </summary>
-		/// <param name="oldTheme">The theme whose resources should be removed, may be <see langword="null"/>.</param>
+		/// <param name="oldTheme">
+		/// The previous theme, may be <see langword="null"/>. Kept for compatibility: the window now removes the
+		/// exact dictionary it merged earlier, so this value is no longer needed to find it.
+		/// </param>
 		/// <param name="newTheme">The theme whose resources should be applied, may be <see langword="null"/>.</param>
 		/// <remarks>
 		/// A detached window is the root of its own visual tree, so it does not inherit the resources
@@ -147,34 +150,7 @@ namespace AvalonDock.Controls
 		/// </remarks>
 		public void UpdateThemeResources(Theme oldTheme, Theme newTheme)
 		{
-			if (oldTheme != null)
-			{
-				if (_currentThemeResourceDictionary != null)
-				{
-					Resources.MergedDictionaries.Remove(_currentThemeResourceDictionary);
-					_currentThemeResourceDictionary = null;
-				}
-				else
-				{
-					var toRemove = Resources.MergedDictionaries.FirstOrDefault(r => r.Source == oldTheme.GetResourceUri());
-					if (toRemove != null)
-					{
-						Resources.MergedDictionaries.Remove(toRemove);
-					}
-				}
-			}
-
-			if (newTheme == null) return;
-
-			if (newTheme is DictionaryTheme dictionaryTheme)
-			{
-				_currentThemeResourceDictionary = dictionaryTheme.ThemeResourceDictionary;
-				Resources.MergedDictionaries.Add(_currentThemeResourceDictionary);
-			}
-			else
-			{
-				Resources.MergedDictionaries.Add(new ResourceDictionary { Source = newTheme.GetResourceUri() });
-			}
+			ThemeResourceAttacher.Apply(Resources, ref _currentThemeResourceDictionary, newTheme);
 		}
 
 		/// <inheritdoc/>

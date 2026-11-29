@@ -70,7 +70,7 @@
 						</Grid.RowDefinitions>
 						<!--  Following border is required to catch mouse events  -->
 						<Border Grid.RowSpan="2" Background="Transparent" />
-						<Grid Panel.ZIndex="1">
+						<Grid Panel.ZIndex="1" Visibility="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type avalonDockControls:LayoutDocumentPaneControl}}, Path=Model.ShowHeader, Converter={avalonDockConverters:BoolToVisibilityConverter}}">
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition />
 								<ColumnDefinition Width="Auto" />
@@ -1480,29 +1480,38 @@
 												<Image x:Name="PART_ImgHidePin" Source="/AvalonDock.Themes.Type1Legacy;component/Themes/Expression/Images/PinClose.png" />
 											</Button>
 
-											<Grid Margin="0,2,0,0" SnapsToDevicePixels="true">
-												<Grid.ColumnDefinitions>
-													<ColumnDefinition Width="*" />
-													<ColumnDefinition Width="22" />
-												</Grid.ColumnDefinitions>
-												<Border
-													x:Name="intBd"
-													Padding="2"
-													Background="{DynamicResource AvalonDock_Expression_BaseColor8}"
-													BorderBrush="{DynamicResource AvalonDock_Expression_BaseColor8}"
-													CornerRadius="3,0,0,0">
-													<ContentPresenter
-														Content="{Binding Model, RelativeSource={RelativeSource TemplatedParent}}"
-														ContentTemplate="{Binding AnchorableHeaderTemplate, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type avalonDock:DockingManager}, Mode=FindAncestor}}"
-														ContentTemplateSelector="{Binding AnchorableHeaderTemplateSelector, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type avalonDock:DockingManager}, Mode=FindAncestor}}" />
-												</Border>
-												<localControls:ExpressionSplineBorder
-													x:Name="intSplineBorder"
-													Grid.Column="1"
-													Fill="{DynamicResource AvalonDock_Expression_BaseColor8}"
-													Stroke="{DynamicResource AvalonDock_Expression_BaseColor8}" />
-												<avalonDockControls:DropDownControlArea DropDownContextMenu="{Binding Model.Root.Manager.AnchorableContextMenu, RelativeSource={RelativeSource TemplatedParent}}" DropDownContextMenuDataContext="{Binding Path=Model, RelativeSource={RelativeSource TemplatedParent}}" />
-											</Grid>
+											<!--
+												The title area doubles as the right-click target for the anchorable context menu.
+												The area wraps the visible header so it receives the click, and binds the menu to
+												the LayoutItem, which carries the Float/Dock/AutoHide/Hide commands.
+											-->
+											<avalonDockControls:DropDownControlArea
+												x:Name="HeaderContextMenuArea"
+												DropDownContextMenu="{Binding Model.Root.Manager.AnchorableContextMenu, RelativeSource={RelativeSource TemplatedParent}}"
+												DropDownContextMenuDataContext="{Binding Path=LayoutItem, RelativeSource={RelativeSource TemplatedParent}}">
+												<Grid Margin="0,2,0,0" SnapsToDevicePixels="true">
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition Width="*" />
+														<ColumnDefinition Width="22" />
+													</Grid.ColumnDefinitions>
+													<Border
+														x:Name="intBd"
+														Padding="2"
+														Background="{DynamicResource AvalonDock_Expression_BaseColor8}"
+														BorderBrush="{DynamicResource AvalonDock_Expression_BaseColor8}"
+														CornerRadius="3,0,0,0">
+														<ContentPresenter
+															Content="{Binding Model, RelativeSource={RelativeSource TemplatedParent}}"
+															ContentTemplate="{Binding AnchorableHeaderTemplate, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type avalonDock:DockingManager}, Mode=FindAncestor}}"
+															ContentTemplateSelector="{Binding AnchorableHeaderTemplateSelector, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type avalonDock:DockingManager}, Mode=FindAncestor}}" />
+													</Border>
+													<localControls:ExpressionSplineBorder
+														x:Name="intSplineBorder"
+														Grid.Column="1"
+														Fill="{DynamicResource AvalonDock_Expression_BaseColor8}"
+														Stroke="{DynamicResource AvalonDock_Expression_BaseColor8}" />
+												</Grid>
+											</avalonDockControls:DropDownControlArea>
 										</Grid>
 										<ContentPresenter
 											Grid.Row="1"

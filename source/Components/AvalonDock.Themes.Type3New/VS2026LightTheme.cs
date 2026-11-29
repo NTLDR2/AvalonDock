@@ -1,4 +1,4 @@
-using System;
+using System.Windows;
 
 namespace AvalonDock.Themes.Type3New
 {
@@ -8,18 +8,21 @@ namespace AvalonDock.Themes.Type3New
 	/// </summary>
 	public class VS2026LightTheme : VsTheme
 	{
-		private static readonly Uri VS2026GenericXamlUri =
-			new Uri("/AvalonDock.Themes.Type3New;component/Themes/VS2022/Generic.xaml", UriKind.Relative);
-
 		/// <summary>
 		/// Initializes a new instance of the <see cref="VS2026LightTheme"/> class.
+		/// The resource dictionary is built on first use.
 		/// </summary>
 		public VS2026LightTheme()
-			: base(Vs2026ThemeFactory.Build(
+		{
+		}
+
+		/// <inheritdoc/>
+		protected override ResourceDictionary CreateResourceDictionary()
+		{
+			return Vs2026ThemeFactory.Build(
 				"AvalonDock.Themes.Type3New.Resources.vs2022light.vstheme",
 				"AvalonDock.Themes.Type3New.Resources.vs2026light.json",
-				VS2026GenericXamlUri))
-		{
+				EmbeddedVsThemeFactory.VS2022GenericXamlUri);
 		}
 	}
 }

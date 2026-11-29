@@ -30,7 +30,7 @@
 				<Run Text="&#x2022; Tear documents or tool windows off into floating windows; use 'Window' on a tool window to detach it to an OS window." /><LineBreak />
 				<Run Text="&#x2022; Toggle tool windows from the View menu or with their shortcuts (Ctrl+Shift+E, D, P, L, B)." /><LineBreak />
 				<Run Text="&#x2022; Pin / unpin tool windows to auto-hide them at the window edge." /><LineBreak />
-				<Run Text="&#x2022; Switch themes with the combo box in the top right corner (VS2010 is the default)." /><LineBreak />
+				<Run Text="&#x2022; Switch themes with the combo box in the top right corner (Visual Studio 2010 Blue is the default)." /><LineBreak />
 				<Run Text="&#x2022; Layout &gt; Save Layout, rearrange, then Load or Reset. The layout is also saved when you exit." /><LineBreak />
 				<Run Text="&#x2022; Watch the Caliburn Log and the Event Bus (Ctrl+Shift+B) while you do all of the above." />
 			</TextBlock>

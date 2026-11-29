@@ -63,6 +63,14 @@ namespace AvalonDock.Themes.Type3New
 		}
 
 		/// <summary>
+		/// Initializes a new instance of the <see cref="VsTheme"/> class whose dictionary is built
+		/// on first use. Derived classes must override <see cref="DictionaryTheme.CreateResourceDictionary"/>.
+		/// </summary>
+		protected VsTheme()
+		{
+		}
+
+		/// <summary>
 		/// Initializes a new instance of the <see cref="VsTheme"/> class
 		/// from a pre-built resource dictionary.
 		/// </summary>
@@ -117,7 +125,14 @@ namespace AvalonDock.Themes.Type3New
 			return FromPalette(VsJsonThemeParser.Parse(jsonStream), basePalette, genericXamlUri);
 		}
 
-		private static VsTheme FromPalette(VsThemeColorPalette overrides, VsThemeColorPalette basePalette, Uri genericXamlUri)
+		/// <summary>
+		/// Creates a theme from a palette, optionally layered on a base palette.
+		/// </summary>
+		/// <param name="overrides">The palette to apply.</param>
+		/// <param name="basePalette">An optional base palette that <paramref name="overrides"/> is merged onto.</param>
+		/// <param name="genericXamlUri">An optional pack URI for the Generic.xaml control templates to merge.</param>
+		/// <returns>A theme built from the merged palette.</returns>
+		internal static VsTheme FromPalette(VsThemeColorPalette overrides, VsThemeColorPalette basePalette, Uri genericXamlUri)
 		{
 			var palette = basePalette != null ? basePalette.Merge(overrides) : overrides;
 			var dict = genericXamlUri != null

@@ -24,7 +24,7 @@ Every theme package targets `net48` exclusively with zero third-party NuGet depe
 |:-------------|:------------------------|:--------------|:------------------|:------------------|:------------------------|
 | [**VS (2015–2026)**]({{ site.baseurl }}{% link themes/vs.md %}) | `Dirkster.AvalonDock.Themes.Type3New` | `AvalonDock.Themes.Type3New` | `VS2026{Dark,Light,Blue}Theme`, `VS2022{Dark,Light,Blue}Theme`, `VS2015{Dark,Light,Blue}Theme` | `VsTheme : DictionaryTheme` | `.vstheme` / `.vstheme.gz` / VS2026 `.json` (`VsTheme`, `{avalonDock:VsTheme}`, `Type3New.Themes.ResourceKeys`) |
 | [**VS2013**]({{ site.baseurl }}{% link themes/vs2013.md %}) | `Dirkster.AvalonDock.Themes.Type2Hybrid` | `AvalonDock.Themes.Type2Hybrid` | `Vs2013DarkTheme`, `Vs2013LightTheme`, `Vs2013BlueTheme` | `DictionaryTheme` | Runtime `ThemeResourceDictionary` overrides (`Type2Hybrid.Themes.ResourceKeys`) |
-| [**VS2010**]({{ site.baseurl }}{% link themes/vs2010.md %}) | `Dirkster.AvalonDock.Themes.Type1Legacy` | `AvalonDock.Themes.Type1Legacy` | `VS2010Theme` | `Theme` | `/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Brushes.xaml` (`AvalonDock_ThemeVS2010_BaseColor*`) |
+| [**VisualStudio2010-Blue**]({{ site.baseurl }}{% link themes/visualstudio2010-blue.md %}) | `Dirkster.AvalonDock.Themes.Type1Legacy` | `AvalonDock.Themes.Type1Legacy` | `VisualStudio2010BlueTheme` | `Theme` | `/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Brushes.xaml` (`AvalonDock_ThemeVisualStudio2010Blue_BaseColor*`) |
 | [**Expression**]({{ site.baseurl }}{% link themes/expression.md %}) | `Dirkster.AvalonDock.Themes.Type1Legacy` | `AvalonDock.Themes.Type1Legacy` | `ExpressionDarkTheme`, `ExpressionLightTheme` | `Theme` | `/AvalonDock.Themes.Type1Legacy;component/Themes/Expression/{Dark,Light}Brushes.xaml` |
 | [**Metro**]({{ site.baseurl }}{% link themes/metro.md %}) | `Dirkster.AvalonDock.Themes.Type1Legacy` | `AvalonDock.Themes.Type1Legacy` | `MetroTheme` | `Theme` | `/AvalonDock.Themes.Type1Legacy;component/Themes/Metro/Brushes.xaml` (`AvalonDock_ThemeMetro_BaseColor1`..`7`) |
 | [**Aero**]({{ site.baseurl }}{% link themes/aero.md %}) | `Dirkster.AvalonDock.Themes.Type1Legacy` | `AvalonDock.Themes.Type1Legacy` | `AeroTheme` | `Theme` | `/AvalonDock.Themes.Type1Legacy;component/Themes/Aero/Brushes.xaml` (`AeroColors.BaseColor*Key`) |
@@ -40,7 +40,7 @@ All 18 built-in themes render `LayoutContent.IconSource` in document tabs, tool 
 |:------|:------------:|:-------------:|:------------:|:---------------------------------:|:--------------------------:|:-------------------------------------:|
 | **VS (2015 / 2022 / 2026)** | Yes | Yes | Yes | Yes | Yes | Yes |
 | **VS2013** | Yes | Yes | Yes | Yes | Yes | Yes |
-| **VS2010** | — | — | Yes | Yes | Yes | Yes |
+| **VisualStudio2010-Blue** | — | — | Yes | Yes | Yes | Yes |
 | **Expression** | Yes | Yes | — | Yes | Yes | Yes |
 | **Metro** | — | Yes | — | Yes | Yes | Yes |
 | **Aero** | — | Yes | — | Yes | Yes | Yes |

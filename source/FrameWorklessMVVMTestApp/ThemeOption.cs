@@ -14,9 +14,9 @@ namespace AvalonDock.FrameWorklessMVVMTestApp
 	public sealed class ThemeOption
 	{
 		/// <summary>
-		/// Stable identifier of the default startup theme (<see cref="VS2010Theme"/>).
+		/// Stable identifier of the default startup theme (<see cref="VisualStudio2010BlueTheme"/>).
 		/// </summary>
-		public const string DefaultThemeId = "VS2010";
+		public const string DefaultThemeId = "VisualStudio2010-Blue";
 
 		private readonly Func<Theme> _themeFactory;
 		private Theme _cachedTheme;
@@ -24,7 +24,7 @@ namespace AvalonDock.FrameWorklessMVVMTestApp
 		/// <summary>
 		/// Initializes a new instance of the <see cref="ThemeOption"/> class.
 		/// </summary>
-		/// <param name="id">Stable identifier key (such as <c>"VS2010"</c> or <c>"VS2026Dark"</c>).</param>
+		/// <param name="id">Stable identifier key (such as <c>"VisualStudio2010-Blue"</c> or <c>"VS2026Dark"</c>).</param>
 		/// <param name="displayName">Human-readable label shown in the theme selector <c>ComboBox</c>.</param>
 		/// <param name="category">Theme engine tier (<c>"Type1Legacy"</c>, <c>"Type2Hybrid"</c>, or <c>"Type3New"</c>).</param>
 		/// <param name="themeFactory">Lazy factory invoked once when <see cref="Theme"/> is first read.</param>
@@ -75,7 +75,7 @@ namespace AvalonDock.FrameWorklessMVVMTestApp
 			return new ThemeOption[]
 			{
 				// Tier 1: Classic pack-URI themes (AvalonDock.Themes.Type1Legacy + built-in GenericTheme)
-				new ThemeOption(DefaultThemeId, "VS 2010", "Type1Legacy", () => new VS2010Theme()),
+				new ThemeOption(DefaultThemeId, "Visual Studio 2010 Blue", "Type1Legacy", () => new VisualStudio2010BlueTheme()),
 				new ThemeOption("ExpressionDark", "Expression Dark", "Type1Legacy", () => new ExpressionDarkTheme()),
 				new ThemeOption("ExpressionLight", "Expression Light", "Type1Legacy", () => new ExpressionLightTheme()),
 				new ThemeOption("Metro", "Metro", "Type1Legacy", () => new MetroTheme()),

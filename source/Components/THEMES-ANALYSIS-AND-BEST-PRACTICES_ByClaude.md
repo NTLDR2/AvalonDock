@@ -1,7 +1,9 @@
 # Independent Audit of `THEMES-ANALYSIS-AND-BEST-PRACTICES.md` (Second Review, by Claude)
 
 > **Subject:** [THEMES-ANALYSIS-AND-BEST-PRACTICES.md](THEMES-ANALYSIS-AND-BEST-PRACTICES.md) (3-tier `Type1Legacy` / `Type2Hybrid` / `Type3New` analysis, revision of 2026-11-28).
-> **Companion:** [THEMES.md](THEMES.md) (inventory of the 18 built-in themes).
+> **Companion:** [documentation/themes/index.md](../../documentation/themes/index.md) (inventory of the 18 built-in themes) and [29NOV2026_Themes_Changelog.md](29NOV2026_Themes_Changelog.md). *(Note: stale `source/Components/THEMES.md` was deleted on 2026-11-29.)*
+>
+> **Rename note:** after this audit, `VS2010Theme` was hard-renamed to `VisualStudio2010BlueTheme` (theme name `VisualStudio2010-Blue`). The measurements below refer to it by the name it had when they were taken.
 
 ## 0. Summary
 
@@ -289,7 +291,15 @@ Every other theme builds that header with `AnchorablePaneTitle`, which has its o
 
 ## 6. Revised priorities
 
-**P1 — user-visible bugs and crashes**
+**P1 — user-visible bugs and crashes** — ✅ **Done (2026-11-28).** Implemented as follows (details differ slightly from the original wording below):
+
+- **1:** all five theme hosts (`DockingManager`, floating windows including the document overlay, `NavigatorWindow`, `OverlayWindow`, `DetachedAnchorableWindow`) now track the exact dictionary they attached through `ThemeResourceAttacher`, so no `oldTheme` argument is needed (`ThemeHostDictionaryTests`).
+- **2:** the existing Expression header was wrapped in a `DropDownControlArea`, keeping its look, instead of switching to `AnchorablePaneTitle` (`ExpressionThemeTemplateTests`).
+- **3:** `DictionaryThemeTests`; all 12 built-in dictionary themes are lazy.
+- **4:** item 4 in the list below; adds `Name` and `BasePalette` (`VsThemeExtensionTests`).
+- **5:** item 5 in the list below; `Theme.Name` is settable and a VS2010-style override uses `protected virtual DefaultName` (`ThemeNamingTests`).
+
+See `documentation/migration/breaking-changes.md` for the API notes.
 
 1. **Overlay dictionaries.**
    - Pass `oldTheme` to `_overlayWindow?.UpdateThemeResources(oldTheme)` in `DockingManager.OnThemeChanged`.

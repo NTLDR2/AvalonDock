@@ -39,7 +39,7 @@ In C#, all types in this package reside in **`AvalonDock.Themes.Type3New`** (`us
 
 ### Visual Studio 2026 (`VS2026*Theme`)
 
-Visual Studio 2026 introduced Fluent accents and independent color tokens for tool headers and tab strips (`EnvironmentHeader`, `EnvironmentHeaderInactive`, `EnvironmentTab`, `EnvironmentTabInactive`) layered via JSON overrides on top of modern rounded-corner VS2022 control templates (`/AvalonDock.Themes.Type3New;component/Themes/VS2022/Generic.xaml`):
+Visual Studio 2026 introduced Fluent accents and independent color tokens for tool headers and tab strips (`EnvironmentHeader`, `EnvironmentHeaderInactive`, `EnvironmentTab`, `EnvironmentTabInactive`) layered via JSON overrides on top of modern VS2022 control templates (`/AvalonDock.Themes.Type3New;component/Themes/VS2022/Generic.xaml`, refined in **`NTLDR2 Fork v5.1.0`** with crisp square `CornerRadius="0"` geometry and generous `4px` tab / `5px` title-bar padding):
 
 ```csharp
 using AvalonDock.Themes.Type3New;
@@ -141,6 +141,21 @@ Load a `.vstheme` file directly in XAML using `{avalonDock:VsTheme Path=...}` (p
 </Window>
 ```
 
+`VsThemeExtension` properties:
+
+| Property | Description |
+|:---------|:------------|
+| `Path` (required) | A `.vstheme`, GZIP-compressed `.vstheme.gz`, or VS2026 `.json` override file. Relative paths resolve against the entry assembly folder, or `AppDomain.CurrentDomain.BaseDirectory` when there is no entry assembly (add-ins, secondary AppDomains). A missing `Path` throws `InvalidOperationException`. |
+| `Name` | Sets `Theme.Name`, which `ThemeManager.ApplyTheme(name)` matches. Give each runtime theme a distinct name; `ThemeManager` skips a second theme with the same name. |
+| `BasePalette` | `None` (default), `VS2022Dark`, `VS2022Light`, `VS2022Blue`, `VS2015Dark`, `VS2015Light` or `VS2015Blue`. The file's colors are layered on the built-in palette, so partial files still produce a complete theme. A `VS2022*` base also selects the VS2022 control templates (`Themes/VS2022/Generic.xaml`). |
+
+```xml
+<avalonDock:DockingManager
+    Theme="{avalonDock:VsTheme Path=Themes/ocean.json, BasePalette=VS2022Dark, Name=Ocean}" />
+```
+
+In the Visual Studio XAML designer the extension returns `null` instead of reading the file.
+
 ---
 
 ## Loading Custom Visual Studio 2026 JSON Overrides
@@ -156,7 +171,7 @@ Visual Studio 2026 stores custom themes as flat JSON arrays of override entries 
 ]
 ```
 
-Because VS2026 JSON files are override-only, pass an optional `basePalette` (and optionally the VS2022 rounded-tab `Generic.xaml` URI) to `VsTheme.FromJson`:
+Because VS2026 JSON files are override-only, pass an optional `basePalette` (and optionally the VS2022 `Generic.xaml` URI) to `VsTheme.FromJson`:
 
 ```csharp
 using System;

@@ -88,5 +88,5 @@ dockManager.Theme = new AeroTheme();
 ## See Also
 
 - [Metro Theme]({{ site.baseurl }}{% link themes/metro.md %}) — Clean, flat Windows Modern UI light theme (`Type1Legacy`).
-- [VS2010 Theme]({{ site.baseurl }}{% link themes/vs2010.md %}) — Classic Visual Studio 2010 theme (`Type1Legacy`).
+- [Visual Studio 2010 Blue Theme]({{ site.baseurl }}{% link themes/visualstudio2010-blue.md %}) — Classic Visual Studio 2010 theme (`Type1Legacy`).
 - [Themes Gallery]({{ site.baseurl }}{% link themes/index.md %}) — Compare all three theme category packages and `GenericTheme`.

@@ -182,6 +182,23 @@ Clicking the OS title-bar close (`X`) button on a floating anchorable window now
 
 Pane insertion order for `DocumentPaneDockRight` / `DocumentPaneDockBottom` and bottom panel restacking were corrected in v5. Verify hardcoded index assumptions if you manipulate `LayoutPanel.Children` directly by index.
 
+### `VS2010Theme` Renamed to `VisualStudio2010BlueTheme` (**`NTLDR2 Fork v5.1.0`**)
+
+**Impact:** Medium. It affects applications that use the classic Visual Studio 2010 theme.
+
+The theme was renamed to describe what it is: Visual Studio 2010's "Blue" theme. This is a **hard rename**. There is no compatibility alias, and nothing remains at the old pack URI.
+
+| Old | New |
+|:----|:----|
+| `VS2010Theme` / `<avalonDock:VS2010Theme />` | `VisualStudio2010BlueTheme` / `<avalonDock:VisualStudio2010BlueTheme />` |
+| `Theme.Name` `"VS2010"` (e.g. `themeManager.ApplyTheme("VS2010")`) | `"VisualStudio2010-Blue"` |
+| `/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/…` | `/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/…` |
+| `AvalonDock_ThemeVS2010_*` resource keys | `AvalonDock_ThemeVisualStudio2010Blue_*` |
+
+**Fix:** search your code and XAML for `VS2010` and apply the table above.
+
+The class and pack-URI changes fail loudly, at compile time and at load time respectively. A `ThemeManager.ApplyTheme("VS2010")` call simply returns `false`. **Overrides of the old `AvalonDock_ThemeVS2010_*` keys fail silently**: they still compile and load but no longer apply, so check every dictionary that redefines them.
+
 ### Built-in Theme Brushes and Geometries Are Frozen (**`NTLDR2 Fork v5.1.0`**)
 
 **Impact:** Low. It only affects code that fetches a built-in theme resource and then changes it.
@@ -203,6 +220,22 @@ var brush = ((SolidColorBrush)dockManager.FindResource("AvalonDock_Expression_Ba
 brush.Color = Colors.Red;
 dockManager.Resources["AvalonDock_Expression_BaseColor1"] = brush;
 ```
+
+### `DictionaryTheme` Constructors Are Protected and Reject `null` (**`NTLDR2 Fork v5.1.0`**)
+
+**Impact:** Low. It only affects custom `DictionaryTheme` subclasses.
+
+Both `DictionaryTheme` constructors are now `protected` (the class was already `abstract`). `base(null)` throws `ArgumentNullException`, and a subclass that calls the parameterless `base()` must override the new `protected virtual ResourceDictionary CreateResourceDictionary()`; otherwise the first read of `ThemeResourceDictionary` throws `InvalidOperationException` instead of returning `null`. `ThemeResourceDictionary` is now a get-only property that builds the dictionary on first access and caches it. The built-in `Vs2013*`, `VS2015*`, `VS2022*` and `VS2026*` themes use this lazy path, so `new VS2022DarkTheme()` no longer parses its palette until the theme is applied or `ThemeResourceDictionary` is read. See [Custom Themes]({{ site.baseurl }}{% link guides/custom-themes.md %}).
+
+### `ThemeManager` Identifies Themes by Name (**`NTLDR2 Fork v5.1.0`**)
+
+**Impact:** Low.
+
+- `Theme.Name` is now settable (`null` or blank restores the default). The default name strips only a **trailing** `"Theme"` from the class name; previously every occurrence was removed, so a class such as `ThemeAlphaTheme` was named `"Alpha"` and is now `"ThemeAlpha"`. Built-in theme names are unchanged.
+- `ThemeManager` now deduplicates by `Name` (case-insensitive) in **both** its constructor and `RegisterTheme`; the first registration wins. Previously `RegisterTheme` deduplicated by CLR type (so a second `VsTheme` palette could never be registered) while the constructor did not deduplicate at all.
+- A `null` theme throws `ArgumentNullException` and a theme with a blank name throws `ArgumentException`, in both places.
+
+**Fix:** give runtime themes of the same class distinct names, e.g. `new VsTheme("ocean.vstheme") { Name = "Ocean" }` or `{avalonDock:VsTheme Path=ocean.vstheme, Name=Ocean}`.
 
 ---
 
@@ -241,3 +274,7 @@ dockManager.Resources["AvalonDock_Expression_BaseColor1"] = brush;
 | **Behavior** | Unresolved deserialized items default to `Remove` | `Upstream v5.0.0` | Low | Set `UnresolvedContentHandling.Hide` for lazy plugins |
 | **Behavior** | `ToolTip` excluded from serialized layout files | `Upstream v5.0.0` | Low | Set tooltips in views, styles, or view models |
 | **Themes** | Built-in theme brushes, pens, and icon geometries are frozen (immutable) | **`NTLDR2 Fork v5.1.0`** | Low | `Clone()` a theme resource before changing it, or override the key in your own dictionary |
+| **Themes** | `VS2010Theme` hard-renamed to `VisualStudio2010BlueTheme` (name `VisualStudio2010-Blue`, folder `Themes/VisualStudio2010-Blue/`, keys `AvalonDock_ThemeVisualStudio2010Blue_*`) | **`NTLDR2 Fork v5.1.0`** | Medium | Replace the class, theme name, pack URIs and resource keys |
+| **Themes** | `DictionaryTheme` constructors are `protected`; `base(null)` throws; `ThemeResourceDictionary` is built lazily via `CreateResourceDictionary()` | **`NTLDR2 Fork v5.1.0`** | Low | Pass a non-null dictionary or override `CreateResourceDictionary()` |
+| **Themes** | `Theme.Name` settable; default strips only a trailing `"Theme"`; `ThemeManager` deduplicates by name (constructor and `RegisterTheme`) and rejects `null`/blank-named themes | **`NTLDR2 Fork v5.1.0`** | Low | Give same-class runtime themes distinct `Name`s |
+| **Themes** | Square corners (`CornerRadius="0"`) and taller `4px` tab / `5px` pane title-bar padding in `VisualStudio2010-Blue`, `VS2013`, `VS2015`, `VS2022`, and `VS2026` | **`NTLDR2 Fork v5.1.0`** | Low | Refresh pixel-exact layout assumptions or UI snapshot baselines |

@@ -20,7 +20,7 @@ Install one or more theme category packages alongside `Dirkster.AvalonDock`:
 |:------------------------|:----------------------------|:-----------------------|:----------|
 | `Dirkster.AvalonDock.Themes.Type3New` | `AvalonDock.Themes.Type3New` (`VsTheme : DictionaryTheme`) | `VS2026{Dark,Light,Blue}Theme`, `VS2022{Dark,Light,Blue}Theme`, `VS2015{Dark,Light,Blue}Theme`, `VsTheme` | Visual Studio 2015, 2022, and 2026 themes plus custom `.vstheme` / `.vstheme.gz` / VS2026 JSON palettes |
 | `Dirkster.AvalonDock.Themes.Type2Hybrid` | `AvalonDock.Themes.Type2Hybrid` (`DictionaryTheme`) | `Vs2013DarkTheme`, `Vs2013LightTheme`, `Vs2013BlueTheme` | Flat Visual Studio 2013 Dark, Light, and Blue palettes built from embedded `.vstheme.gz` resources |
-| `Dirkster.AvalonDock.Themes.Type1Legacy` | `AvalonDock.Themes.Type1Legacy` (`Theme`) | `VS2010Theme`, `ExpressionDarkTheme`, `ExpressionLightTheme`, `MetroTheme`, `AeroTheme` | Classic URI-based Visual Studio 2010, Expression Blend, Metro, and Windows Aero skins |
+| `Dirkster.AvalonDock.Themes.Type1Legacy` | `AvalonDock.Themes.Type1Legacy` (`Theme`) | `VisualStudio2010BlueTheme`, `ExpressionDarkTheme`, `ExpressionLightTheme`, `MetroTheme`, `AeroTheme` | Classic URI-based Visual Studio 2010, Expression Blend, Metro, and Windows Aero skins |
 | `Dirkster.AvalonDock` *(built-in)* | `AvalonDock.Themes.Type1Legacy` (`Theme`) | `GenericTheme` | Default WPF system-color fallback (applied when `Theme` is `null` or explicitly set) |
 
 {: .note }
@@ -68,7 +68,7 @@ using AvalonDock.Themes.Type3New;
 dockManager.Theme = new VS2026DarkTheme();
 dockManager.Theme = new VS2022LightTheme();
 dockManager.Theme = new Vs2013DarkTheme();
-dockManager.Theme = new VS2010Theme();
+dockManager.Theme = new VisualStudio2010BlueTheme();
 
 // Switch to Expression Dark
 dockManager.Theme = new ExpressionDarkTheme();
@@ -97,7 +97,7 @@ public partial class MainViewModel : ObservableObject
         new VS2026LightTheme(),
         new VS2022DarkTheme(),
         new Vs2013DarkTheme(),
-        new VS2010Theme(),
+        new VisualStudio2010BlueTheme(),
         new ExpressionDarkTheme(),
         new ExpressionLightTheme(),
         new MetroTheme(),
@@ -132,7 +132,7 @@ public partial class MainViewModel : ObservableObject
 ```
 
 {: .tip }
-`Theme.Name` automatically strips the `"Theme"` suffix from the class name (for example, `ExpressionDarkTheme.Name` returns `"ExpressionDark"` and `VS2026DarkTheme.Name` returns `"VS2026Dark"`), making `DisplayMemberPath="Name"` work cleanly in selector controls.
+`Theme.Name` defaults to `DefaultName`, which strips one trailing `"Theme"` suffix from the class name (for example, `ExpressionDarkTheme.Name` returns `"ExpressionDark"` and `VS2026DarkTheme.Name` returns `"VS2026Dark"`), making `DisplayMemberPath="Name"` work cleanly in selector controls. `Theme.Name` is also settable (setting `null` or whitespace restores the default), so multiple runtime `VsTheme` instances can be given distinct names and registered together in `ThemeManager` (which deduplicates case-insensitively by `Name` in both its constructor and `RegisterTheme`).
 
 ### Switching Themes via `IThemeManager` (Dependency Injection)
 
@@ -145,7 +145,7 @@ services.AddSingleton<IThemeManager>(_ => new ThemeManager(new Theme[]
     new VS2026LightTheme(),
     new Vs2013DarkTheme(),
     new ExpressionDarkTheme(),
-    new VS2010Theme()
+    new VisualStudio2010BlueTheme()
 }));
 ```
 
@@ -190,10 +190,10 @@ To keep your outer window background synchronized with the active theme, bind `W
 AvalonDock's theming system is built on two base classes in `AvalonDock.Themes`:
 
 1. **`Theme`** (`public abstract class Theme : DependencyObject, IThemeInfo`):
-   - URI-based themes (`VS2010Theme`, `ExpressionDarkTheme`, `ExpressionLightTheme`, `MetroTheme`, `AeroTheme`, `GenericTheme`) override `GetResourceUri()` to return a relative pack `Uri` to a compiled XAML `ResourceDictionary`.
+   - URI-based themes (`VisualStudio2010BlueTheme`, `ExpressionDarkTheme`, `ExpressionLightTheme`, `MetroTheme`, `AeroTheme`, `GenericTheme`) override `GetResourceUri()` to return a relative pack `Uri` to a compiled XAML `ResourceDictionary`.
 2. **`DictionaryTheme`** (`public abstract class DictionaryTheme : Theme`):
-   - Runtime-constructed themes (`VsTheme` / `VS2015*` / `VS2022*` / `VS2026*`, `Vs2013*Theme`, and custom subclasses) pass a dynamically built `ResourceDictionary` to `base(themeResourceDictionary)` and return `null` from `GetResourceUri()`.
-   - When `DockingManager.Theme` changes, AvalonDock removes the previous theme dictionary and merges either `ThemeResourceDictionary` (if `Theme is DictionaryTheme`) or a new `ResourceDictionary { Source = theme.GetResourceUri() }` into the manager, every active [`LayoutFloatingWindowControl`]({{ site.baseurl }}{% link concepts/floating-windows.md %}), and every open `DetachedAnchorableWindow`.
+   - Runtime-constructed themes (`VsTheme` / `VS2015*` / `VS2022*` / `VS2026*`, `Vs2013*Theme`, and custom subclasses) either override `protected virtual ResourceDictionary CreateResourceDictionary()` or pass a ready, non-null `ResourceDictionary` to the `protected` `base(themeResourceDictionary)` constructor, and return `null` from `GetResourceUri()`. All built-in dictionary themes use the lazy override, so constructing one is cheap; the dictionary is built on the first read of `ThemeResourceDictionary` and cached.
+   - When `DockingManager.Theme` changes, AvalonDock removes the exact previously attached theme dictionary (leaving any application-merged dictionaries intact) and merges either `ThemeResourceDictionary` (if `Theme is DictionaryTheme`) or a new `ResourceDictionary { Source = theme.GetResourceUri() }` into all five visual hosts: `DockingManager`, every active [`LayoutFloatingWindowControl`]({{ site.baseurl }}{% link concepts/floating-windows.md %}) (and its drag overlay), every open `DetachedAnchorableWindow`, `NavigatorWindow`, and `OverlayWindow`.
 
 ---
 

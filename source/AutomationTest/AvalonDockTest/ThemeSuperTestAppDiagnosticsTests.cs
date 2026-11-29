@@ -407,8 +407,8 @@ namespace AvalonDockTest
 				"pack://application:,,,/AvalonDock.Themes.Type1Legacy;component/Themes/Expression/Images/DockAnchorableTop.png",
 				"pack://application:,,,/AvalonDock.Themes.Type1Legacy;component/Themes/Metro/Images/DockAnchorableRight.png",
 				"pack://application:,,,/AvalonDock.Themes.Type1Legacy;component/Themes/Metro/Images/PinClose_Black.png",
-				"pack://application:,,,/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinDocMenu_Black.png",
-				"pack://application:,,,/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockPaneLargeEmpty.png",
+				"pack://application:,,,/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinDocMenu_Black.png",
+				"pack://application:,,,/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockPaneLargeEmpty.png",
 			};
 
 			foreach (var packUri in samplePackImages)

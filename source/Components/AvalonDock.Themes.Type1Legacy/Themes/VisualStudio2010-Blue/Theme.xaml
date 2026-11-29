@@ -12,10 +12,10 @@
 	mc:Ignorable="po">
 
 	<ResourceDictionary.MergedDictionaries>
-		<ResourceDictionary Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Brushes.xaml" />
+		<ResourceDictionary Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Brushes.xaml" />
 	</ResourceDictionary.MergedDictionaries>
 
-	<Style x:Key="AvalonDock_ThemeVS2010_ToolButtonStyle" TargetType="ToggleButton">
+	<Style x:Key="AvalonDock_ThemeVisualStudio2010Blue_ToolButtonStyle" TargetType="ToggleButton">
 		<Setter Property="Background" Value="Transparent" />
 		<Setter Property="BorderThickness" Value="1" />
 		<Setter Property="BorderBrush" Value="Transparent" />
@@ -35,17 +35,17 @@
 
 		<Style.Triggers>
 			<Trigger Property="IsMouseOver" Value="True">
-				<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor31}" />
-				<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor10}" />
+				<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor31}" />
+				<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor10}" />
 			</Trigger>
 			<Trigger Property="IsChecked" Value="True">
-				<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor31}" />
-				<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor10}" />
+				<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor31}" />
+				<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor10}" />
 			</Trigger>
 		</Style.Triggers>
 	</Style>
 
-	<Style x:Key="AvalonDock_ThemeVS2010_ButtonStyle" TargetType="Button">
+	<Style x:Key="AvalonDock_ThemeVisualStudio2010Blue_ButtonStyle" TargetType="Button">
 		<Setter Property="Background" Value="Transparent" />
 		<Setter Property="BorderThickness" Value="1" />
 		<Setter Property="BorderBrush" Value="Transparent" />
@@ -65,15 +65,15 @@
 
 		<Style.Triggers>
 			<Trigger Property="IsMouseOver" Value="True">
-				<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor31}" />
-				<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor10}" />
+				<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor31}" />
+				<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor10}" />
 			</Trigger>
 		</Style.Triggers>
 	</Style>
 
 	<!--  DocumentPaneControlStyle  -->
-	<Style x:Key="AvalonDock_ThemeVS2010_DocumentPaneControlStyle" TargetType="{x:Type avalonDockControls:LayoutDocumentPaneControl}">
-		<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor33}" />
+	<Style x:Key="AvalonDock_ThemeVisualStudio2010Blue_DocumentPaneControlStyle" TargetType="{x:Type avalonDockControls:LayoutDocumentPaneControl}">
+		<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor33}" />
 		<Setter Property="BorderBrush" Value="{x:Null}" />
 		<Setter Property="Template">
 			<Setter.Value>
@@ -105,7 +105,7 @@
 								Grid.Column="1"
 								VerticalAlignment="Center"
 								Focusable="False"
-								Style="{StaticResource AvalonDock_ThemeVS2010_ToolButtonStyle}">
+								Style="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_ToolButtonStyle}">
 								<avalonDockControls:DropDownButton.DropDownContextMenu>
 									<avalonDockControls:ContextMenuEx ItemsSource="{Binding Model.ChildrenSorted, RelativeSource={RelativeSource TemplatedParent}}">
 										<avalonDockControls:ContextMenuEx.ItemContainerStyle>
@@ -121,7 +121,7 @@
 										</avalonDockControls:ContextMenuEx.ItemContainerStyle>
 									</avalonDockControls:ContextMenuEx>
 								</avalonDockControls:DropDownButton.DropDownContextMenu>
-								<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinDocMenu.png" />
+								<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinDocMenu.png" />
 							</avalonDockControls:DropDownButton>
 						</Grid>
 						<Border
@@ -134,7 +134,7 @@
 							Background="{TemplateBinding Background}"
 							BorderBrush="{TemplateBinding BorderBrush}"
 							BorderThickness="{TemplateBinding BorderThickness}"
-							CornerRadius="3"
+							CornerRadius="0"
 							KeyboardNavigation.DirectionalNavigation="Contained"
 							KeyboardNavigation.TabIndex="2"
 							KeyboardNavigation.TabNavigation="Cycle">
@@ -149,14 +149,14 @@
 						<Trigger SourceName="MenuDropDownButton" Property="IsMouseOver" Value="True">
 							<Setter TargetName="MenuDropDownButton" Property="Content">
 								<Setter.Value>
-									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinDocMenu_Black.png" />
+									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinDocMenu_Black.png" />
 								</Setter.Value>
 							</Setter>
 						</Trigger>
 						<Trigger SourceName="MenuDropDownButton" Property="IsChecked" Value="True">
 							<Setter TargetName="MenuDropDownButton" Property="Content">
 								<Setter.Value>
-									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinDocMenu_Black.png" />
+									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinDocMenu_Black.png" />
 								</Setter.Value>
 							</Setter>
 						</Trigger>
@@ -165,14 +165,14 @@
 								<Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=Model.SelectedContent.IsActive}" Value="True" />
 								<Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=Model.SelectedContent.IsLastFocusedDocument}" Value="True" />
 							</MultiDataTrigger.Conditions>
-							<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor31}" />
+							<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor31}" />
 						</MultiDataTrigger>
 						<MultiDataTrigger>
 							<MultiDataTrigger.Conditions>
 								<Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=Model.SelectedContent.IsActive}" Value="False" />
 								<Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=Model.SelectedContent.IsLastFocusedDocument}" Value="True" />
 							</MultiDataTrigger.Conditions>
-							<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor30}" />
+							<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor30}" />
 						</MultiDataTrigger>
 						<Trigger Property="IsEnabled" Value="false">
 							<Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
@@ -187,12 +187,12 @@
 		<Setter Property="ItemContainerStyle">
 			<Setter.Value>
 				<Style TargetType="{x:Type TabItem}">
-					<Setter Property="Foreground" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor10}" />
-					<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor4}" />
-					<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor4}" />
+					<Setter Property="Foreground" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor10}" />
+					<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor4}" />
+					<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor4}" />
 					<Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
 					<Setter Property="ToolTip" Value="{Binding ToolTip}" />
-					<Setter Property="Padding" Value="2,0,2,0" />
+					<Setter Property="Padding" Value="4" />
 					<Setter Property="Margin" Value="2,0,2,0" />
 					<Setter Property="Template">
 						<Setter.Value>
@@ -204,7 +204,7 @@
 										Background="{TemplateBinding Background}"
 										BorderBrush="{TemplateBinding BorderBrush}"
 										BorderThickness="1,1,1,0"
-										CornerRadius="2,2,0,0">
+										CornerRadius="0">
 										<ContentPresenter
 											x:Name="Content"
 											HorizontalAlignment="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
@@ -216,17 +216,17 @@
 								</Grid>
 								<ControlTemplate.Triggers>
 									<Trigger Property="Selector.IsSelected" Value="true">
-										<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor33}" />
-										<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor16}" />
-										<Setter Property="Foreground" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor2}" />
+										<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor33}" />
+										<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor16}" />
+										<Setter Property="Foreground" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor2}" />
 										<Setter Property="Panel.ZIndex" Value="1" />
 										<Setter Property="Margin" Value="-1,0,-1,-4" />
 										<Setter TargetName="Content" Property="Margin" Value="0,0,0,3" />
 									</Trigger>
 									<DataTrigger Binding="{Binding IsActive}" Value="True">
-										<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor31}" />
-										<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor25}" />
-										<Setter Property="Foreground" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor3}" />
+										<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor31}" />
+										<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor25}" />
+										<Setter Property="Foreground" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor3}" />
 										<Setter Property="Panel.ZIndex" Value="1" />
 									</DataTrigger>
 
@@ -235,9 +235,9 @@
 											<Condition Binding="{Binding IsActive}" Value="False" />
 											<Condition Binding="{Binding IsLastFocusedDocument}" Value="True" />
 										</MultiDataTrigger.Conditions>
-										<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor30}" />
-										<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor24}" />
-										<Setter Property="Foreground" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor3}" />
+										<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor30}" />
+										<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor24}" />
+										<Setter Property="Foreground" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor3}" />
 										<Setter Property="Panel.ZIndex" Value="1" />
 									</MultiDataTrigger>
 
@@ -246,13 +246,13 @@
 											<Condition Property="IsMouseOver" Value="true" />
 											<Condition Property="Selector.IsSelected" Value="false" />
 										</MultiTrigger.Conditions>
-										<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor14}" />
-										<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor6}" />
+										<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor14}" />
+										<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor6}" />
 										<Setter Property="Panel.ZIndex" Value="0" />
 									</MultiTrigger>
 									<Trigger Property="IsEnabled" Value="false">
-										<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor13}" />
-										<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor9}" />
+										<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor13}" />
+										<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor9}" />
 										<Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
 									</Trigger>
 								</ControlTemplate.Triggers>
@@ -280,7 +280,7 @@
 	</Style>
 
 	<!--  AnchorablePaneControlStyle  -->
-	<Style x:Key="AvalonDock_ThemeVS2010_AnchorablePaneControlStyle" TargetType="{x:Type avalonDockControls:LayoutAnchorablePaneControl}">
+	<Style x:Key="AvalonDock_ThemeVisualStudio2010Blue_AnchorablePaneControlStyle" TargetType="{x:Type avalonDockControls:LayoutAnchorablePaneControl}">
 		<Setter Property="TabStripPlacement" Value="Bottom" />
 		<Setter Property="Padding" Value="0" />
 		<Setter Property="BorderThickness" Value="0" />
@@ -338,11 +338,12 @@
 		<Setter Property="ItemContainerStyle">
 			<Setter.Value>
 				<Style TargetType="{x:Type TabItem}">
-					<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor4}" />
-					<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor4}" />
-					<Setter Property="Foreground" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor2}" />
+					<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor4}" />
+					<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor4}" />
+					<Setter Property="Foreground" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor2}" />
 					<Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
 					<Setter Property="ToolTip" Value="{Binding ToolTip}" />
+					<Setter Property="Padding" Value="4" />
 					<Setter Property="Template">
 						<Setter.Value>
 							<ControlTemplate TargetType="{x:Type TabItem}">
@@ -353,7 +354,7 @@
 										Background="{TemplateBinding Background}"
 										BorderBrush="{TemplateBinding BorderBrush}"
 										BorderThickness="1,0,1,1"
-										CornerRadius="0,0,2,2">
+										CornerRadius="0">
 										<ContentPresenter
 											x:Name="Content"
 											HorizontalAlignment="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
@@ -365,9 +366,9 @@
 								</Grid>
 								<ControlTemplate.Triggers>
 									<Trigger Property="Selector.IsSelected" Value="true">
-										<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor8}" />
-										<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor10}" />
-										<Setter Property="Foreground" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor3}" />
+										<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor8}" />
+										<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor10}" />
+										<Setter Property="Foreground" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor3}" />
 										<Setter Property="Panel.ZIndex" Value="1" />
 										<Setter Property="Margin" Value="0,-2,-1,0" />
 										<Setter TargetName="Content" Property="Margin" Value="0,1,0,0" />
@@ -377,13 +378,13 @@
 											<Condition Property="IsMouseOver" Value="true" />
 											<Condition Property="Selector.IsSelected" Value="false" />
 										</MultiTrigger.Conditions>
-										<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor14}" />
-										<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor6}" />
+										<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor14}" />
+										<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor6}" />
 										<Setter Property="Panel.ZIndex" Value="0" />
 									</MultiTrigger>
 									<Trigger Property="IsEnabled" Value="false">
-										<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor13}" />
-										<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor9}" />
+										<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor13}" />
+										<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor9}" />
 										<Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
 									</Trigger>
 								</ControlTemplate.Triggers>
@@ -421,11 +422,11 @@
 			<Setter.Value>
 				<ControlTemplate>
 					<Border
-						Padding="0,2,0,1"
+						Padding="5"
 						Background="{TemplateBinding Background}"
 						BorderBrush="{TemplateBinding BorderBrush}"
 						BorderThickness="{TemplateBinding BorderThickness}"
-						CornerRadius="2,2,0,0">
+						CornerRadius="0">
 						<Grid>
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="*" />
@@ -440,7 +441,7 @@
 									Content="{Binding Model, RelativeSource={RelativeSource TemplatedParent}}"
 									ContentTemplate="{Binding Model.Root.Manager.AnchorableTitleTemplate, RelativeSource={RelativeSource TemplatedParent}}"
 									ContentTemplateSelector="{Binding Model.Root.Manager.AnchorableTitleTemplateSelector, RelativeSource={RelativeSource TemplatedParent}}"
-									TextElement.Foreground="{DynamicResource AvalonDock_ThemeVS2010_BaseColor2}" />
+									TextElement.Foreground="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor2}" />
 							</avalonDockControls:DropDownControlArea>
 
 
@@ -451,9 +452,9 @@
 								DropDownContextMenu="{Binding Model.Root.Manager.AnchorableContextMenu, RelativeSource={RelativeSource TemplatedParent}}"
 								DropDownContextMenuDataContext="{Binding Path=LayoutItem, RelativeSource={RelativeSource TemplatedParent}}"
 								Focusable="False"
-								Style="{StaticResource AvalonDock_ThemeVS2010_ToolButtonStyle}"
+								Style="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_ToolButtonStyle}"
 								ToolTip="{x:Static avalonDockProperties:Resources.Anchorable_CxMenu_Hint}">
-								<Image x:Name="PART_ImgMenuPin" Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinMenu.png" />
+								<Image x:Name="PART_ImgMenuPin" Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinMenu.png" />
 							</avalonDockControls:DropDownButton>
 
 							<Button
@@ -463,10 +464,10 @@
 								VerticalAlignment="Center"
 								Command="{Binding Path=LayoutItem.AutoHideCommand, RelativeSource={RelativeSource TemplatedParent}}"
 								Focusable="False"
-								Style="{StaticResource AvalonDock_ThemeVS2010_ButtonStyle}"
+								Style="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_ButtonStyle}"
 								ToolTip="{x:Static avalonDockProperties:Resources.Anchorable_BtnAutoHide_Hint}"
 								Visibility="{Binding Path=IsEnabled, RelativeSource={RelativeSource Self}, Mode=OneWay, Converter={avalonDockConverters:BoolToVisibilityConverter}}">
-								<Image x:Name="PART_ImgAutoHidePin" Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinAutoHide.png" />
+								<Image x:Name="PART_ImgAutoHidePin" Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinAutoHide.png" />
 							</Button>
 							<Button
 								x:Name="PART_HidePin"
@@ -475,10 +476,10 @@
 								VerticalAlignment="Center"
 								Command="{Binding Path=LayoutItem.HideCommand, RelativeSource={RelativeSource TemplatedParent}}"
 								Focusable="False"
-								Style="{StaticResource AvalonDock_ThemeVS2010_ButtonStyle}"
+								Style="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_ButtonStyle}"
 								ToolTip="{x:Static avalonDockProperties:Resources.Anchorable_BtnClose_Hint}"
 								Visibility="{Binding Path=IsEnabled, RelativeSource={RelativeSource Self}, Mode=OneWay, Converter={avalonDockConverters:BoolToVisibilityConverter}}">
-								<Image x:Name="PART_ImgHidePin" Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinClose.png" />
+								<Image x:Name="PART_ImgHidePin" Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinClose.png" />
 							</Button>
 
 						</Grid>
@@ -492,13 +493,13 @@
 							</Setter>
 						</DataTrigger>
 						<DataTrigger Binding="{Binding Model.IsActive, RelativeSource={RelativeSource Mode=Self}}" Value="True">
-							<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor15}" />
-							<Setter TargetName="Header" Property="TextElement.Foreground" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor3}" />
+							<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor15}" />
+							<Setter TargetName="Header" Property="TextElement.Foreground" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor3}" />
 						</DataTrigger>
 						<DataTrigger Binding="{Binding Model.IsActive, RelativeSource={RelativeSource Mode=Self}}" Value="True">
-							<Setter TargetName="PART_ImgAutoHidePin" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinAutoHide_Dark.png" />
-							<Setter TargetName="PART_ImgHidePin" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinClose_Dark.png" />
-							<Setter TargetName="PART_ImgMenuPin" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinMenu_Dark.png" />
+							<Setter TargetName="PART_ImgAutoHidePin" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinAutoHide_Dark.png" />
+							<Setter TargetName="PART_ImgHidePin" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinClose_Dark.png" />
+							<Setter TargetName="PART_ImgMenuPin" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinMenu_Dark.png" />
 						</DataTrigger>
 						<DataTrigger Binding="{Binding Model.CanClose, RelativeSource={RelativeSource Mode=Self}}" Value="True">
 							<Setter TargetName="PART_HidePin" Property="Command" Value="{Binding Path=LayoutItem.CloseCommand, RelativeSource={RelativeSource TemplatedParent}}" />
@@ -506,16 +507,16 @@
 
 						</DataTrigger>
 						<Trigger SourceName="MenuDropDownButton" Property="IsMouseOver" Value="True">
-							<Setter TargetName="PART_ImgMenuPin" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinMenu_Black.png" />
+							<Setter TargetName="PART_ImgMenuPin" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinMenu_Black.png" />
 						</Trigger>
 						<Trigger SourceName="MenuDropDownButton" Property="IsChecked" Value="True">
-							<Setter TargetName="PART_ImgMenuPin" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinMenu_Black.png" />
+							<Setter TargetName="PART_ImgMenuPin" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinMenu_Black.png" />
 						</Trigger>
 						<Trigger SourceName="PART_AutoHidePin" Property="IsMouseOver" Value="True">
-							<Setter TargetName="PART_ImgAutoHidePin" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinAutoHide_Black.png" />
+							<Setter TargetName="PART_ImgAutoHidePin" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinAutoHide_Black.png" />
 						</Trigger>
 						<Trigger SourceName="PART_HidePin" Property="IsMouseOver" Value="True">
-							<Setter TargetName="PART_ImgHidePin" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinClose_Black.png" />
+							<Setter TargetName="PART_ImgHidePin" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinClose_Black.png" />
 						</Trigger>
 					</ControlTemplate.Triggers>
 				</ControlTemplate>
@@ -523,7 +524,7 @@
 		</Setter>
 	</Style>
 
-	<ControlTemplate x:Key="AvalonDock_ThemeVS2010_AnchorSideTemplate" TargetType="{x:Type avalonDockControls:LayoutAnchorSideControl}">
+	<ControlTemplate x:Key="AvalonDock_ThemeVisualStudio2010Blue_AnchorSideTemplate" TargetType="{x:Type avalonDockControls:LayoutAnchorSideControl}">
 		<ItemsControl ItemsSource="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Children}">
 			<ItemsControl.ItemsPanel>
 				<ItemsPanelTemplate>
@@ -536,7 +537,7 @@
 		</ItemsControl>
 	</ControlTemplate>
 
-	<ControlTemplate x:Key="AvalonDock_ThemeVS2010_AnchorGroupTemplate" TargetType="{x:Type avalonDockControls:LayoutAnchorGroupControl}">
+	<ControlTemplate x:Key="AvalonDock_ThemeVisualStudio2010Blue_AnchorGroupTemplate" TargetType="{x:Type avalonDockControls:LayoutAnchorGroupControl}">
 		<ItemsControl ItemsSource="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Children}">
 			<ItemsControl.ItemsPanel>
 				<ItemsPanelTemplate>
@@ -561,31 +562,31 @@
 		</ItemsControl>
 	</ControlTemplate>
 
-	<ControlTemplate x:Key="AvalonDock_ThemeVS2010_AnchorTemplate" TargetType="{x:Type avalonDockControls:LayoutAnchorControl}">
+	<ControlTemplate x:Key="AvalonDock_ThemeVisualStudio2010Blue_AnchorTemplate" TargetType="{x:Type avalonDockControls:LayoutAnchorControl}">
 		<Border
 			x:Name="Bd"
 			Margin="0,4,0,0"
 			Padding="2"
-			Background="{DynamicResource AvalonDock_ThemeVS2010_BaseColor16}"
+			Background="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor16}"
 			BorderThickness="1"
-			CornerRadius="3,3,0,0">
+			CornerRadius="0">
 			<ContentPresenter
 				Content="{Binding Model, RelativeSource={RelativeSource TemplatedParent}}"
 				ContentTemplate="{Binding AnchorableHeaderTemplate, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type avalonDock:DockingManager}, Mode=FindAncestor}}"
 				ContentTemplateSelector="{Binding AnchorableHeaderTemplateSelector, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type avalonDock:DockingManager}, Mode=FindAncestor}}"
-				TextElement.Foreground="{DynamicResource AvalonDock_ThemeVS2010_BaseColor2}" />
+				TextElement.Foreground="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor2}" />
 		</Border>
 		<ControlTemplate.Triggers>
 			<Trigger Property="Side" Value="Right">
-				<Setter TargetName="Bd" Property="CornerRadius" Value="0,0,3,3" />
+				<Setter TargetName="Bd" Property="CornerRadius" Value="0" />
 				<Setter TargetName="Bd" Property="Margin" Value="0,0,0,4" />
 			</Trigger>
 			<Trigger Property="Side" Value="Bottom">
-				<Setter TargetName="Bd" Property="CornerRadius" Value="3,3,0,0" />
+				<Setter TargetName="Bd" Property="CornerRadius" Value="0" />
 				<Setter TargetName="Bd" Property="Margin" Value="0,4,0,0" />
 			</Trigger>
 			<Trigger Property="Side" Value="Top">
-				<Setter TargetName="Bd" Property="CornerRadius" Value="0,0,3,3" />
+				<Setter TargetName="Bd" Property="CornerRadius" Value="0" />
 				<Setter TargetName="Bd" Property="Margin" Value="0,0,0,4" />
 			</Trigger>
 			<MultiTrigger>
@@ -593,8 +594,8 @@
 					<Condition Property="IsMouseOver" Value="true" />
 					<Condition Property="Selector.IsSelected" Value="false" />
 				</MultiTrigger.Conditions>
-				<Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor14}" />
-				<Setter TargetName="Bd" Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor6}" />
+				<Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor14}" />
+				<Setter TargetName="Bd" Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor6}" />
 			</MultiTrigger>
 		</ControlTemplate.Triggers>
 	</ControlTemplate>
@@ -615,25 +616,25 @@
 								x:Name="PART_DockingManagerDropTargetLeft"
 								HorizontalAlignment="Left"
 								VerticalAlignment="Center"
-								Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockAnchorableLeft.png"
+								Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockAnchorableLeft.png"
 								Stretch="None" />
 							<Image
 								x:Name="PART_DockingManagerDropTargetRight"
 								HorizontalAlignment="Right"
 								VerticalAlignment="Center"
-								Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockAnchorableRight.png"
+								Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockAnchorableRight.png"
 								Stretch="None" />
 							<Image
 								x:Name="PART_DockingManagerDropTargetBottom"
 								HorizontalAlignment="Center"
 								VerticalAlignment="Bottom"
-								Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockAnchorableBottom.png"
+								Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockAnchorableBottom.png"
 								Stretch="None" />
 							<Image
 								x:Name="PART_DockingManagerDropTargetTop"
 								HorizontalAlignment="Center"
 								VerticalAlignment="Top"
-								Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockAnchorableTop.png"
+								Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockAnchorableTop.png"
 								Stretch="None" />
 						</Grid>
 						<Grid x:Name="PART_AnchorablePaneDropTargets">
@@ -656,42 +657,42 @@
 									Grid.RowSpan="3"
 									Grid.ColumnSpan="3"
 									Margin="0,0.5,0,-0.5"
-									Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockPaneEmpty.png"
+									Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockPaneEmpty.png"
 									Stretch="None" />
 								<Border
 									Name="PART_AnchorablePaneDropTargetTop"
 									Grid.Row="0"
 									Grid.Column="1"
 									Margin="0,3.5,0,0">
-									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockDocumentAsAnchorableTop.png" Stretch="None" />
+									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockDocumentAsAnchorableTop.png" Stretch="None" />
 								</Border>
 								<Border
 									Name="PART_AnchorablePaneDropTargetRight"
 									Grid.Row="1"
 									Grid.Column="2"
 									Margin="2">
-									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockDocumentAsAnchorableRight.png" Stretch="None" />
+									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockDocumentAsAnchorableRight.png" Stretch="None" />
 								</Border>
 								<Border
 									Name="PART_AnchorablePaneDropTargetBottom"
 									Grid.Row="2"
 									Grid.Column="1"
 									Margin="0,-0.5,0,0">
-									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockDocumentAsAnchorableBottom.png" Stretch="None" />
+									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockDocumentAsAnchorableBottom.png" Stretch="None" />
 								</Border>
 								<Border
 									Name="PART_AnchorablePaneDropTargetLeft"
 									Grid.Row="1"
 									Grid.Column="0"
 									Margin="2">
-									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockDocumentAsAnchorableLeft.png" Stretch="None" />
+									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockDocumentAsAnchorableLeft.png" Stretch="None" />
 								</Border>
 								<Border
 									Name="PART_AnchorablePaneDropTargetInto"
 									Grid.Row="1"
 									Grid.Column="1"
 									Margin="0,0.5,0,0">
-									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockDocumentInside.png" Stretch="None" />
+									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockDocumentInside.png" Stretch="None" />
 								</Border>
 							</Grid>
 						</Grid>
@@ -714,41 +715,41 @@
 								<Image
 									Grid.RowSpan="3"
 									Grid.ColumnSpan="3"
-									Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockPaneEmpty.png"
+									Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockPaneEmpty.png"
 									Stretch="None" />
 								<Border
 									Name="PART_DocumentPaneDropTargetTop"
 									Grid.Row="0"
 									Grid.Column="1"
 									Margin="2">
-									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockDocumentTop.png" Stretch="None" />
+									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockDocumentTop.png" Stretch="None" />
 								</Border>
 								<Border
 									Name="PART_DocumentPaneDropTargetRight"
 									Grid.Row="1"
 									Grid.Column="2"
 									Margin="2">
-									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockDocumentRight.png" Stretch="None" />
+									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockDocumentRight.png" Stretch="None" />
 								</Border>
 								<Border
 									Name="PART_DocumentPaneDropTargetBottom"
 									Grid.Row="2"
 									Grid.Column="1"
 									Margin="2">
-									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockDocumentBottom.png" Stretch="None" />
+									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockDocumentBottom.png" Stretch="None" />
 								</Border>
 								<Border
 									Name="PART_DocumentPaneDropTargetLeft"
 									Grid.Row="1"
 									Grid.Column="0"
 									Margin="2">
-									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockDocumentLeft.png" Stretch="None" />
+									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockDocumentLeft.png" Stretch="None" />
 								</Border>
 								<Border
 									Name="PART_DocumentPaneDropTargetInto"
 									Grid.Row="1"
 									Grid.Column="1">
-									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockDocumentInside.png" Stretch="None" />
+									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockDocumentInside.png" Stretch="None" />
 								</Border>
 							</Grid>
 						</Grid>
@@ -776,13 +777,13 @@
 								<Image
 									Grid.RowSpan="5"
 									Grid.ColumnSpan="5"
-									Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockPaneLargeEmpty.png"
+									Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockPaneLargeEmpty.png"
 									Stretch="None"
 									Visibility="{Binding RelativeSource={RelativeSource TemplatedParent}, Converter={avalonDockConverters:OverlayWindowToVisibilityConverter}, ConverterParameter=True}" />
 								<Image
 									Grid.RowSpan="5"
 									Grid.ColumnSpan="5"
-									Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockPaneEmpty.png"
+									Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockPaneEmpty.png"
 									Stretch="None"
 									Visibility="{Binding RelativeSource={RelativeSource TemplatedParent}, Converter={avalonDockConverters:OverlayWindowToVisibilityConverter}, ConverterParameter=False}" />
 								<Border
@@ -791,7 +792,7 @@
 									Grid.Column="2">
 									<Image
 										Margin="2"
-										Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockDocumentTop.png"
+										Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockDocumentTop.png"
 										Stretch="None" />
 								</Border>
 								<Border
@@ -800,7 +801,7 @@
 									Grid.Column="3">
 									<Image
 										Margin="2"
-										Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockDocumentRight.png"
+										Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockDocumentRight.png"
 										Stretch="None" />
 								</Border>
 								<Border
@@ -809,7 +810,7 @@
 									Grid.Column="2">
 									<Image
 										Margin="2"
-										Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockDocumentBottom.png"
+										Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockDocumentBottom.png"
 										Stretch="None" />
 								</Border>
 								<Border
@@ -818,14 +819,14 @@
 									Grid.Column="1">
 									<Image
 										Margin="2"
-										Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockDocumentLeft.png"
+										Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockDocumentLeft.png"
 										Stretch="None" />
 								</Border>
 								<Border
 									Name="PART_DocumentPaneFullDropTargetInto"
 									Grid.Row="2"
 									Grid.Column="2">
-									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockDocumentInside.png" Stretch="None" />
+									<Image Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockDocumentInside.png" Stretch="None" />
 								</Border>
 
 								<Border
@@ -834,7 +835,7 @@
 									Grid.Column="2">
 									<Image
 										Margin="2"
-										Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockDocumentAsAnchorableTop.png"
+										Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockDocumentAsAnchorableTop.png"
 										Stretch="None" />
 								</Border>
 								<Border
@@ -843,7 +844,7 @@
 									Grid.Column="4">
 									<Image
 										Margin="2"
-										Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockDocumentAsAnchorableRight.png"
+										Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockDocumentAsAnchorableRight.png"
 										Stretch="None" />
 								</Border>
 								<Border
@@ -852,7 +853,7 @@
 									Grid.Column="2">
 									<Image
 										Margin="2"
-										Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockDocumentAsAnchorableBottom.png"
+										Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockDocumentAsAnchorableBottom.png"
 										Stretch="None" />
 								</Border>
 								<Border
@@ -861,7 +862,7 @@
 									Grid.Column="0">
 									<Image
 										Margin="2"
-										Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/DockDocumentAsAnchorableLeft.png"
+										Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/DockDocumentAsAnchorableLeft.png"
 										Stretch="None" />
 								</Border>
 
@@ -874,7 +875,7 @@
 		</Setter>
 	</Style>
 
-	<DataTemplate x:Key="AvalonDock_ThemeVS2010_DocumentHeaderTemplate">
+	<DataTemplate x:Key="AvalonDock_ThemeVisualStudio2010Blue_DocumentHeaderTemplate">
 		<Grid>
 			<Grid.ColumnDefinitions>
 				<ColumnDefinition Width="Auto" />
@@ -898,7 +899,7 @@
 		</DataTemplate.Triggers>
 	</DataTemplate>
 
-	<DataTemplate x:Key="AvalonDock_ThemeVS2010_AnchorableHeaderTemplate">
+	<DataTemplate x:Key="AvalonDock_ThemeVisualStudio2010Blue_AnchorableHeaderTemplate">
 		<Grid>
 			<Grid.ColumnDefinitions>
 				<ColumnDefinition Width="Auto" />
@@ -922,19 +923,19 @@
 		</DataTemplate.Triggers>
 	</DataTemplate>
 
-	<DataTemplate x:Key="AvalonDock_ThemeVS2010_DocumentTitleTemplate">
+	<DataTemplate x:Key="AvalonDock_ThemeVisualStudio2010Blue_DocumentTitleTemplate">
 		<TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
 	</DataTemplate>
 
-	<DataTemplate x:Key="AvalonDock_ThemeVS2010_AnchorableTitleTemplate">
+	<DataTemplate x:Key="AvalonDock_ThemeVisualStudio2010Blue_AnchorableTitleTemplate">
 		<TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
 	</DataTemplate>
 
-	<DataTemplate x:Key="AvalonDock_ThemeVS2010_IconContentTemplate">
+	<DataTemplate x:Key="AvalonDock_ThemeVisualStudio2010Blue_IconContentTemplate">
 		<Image Source="{Binding IconSource, Converter={avalonDockConverters:NullToDoNothingConverter}}" Stretch="Uniform" />
 	</DataTemplate>
 
-	<ContextMenu x:Key="AvalonDock_ThemeVS2010_AnchorableContextMenu">
+	<ContextMenu x:Key="AvalonDock_ThemeVisualStudio2010Blue_AnchorableContextMenu">
 		<MenuItem Command="{Binding Path=FloatCommand}" Header="{x:Static avalonDockProperties:Resources.Anchorable_Float}" />
 		<MenuItem Command="{Binding Path=DetachToWindowCommand}" Header="{x:Static avalonDockProperties:Resources.Anchorable_DetachToWindow}" />
 		<MenuItem Command="{Binding Path=DockCommand}" Header="{x:Static avalonDockProperties:Resources.Anchorable_Dock}" />
@@ -958,7 +959,7 @@
 		</MenuItem>
 	</ContextMenu>
 
-	<ContextMenu x:Key="AvalonDock_ThemeVS2010_DocumentContextMenu">
+	<ContextMenu x:Key="AvalonDock_ThemeVisualStudio2010Blue_DocumentContextMenu">
 		<MenuItem
 			Command="{Binding Path=CloseCommand}"
 			Header="{x:Static avalonDockProperties:Resources.Document_Close}"
@@ -974,7 +975,7 @@
 			<MenuItem.Icon>
 				<Image
 					Width="14"
-					Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/HTabGroup.png"
+					Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/HTabGroup.png"
 					Stretch="Uniform" />
 			</MenuItem.Icon>
 		</MenuItem>
@@ -986,7 +987,7 @@
 			<MenuItem.Icon>
 				<Image
 					Width="14"
-					Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/VTabGroup.png"
+					Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/VTabGroup.png"
 					Stretch="Uniform" />
 			</MenuItem.Icon>
 		</MenuItem>
@@ -1002,20 +1003,20 @@
 
 	<!--  DockingManager  -->
 	<Style x:Key="{x:Type avalonDock:DockingManager}" TargetType="{x:Type avalonDock:DockingManager}">
-		<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor1}" />
-		<Setter Property="DocumentPaneControlStyle" Value="{StaticResource AvalonDock_ThemeVS2010_DocumentPaneControlStyle}" />
-		<Setter Property="AnchorablePaneControlStyle" Value="{StaticResource AvalonDock_ThemeVS2010_AnchorablePaneControlStyle}" />
-		<Setter Property="AnchorSideTemplate" Value="{StaticResource AvalonDock_ThemeVS2010_AnchorSideTemplate}" />
-		<Setter Property="AnchorGroupTemplate" Value="{StaticResource AvalonDock_ThemeVS2010_AnchorGroupTemplate}" />
-		<Setter Property="AnchorTemplate" Value="{StaticResource AvalonDock_ThemeVS2010_AnchorTemplate}" />
-		<Setter Property="DocumentHeaderTemplate" Value="{StaticResource AvalonDock_ThemeVS2010_DocumentHeaderTemplate}" />
-		<Setter Property="AnchorableHeaderTemplate" Value="{StaticResource AvalonDock_ThemeVS2010_AnchorableHeaderTemplate}" />
-		<Setter Property="DocumentTitleTemplate" Value="{StaticResource AvalonDock_ThemeVS2010_DocumentTitleTemplate}" />
-		<Setter Property="AnchorableTitleTemplate" Value="{StaticResource AvalonDock_ThemeVS2010_AnchorableTitleTemplate}" />
-		<Setter Property="AnchorableContextMenu" Value="{StaticResource AvalonDock_ThemeVS2010_AnchorableContextMenu}" />
-		<Setter Property="DocumentContextMenu" Value="{StaticResource AvalonDock_ThemeVS2010_DocumentContextMenu}" />
-		<Setter Property="DocumentPaneMenuItemHeaderTemplate" Value="{StaticResource AvalonDock_ThemeVS2010_DocumentHeaderTemplate}" />
-		<Setter Property="IconContentTemplate" Value="{StaticResource AvalonDock_ThemeVS2010_IconContentTemplate}" />
+		<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor1}" />
+		<Setter Property="DocumentPaneControlStyle" Value="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_DocumentPaneControlStyle}" />
+		<Setter Property="AnchorablePaneControlStyle" Value="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_AnchorablePaneControlStyle}" />
+		<Setter Property="AnchorSideTemplate" Value="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_AnchorSideTemplate}" />
+		<Setter Property="AnchorGroupTemplate" Value="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_AnchorGroupTemplate}" />
+		<Setter Property="AnchorTemplate" Value="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_AnchorTemplate}" />
+		<Setter Property="DocumentHeaderTemplate" Value="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_DocumentHeaderTemplate}" />
+		<Setter Property="AnchorableHeaderTemplate" Value="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_AnchorableHeaderTemplate}" />
+		<Setter Property="DocumentTitleTemplate" Value="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_DocumentTitleTemplate}" />
+		<Setter Property="AnchorableTitleTemplate" Value="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_AnchorableTitleTemplate}" />
+		<Setter Property="AnchorableContextMenu" Value="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_AnchorableContextMenu}" />
+		<Setter Property="DocumentContextMenu" Value="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_DocumentContextMenu}" />
+		<Setter Property="DocumentPaneMenuItemHeaderTemplate" Value="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_DocumentHeaderTemplate}" />
+		<Setter Property="IconContentTemplate" Value="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_IconContentTemplate}" />
 		<Setter Property="GridSplitterWidth" Value="4" />
 		<Setter Property="GridSplitterHeight" Value="4" />
 		<Setter Property="Template">
@@ -1106,7 +1107,7 @@
 				<ControlTemplate TargetType="{x:Type avalonDockControls:LayoutDocumentTabItem}">
 					<avalonDockControls:DropDownControlArea DropDownContextMenu="{Binding Root.Manager.DocumentContextMenu}" DropDownContextMenuDataContext="{Binding LayoutItem, RelativeSource={RelativeSource TemplatedParent}}">
 						<Border
-							Padding="0,2,0,1"
+							Padding="0"
 							Background="{TemplateBinding Background}"
 							BorderBrush="{TemplateBinding BorderBrush}"
 							BorderThickness="{TemplateBinding BorderThickness}">
@@ -1128,10 +1129,10 @@
 									HorizontalAlignment="Center"
 									VerticalAlignment="Center"
 									Command="{Binding Path=LayoutItem.CloseCommand, RelativeSource={RelativeSource TemplatedParent}}"
-									Style="{StaticResource AvalonDock_ThemeVS2010_ButtonStyle}"
+									Style="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_ButtonStyle}"
 									ToolTip="{x:Static avalonDockProperties:Resources.Document_Close}"
 									Visibility="Hidden">
-									<Image x:Name="PART_ImgPinClose" Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinClose.png" />
+									<Image x:Name="PART_ImgPinClose" Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinClose.png" />
 								</Button>
 							</Grid>
 						</Border>
@@ -1151,14 +1152,14 @@
 						</MultiDataTrigger>
 						<DataTrigger Binding="{Binding Path=IsLastFocusedDocument}" Value="true">
 							<Setter TargetName="DocumentCloseButton" Property="Visibility" Value="Visible" />
-							<Setter TargetName="PART_ImgPinClose" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinClose_Dark.png" />
+							<Setter TargetName="PART_ImgPinClose" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinClose_Dark.png" />
 						</DataTrigger>
 						<MultiDataTrigger>
 							<MultiDataTrigger.Conditions>
 								<Condition Binding="{Binding Path=IsActive}" Value="True" />
 							</MultiDataTrigger.Conditions>
 							<Setter TargetName="DocumentCloseButton" Property="Visibility" Value="Visible" />
-							<Setter TargetName="PART_ImgPinClose" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinClose_Dark.png" />
+							<Setter TargetName="PART_ImgPinClose" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinClose_Dark.png" />
 						</MultiDataTrigger>
 						<!--BD: 17.08.2020 use HideCommand if CanClose=false but CanHide=true-->
 						<MultiDataTrigger>
@@ -1178,7 +1179,7 @@
 							<Setter TargetName="DocumentCloseButton" Property="Visibility" Value="Collapsed" />
 						</MultiDataTrigger>
 						<Trigger SourceName="DocumentCloseButton" Property="IsMouseOver" Value="True">
-							<Setter TargetName="PART_ImgPinClose" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinClose_Black.png" />
+							<Setter TargetName="PART_ImgPinClose" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinClose_Black.png" />
 						</Trigger>
 
 					</ControlTemplate.Triggers>
@@ -1229,8 +1230,8 @@
 							</Grid.RowDefinitions>
 							<Border
 								x:Name="Header"
-								Background="{DynamicResource AvalonDock_ThemeVS2010_BaseColor16}"
-								CornerRadius="2,2,0,0">
+								Background="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor16}"
+								CornerRadius="0">
 								<avalonDockControls:AnchorablePaneTitle Model="{Binding Model, RelativeSource={RelativeSource TemplatedParent}}" />
 							</Border>
 							<!--
@@ -1281,15 +1282,15 @@
 	</Style>
 
 	<Style x:Key="{x:Type avalonDockControls:LayoutDocumentFloatingWindowControl}" TargetType="{x:Type avalonDockControls:LayoutDocumentFloatingWindowControl}">
-		<Setter Property="Foreground" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor10}" />
-		<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor33}" />
-		<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor33}" />
+		<Setter Property="Foreground" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor10}" />
+		<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor33}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor33}" />
 		<Setter Property="BorderThickness" Value="1" />
 		<Setter Property="shell:WindowChrome.WindowChrome">
 			<Setter.Value>
 				<shell:WindowChrome
 					CaptionHeight="18"
-					CornerRadius="3"
+					CornerRadius="0"
 					GlassFrameThickness="0"
 					ResizeBorderThickness="10"
 					ShowSystemMenu="False" />
@@ -1310,7 +1311,7 @@
 									<!--  https://github.com/xceedsoftware/wpftoolkit/issues/1203  -->
 									<RowDefinition Height="*" />
 								</Grid.RowDefinitions>
-								<Border x:Name="Header" Padding="2,0,2,0">
+								<Border x:Name="Header" Padding="4">
 									<Grid UseLayoutRounding="True">
 										<Grid.ColumnDefinitions>
 											<ColumnDefinition Width="*" />
@@ -1329,13 +1330,13 @@
 											Command="{x:Static shell:SystemCommands.MaximizeWindowCommand}"
 											CommandParameter="{Binding RelativeSource={RelativeSource TemplatedParent}}"
 											Focusable="False"
-											Style="{StaticResource AvalonDock_ThemeVS2010_ButtonStyle}"
+											Style="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_ButtonStyle}"
 											ToolTip="{x:Static avalonDockProperties:Resources.Window_Maximize}"
 											Visibility="{Binding IsMaximized, RelativeSource={RelativeSource TemplatedParent}, Converter={avalonDockConverters:InverseBoolToVisibilityConverter}}">
 											<Image
 												x:Name="PART_ImgPinMaximize"
 												Width="13"
-												Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinMaximize.png" />
+												Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinMaximize.png" />
 										</Button>
 
 										<Button
@@ -1345,13 +1346,13 @@
 											Command="{x:Static shell:SystemCommands.RestoreWindowCommand}"
 											CommandParameter="{Binding RelativeSource={RelativeSource TemplatedParent}}"
 											Focusable="False"
-											Style="{StaticResource AvalonDock_ThemeVS2010_ButtonStyle}"
+											Style="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_ButtonStyle}"
 											ToolTip="{x:Static avalonDockProperties:Resources.Window_Restore}"
 											Visibility="{Binding IsMaximized, RelativeSource={RelativeSource TemplatedParent}, Converter={avalonDockConverters:BoolToVisibilityConverter}}">
 											<Image
 												x:Name="PART_ImgPinRestore"
 												Width="13"
-												Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinRestore.png" />
+												Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinRestore.png" />
 										</Button>
 
 										<Button
@@ -1360,13 +1361,13 @@
 											shell:WindowChrome.IsHitTestVisibleInChrome="True"
 											Command="{Binding Path=CloseWindowCommand, RelativeSource={RelativeSource TemplatedParent}}"
 											Focusable="False"
-											Style="{StaticResource AvalonDock_ThemeVS2010_ButtonStyle}"
+											Style="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_ButtonStyle}"
 											ToolTip="{x:Static avalonDockProperties:Resources.Document_Close}"
 											Visibility="{Binding Path=IsEnabled, RelativeSource={RelativeSource Self}, Mode=OneWay, Converter={avalonDockConverters:BoolToVisibilityConverter}}">
 											<Image
 												x:Name="PART_ImgPinClose"
 												Width="13"
-												Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinClose.png" />
+												Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinClose.png" />
 										</Button>
 									</Grid>
 								</Border>
@@ -1379,13 +1380,13 @@
 							<Setter TargetName="WindowBorder" Property="Padding" Value="3" />
 						</Trigger>
 						<Trigger SourceName="PART_PinMaximize" Property="IsMouseOver" Value="True">
-							<Setter TargetName="PART_ImgPinMaximize" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinMaximize_Black.png" />
+							<Setter TargetName="PART_ImgPinMaximize" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinMaximize_Black.png" />
 						</Trigger>
 						<Trigger SourceName="PART_PinRestore" Property="IsMouseOver" Value="True">
-							<Setter TargetName="PART_ImgPinRestore" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinRestore_Black.png" />
+							<Setter TargetName="PART_ImgPinRestore" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinRestore_Black.png" />
 						</Trigger>
 						<Trigger SourceName="PART_PinClose" Property="IsMouseOver" Value="True">
-							<Setter TargetName="PART_ImgPinClose" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinClose_Black.png" />
+							<Setter TargetName="PART_ImgPinClose" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinClose_Black.png" />
 						</Trigger>
 
 					</ControlTemplate.Triggers>
@@ -1396,14 +1397,14 @@
 	</Style>
 
 	<Style x:Key="{x:Type avalonDockControls:LayoutAnchorableFloatingWindowControl}" TargetType="{x:Type avalonDockControls:LayoutAnchorableFloatingWindowControl}">
-		<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor5}" />
-		<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor16}" />
+		<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor5}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor16}" />
 		<Setter Property="BorderThickness" Value="4" />
 		<Setter Property="shell:WindowChrome.WindowChrome">
 			<Setter.Value>
 				<shell:WindowChrome
 					CaptionHeight="18"
-					CornerRadius="7"
+					CornerRadius="0"
 					GlassFrameThickness="0"
 					ResizeBorderThickness="10" />
 			</Setter.Value>
@@ -1425,10 +1426,10 @@
 								</Grid.RowDefinitions>
 								<Border
 									x:Name="Header"
-									Padding="2,0,2,0"
-									Background="{DynamicResource AvalonDock_ThemeVS2010_BaseColor16}"
-									CornerRadius="1,1,0,0"
-									TextElement.Foreground="{DynamicResource AvalonDock_ThemeVS2010_BaseColor2}">
+									Padding="5"
+									Background="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor16}"
+									CornerRadius="0"
+									TextElement.Foreground="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor2}">
 									<Grid UseLayoutRounding="True">
 										<Grid.ColumnDefinitions>
 											<ColumnDefinition Width="*" />
@@ -1457,13 +1458,13 @@
 											DropDownContextMenu="{Binding Model.Root.Manager.AnchorableContextMenu, RelativeSource={RelativeSource TemplatedParent}}"
 											DropDownContextMenuDataContext="{Binding Path=SingleContentLayoutItem, RelativeSource={RelativeSource TemplatedParent}}"
 											Focusable="False"
-											Style="{StaticResource AvalonDock_ThemeVS2010_ToolButtonStyle}"
+											Style="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_ToolButtonStyle}"
 											ToolTip="{x:Static avalonDockProperties:Resources.Anchorable_CxMenu_Hint}"
 											Visibility="{Binding Path=Model.IsSinglePane, RelativeSource={RelativeSource TemplatedParent}, Converter={avalonDockConverters:BoolToVisibilityConverter}}">
 											<Image
 												x:Name="PART_ImgPinMenu"
 												Width="13"
-												Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinMenu.png"
+												Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinMenu.png"
 												Stretch="None" />
 										</avalonDockControls:DropDownButton>
 
@@ -1478,13 +1479,13 @@
 											Command="{x:Static shell:SystemCommands.MaximizeWindowCommand}"
 											CommandParameter="{Binding RelativeSource={RelativeSource TemplatedParent}}"
 											Focusable="False"
-											Style="{StaticResource AvalonDock_ThemeVS2010_ButtonStyle}"
+											Style="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_ButtonStyle}"
 											ToolTip="{x:Static avalonDockProperties:Resources.Window_Maximize}"
 											Visibility="{Binding IsMaximized, RelativeSource={RelativeSource TemplatedParent}, Converter={avalonDockConverters:InverseBoolToVisibilityConverter}}">
 											<Image
 												x:Name="PART_ImgPinMaximize"
 												Width="13"
-												Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinMaximize.png" />
+												Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinMaximize.png" />
 										</Button>
 
 										<Button
@@ -1496,13 +1497,13 @@
 											Command="{x:Static shell:SystemCommands.RestoreWindowCommand}"
 											CommandParameter="{Binding RelativeSource={RelativeSource TemplatedParent}}"
 											Focusable="False"
-											Style="{StaticResource AvalonDock_ThemeVS2010_ButtonStyle}"
+											Style="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_ButtonStyle}"
 											ToolTip="{x:Static avalonDockProperties:Resources.Window_Restore}"
 											Visibility="{Binding IsMaximized, RelativeSource={RelativeSource TemplatedParent}, Converter={avalonDockConverters:BoolToVisibilityConverter}}">
 											<Image
 												x:Name="PART_ImgPinRestore"
 												Width="13"
-												Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinRestore.png" />
+												Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinRestore.png" />
 										</Button>
 
 										<Button
@@ -1513,13 +1514,13 @@
 											shell:WindowChrome.IsHitTestVisibleInChrome="True"
 											Command="{Binding HideWindowCommand, RelativeSource={RelativeSource TemplatedParent}}"
 											Focusable="False"
-											Style="{StaticResource AvalonDock_ThemeVS2010_ButtonStyle}"
+											Style="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_ButtonStyle}"
 											ToolTip="{x:Static avalonDockProperties:Resources.Anchorable_BtnClose_Hint}"
 											Visibility="{Binding Path=IsEnabled, RelativeSource={RelativeSource Self}, Mode=OneWay, Converter={avalonDockConverters:BoolToVisibilityConverter}}">
 											<Image
 												x:Name="PART_ImgPinClose"
 												Width="13"
-												Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinClose.png" />
+												Source="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinClose.png" />
 										</Button>
 									</Grid>
 								</Border>
@@ -1532,12 +1533,12 @@
 							<Setter TargetName="WindowBorder" Property="Padding" Value="3" />
 						</Trigger>
 						<DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Model.SinglePane.SelectedContent.IsActive}" Value="True">
-							<Setter TargetName="Header" Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor15}" />
-							<Setter TargetName="Header" Property="TextElement.Foreground" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor3}" />
-							<Setter TargetName="PART_ImgPinClose" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinClose_Dark.png" />
-							<Setter TargetName="PART_ImgPinRestore" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinRestore_Dark.png" />
-							<Setter TargetName="PART_ImgPinMaximize" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinMaximize_Dark.png" />
-							<Setter TargetName="PART_ImgPinMenu" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinMenu_Dark.png" />
+							<Setter TargetName="Header" Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor15}" />
+							<Setter TargetName="Header" Property="TextElement.Foreground" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor3}" />
+							<Setter TargetName="PART_ImgPinClose" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinClose_Dark.png" />
+							<Setter TargetName="PART_ImgPinRestore" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinRestore_Dark.png" />
+							<Setter TargetName="PART_ImgPinMaximize" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinMaximize_Dark.png" />
+							<Setter TargetName="PART_ImgPinMenu" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinMenu_Dark.png" />
 						</DataTrigger>
 						<DataTrigger Binding="{Binding Model.SinglePane.SelectedContent.CanClose, RelativeSource={RelativeSource Mode=Self}}" Value="True">
 							<Setter TargetName="PART_PinClose" Property="Command" Value="{Binding CloseWindowCommand, RelativeSource={RelativeSource TemplatedParent}}" />
@@ -1545,19 +1546,19 @@
 
 						</DataTrigger>
 						<Trigger SourceName="SinglePaneContextMenu" Property="IsMouseOver" Value="True">
-							<Setter TargetName="PART_ImgPinMenu" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinMenu_Black.png" />
+							<Setter TargetName="PART_ImgPinMenu" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinMenu_Black.png" />
 						</Trigger>
 						<Trigger SourceName="SinglePaneContextMenu" Property="IsChecked" Value="True">
-							<Setter TargetName="PART_ImgPinMenu" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinMenu_Black.png" />
+							<Setter TargetName="PART_ImgPinMenu" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinMenu_Black.png" />
 						</Trigger>
 						<Trigger SourceName="PART_PinMaximize" Property="IsMouseOver" Value="True">
-							<Setter TargetName="PART_ImgPinMaximize" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinMaximize_Black.png" />
+							<Setter TargetName="PART_ImgPinMaximize" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinMaximize_Black.png" />
 						</Trigger>
 						<Trigger SourceName="PART_PinRestore" Property="IsMouseOver" Value="True">
-							<Setter TargetName="PART_ImgPinRestore" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinRestore_Black.png" />
+							<Setter TargetName="PART_ImgPinRestore" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinRestore_Black.png" />
 						</Trigger>
 						<Trigger SourceName="PART_PinClose" Property="IsMouseOver" Value="True">
-							<Setter TargetName="PART_ImgPinClose" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VS2010/Images/PinClose_Black.png" />
+							<Setter TargetName="PART_ImgPinClose" Property="Source" Value="/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Images/PinClose_Black.png" />
 						</Trigger>
 					</ControlTemplate.Triggers>
 				</ControlTemplate>
@@ -1566,11 +1567,11 @@
 	</Style>
 
 	<Style x:Key="{x:Type avalonDockControls:LayoutAutoHideWindowControl}" TargetType="{x:Type avalonDockControls:LayoutAutoHideWindowControl}">
-		<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor5}" />
+		<Setter Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor5}" />
 	</Style>
 
 
-	<Style x:Key="AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemFocusVisual">
+	<Style x:Key="AvalonDock_ThemeVisualStudio2010Blue_NavigatorWindowListBoxItemFocusVisual">
 		<Setter Property="Control.Template">
 			<Setter.Value>
 				<ControlTemplate>
@@ -1583,25 +1584,25 @@
 			</Setter.Value>
 		</Setter>
 	</Style>
-	<LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemHoverFill" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
+	<LinearGradientBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_NavigatorWindowListBoxItemHoverFill" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
 		<GradientStop Offset="0" Color="#FFF1FBFF" />
 		<GradientStop Offset="1" Color="#FFD5F1FE" />
 	</LinearGradientBrush>
-	<LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemSelectedFill" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
+	<LinearGradientBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_NavigatorWindowListBoxItemSelectedFill" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
 		<GradientStop Offset="0" Color="#FFD9F4FF" />
 		<GradientStop Offset="1" Color="#FF9BDDFB" />
 	</LinearGradientBrush>
-	<LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemSelectedInactiveFill" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
+	<LinearGradientBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_NavigatorWindowListBoxItemSelectedInactiveFill" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
 		<GradientStop Offset="0" Color="#FFEEEDED" />
 		<GradientStop Offset="1" Color="#FFDDDDDD" />
 	</LinearGradientBrush>
-	<LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemSelectedHoverFill" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
+	<LinearGradientBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_NavigatorWindowListBoxItemSelectedHoverFill" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
 		<GradientStop Offset="0" Color="#FFEAF9FF" />
 		<GradientStop Offset="1" Color="#FFC9EDFD" />
 	</LinearGradientBrush>
 
-	<Style x:Key="AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemStyle" TargetType="ListBoxItem">
-		<Setter Property="FocusVisualStyle" Value="{StaticResource AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemFocusVisual}" />
+	<Style x:Key="AvalonDock_ThemeVisualStudio2010Blue_NavigatorWindowListBoxItemStyle" TargetType="ListBoxItem">
+		<Setter Property="FocusVisualStyle" Value="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_NavigatorWindowListBoxItemFocusVisual}" />
 		<Setter Property="Background" Value="Transparent" />
 		<Setter Property="BorderBrush" Value="Transparent" />
 		<Setter Property="BorderThickness" Value="1" />
@@ -1616,12 +1617,12 @@
 						Background="{TemplateBinding Background}"
 						BorderBrush="{TemplateBinding BorderBrush}"
 						BorderThickness="{TemplateBinding BorderThickness}"
-						CornerRadius="2"
+						CornerRadius="0"
 						SnapsToDevicePixels="true">
 						<Border
 							x:Name="InnerBorder"
 							BorderThickness="1"
-							CornerRadius="1">
+							CornerRadius="0">
 							<Grid>
 								<Grid.RowDefinitions>
 									<RowDefinition MaxHeight="11" />
@@ -1640,14 +1641,14 @@
 					</Border>
 					<ControlTemplate.Triggers>
 						<Trigger Property="IsMouseOver" Value="true">
-							<Setter Property="Background" Value="{StaticResource AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemSelectedFill}" />
+							<Setter Property="Background" Value="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_NavigatorWindowListBoxItemSelectedFill}" />
 							<Setter Property="BorderBrush" Value="#FF98DDFB" />
 							<Setter TargetName="InnerBorder" Property="BorderBrush" Value="#80FFFFFF" />
 							<Setter TargetName="UpperHighlight" Property="Visibility" Value="Visible" />
 							<Setter TargetName="UpperHighlight" Property="Fill" Value="#40FFFFFF" />
 						</Trigger>
 						<Trigger Property="IsSelected" Value="true">
-							<Setter Property="Background" Value="{StaticResource AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemSelectedFill}" />
+							<Setter Property="Background" Value="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_NavigatorWindowListBoxItemSelectedFill}" />
 							<Setter Property="BorderBrush" Value="#FF98DDFB" />
 							<Setter TargetName="InnerBorder" Property="BorderBrush" Value="#80FFFFFF" />
 							<Setter TargetName="UpperHighlight" Property="Visibility" Value="Visible" />
@@ -1658,7 +1659,7 @@
                                 <Condition Property="IsSelected" Value="true"/>
                                 <Condition Property="IsMouseOver" Value="true"/>
                             </MultiTrigger.Conditions>
-                            <Setter Property="Background" Value="{StaticResource AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemSelectedHoverFill}"/>
+                            <Setter Property="Background" Value="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_NavigatorWindowListBoxItemSelectedHoverFill}"/>
                             <Setter Property="BorderBrush" Value="#FF98DDFB"/>
                         </MultiTrigger>-->
 						<Trigger Property="IsEnabled" Value="false">
@@ -1679,7 +1680,7 @@
                 <shell:WindowChrome
                     ResizeBorderThickness="10"
                     CaptionHeight="16"
-                    CornerRadius="3,3,3,3"
+                    CornerRadius="0"
                     GlassFrameThickness="4"/>
             </Setter.Value>
         </Setter>-->
@@ -1689,10 +1690,10 @@
 					<Grid>
 						<Border
 							x:Name="WindowBorder"
-							Background="{DynamicResource AvalonDock_ThemeVS2010_BaseColor2}"
+							Background="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor2}"
 							BorderBrush="{DynamicResource {x:Static SystemColors.ControlDarkBrushKey}}"
 							BorderThickness="1"
-							CornerRadius="3">
+							CornerRadius="0">
 							<Grid>
 								<Grid.RowDefinitions>
 									<RowDefinition Height="54" />
@@ -1733,8 +1734,8 @@
 								<Border
 									Grid.Row="1"
 									MinHeight="200"
-									Background="{DynamicResource AvalonDock_ThemeVS2010_BaseColor7}"
-									BorderBrush="{DynamicResource AvalonDock_ThemeVS2010_BaseColor11}"
+									Background="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor7}"
+									BorderBrush="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor11}"
 									BorderThickness="0,1,0,0">
 									<Grid Margin="5">
 										<Grid.ColumnDefinitions>
@@ -1757,7 +1758,7 @@
 												MaxHeight="400"
 												Background="Transparent"
 												BorderThickness="0"
-												ItemContainerStyle="{StaticResource AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemStyle}"
+												ItemContainerStyle="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_NavigatorWindowListBoxItemStyle}"
 												ItemsSource="{Binding Anchorables}"
 												SelectedItem="{Binding SelectedAnchorable, Mode=TwoWay}">
 												<ListBox.ItemTemplate>
@@ -1794,7 +1795,7 @@
 												MaxHeight="400"
 												Background="Transparent"
 												BorderThickness="0"
-												ItemContainerStyle="{StaticResource AvalonDock_ThemeVS2010_NavigatorWindowListBoxItemStyle}"
+												ItemContainerStyle="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_NavigatorWindowListBoxItemStyle}"
 												ItemsSource="{Binding Documents}"
 												SelectedItem="{Binding SelectedDocument, Mode=TwoWay}">
 												<ListBox.ItemTemplate>
@@ -1844,7 +1845,7 @@
 	<!--  ToggleDockingManager: theme toggle anchorable pane style  -->
 	<Style x:Key="ToggleAnchorablePaneControlStyle"
 		   TargetType="{x:Type avalonDockControls:LayoutAnchorablePaneControl}"
-		   BasedOn="{StaticResource AvalonDock_ThemeVS2010_AnchorablePaneControlStyle}">
+		   BasedOn="{StaticResource AvalonDock_ThemeVisualStudio2010Blue_AnchorablePaneControlStyle}">
 		<Setter Property="ContentTemplate">
 			<Setter.Value>
 				<DataTemplate>
@@ -1900,12 +1901,12 @@
 	<!--  Toggle sidebar foreground, kept in sync with the theme's auto hide tab text  -->
 	<SolidColorBrush x:Key="{x:Static avalonDockControls:ToggleDockButton.ForegroundBrushKey}" Color="White" po:Freeze="True" />
 
-	<!--  ToggleDockingManager: VS2010 theme ToggleDockButton style  -->
+	<!--  ToggleDockingManager: VisualStudio2010-Blue theme ToggleDockButton style  -->
 	<Style x:Key="{x:Type avalonDockControls:ToggleDockButton}" TargetType="{x:Type avalonDockControls:ToggleDockButton}">
 		<Setter Property="Background" Value="Transparent" />
 		<Setter Property="BorderBrush" Value="Transparent" />
 		<Setter Property="BorderThickness" Value="0" />
-		<Setter Property="Foreground" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor2}" />
+		<Setter Property="Foreground" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor2}" />
 		<Setter Property="Width" Value="{Binding ButtonSize, RelativeSource={RelativeSource AncestorType={x:Type avalonDock:ToggleDockingManager}}, FallbackValue=25}" />
 		<!--  Height is free so an icon-less button grows with its rotated title; MinHeight keeps icon buttons square.  -->
 		<Setter Property="MinHeight" Value="{Binding ButtonSize, RelativeSource={RelativeSource AncestorType={x:Type avalonDock:ToggleDockingManager}}, FallbackValue=25}" />
@@ -1923,7 +1924,7 @@
 						Background="{TemplateBinding Background}"
 						BorderBrush="{TemplateBinding BorderBrush}"
 						BorderThickness="{TemplateBinding BorderThickness}"
-						CornerRadius="4"
+						CornerRadius="0"
 						Padding="{TemplateBinding Padding}"
 						SnapsToDevicePixels="True">
 						<StackPanel x:Name="ContentPanel" Orientation="Horizontal"
@@ -1977,15 +1978,15 @@
 								</Setter.Value>
 							</Setter>
 						</DataTrigger>
-						<!--  States reuse the palette the VS2010 auto hide tabs use.  -->
+						<!--  States reuse the palette the VisualStudio2010-Blue auto hide tabs use.  -->
 						<Trigger Property="IsChecked" Value="True">
-							<Setter TargetName="Bd" Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor16}" />
-							<Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor14}" />
+							<Setter TargetName="Bd" Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor16}" />
+							<Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor14}" />
 							<Setter TargetName="Bd" Property="BorderThickness" Value="1" />
 						</Trigger>
 						<Trigger Property="IsMouseOver" Value="True">
-							<Setter TargetName="Bd" Property="Background" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor6}" />
-							<Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVS2010_BaseColor14}" />
+							<Setter TargetName="Bd" Property="Background" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor6}" />
+							<Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AvalonDock_ThemeVisualStudio2010Blue_BaseColor14}" />
 							<Setter TargetName="Bd" Property="BorderThickness" Value="0,0,2,0" />
 						</Trigger>
 						<Trigger Property="IsAnchorableFocused" Value="True">

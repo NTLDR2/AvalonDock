@@ -30,7 +30,7 @@ namespace AvalonDock
 	public class DockingManager : Control, IOverlayWindowHost, Core.Serialization.ISerializableDockingManager, Core.IDockingManager// , ILogicalChildrenContainer
 	{
 		/// <summary>
-		/// References the current theme resource dictionary when a <see cref="DictionaryTheme"/> is active.
+		/// References the theme resource dictionary this manager merged for the active <see cref="Theme"/> (URI or <see cref="DictionaryTheme"/>).
 		/// </summary>
 		private ResourceDictionary currentThemeResourceDictionary;
 
@@ -1536,49 +1536,17 @@ namespace AvalonDock
 		protected virtual void OnThemeChanged(DependencyPropertyChangedEventArgs e)
 		{
 			var oldTheme = e.OldValue as Theme;
-			var resources = Resources;
+			var newTheme = e.NewValue as Theme;
 
 			// Detached windows are roots of their own visual tree and do not pick the theme up implicitly.
 			foreach (var entry in _detachedAnchorables.Values)
-				entry.Window.UpdateThemeResources(oldTheme, e.NewValue as Theme);
+				entry.Window.UpdateThemeResources(oldTheme, newTheme);
 
-			if (oldTheme != null) // remove old theme from resource dictionary if present
-			{
-				if (oldTheme is DictionaryTheme) // We are using AvalonDock's own DictionaryTheme class
-				{
-					if (currentThemeResourceDictionary != null)
-					{
-						resources.MergedDictionaries.Remove(currentThemeResourceDictionary);
-						currentThemeResourceDictionary = null;
-					}
-				}
-				else // We are using standard ResourceDictionaries
-				{ // Lockup the old theme and remove it from resource dictionary
-					var resourceDictionaryToRemove =
-						resources.MergedDictionaries.FirstOrDefault(r => r.Source == oldTheme.GetResourceUri());
-					if (resourceDictionaryToRemove != null)
-					{
-						resources.MergedDictionaries.Remove(
-							resourceDictionaryToRemove);
-					}
-				}
-			}
-
-			if (e.NewValue as Theme != null) // Add new theme into resource dictionary if present
-			{
-				if (e.NewValue as Theme is DictionaryTheme theme)
-				{
-					currentThemeResourceDictionary = theme.ThemeResourceDictionary;
-					resources.MergedDictionaries.Add(currentThemeResourceDictionary);
-				}
-				else // We are using standard ResourceDictionaries -> Add new theme resource
-				{
-					resources.MergedDictionaries.Add(new ResourceDictionary { Source = (e.NewValue as Theme).GetResourceUri() });
-				}
-			}
+			// Remove exactly the dictionary this manager merged earlier, then merge the new theme's dictionary.
+			ThemeResourceAttacher.Apply(Resources, ref currentThemeResourceDictionary, newTheme);
 
 			foreach (var fwc in _fwList) // Update theme resources in floating window controls
-				fwc.UpdateThemeResources(oldTheme);
+				fwc.UpdateThemeResources();
 
 			_navigatorWindow?.UpdateThemeResources();  // Update theme resources in related AvalonDock controls
 			_overlayWindow?.UpdateThemeResources();

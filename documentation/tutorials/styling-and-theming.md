@@ -37,7 +37,7 @@ Across the three theme category packages (`Type3New`, `Type2Hybrid`, `Type1Legac
 |:------------|:--------------|:--------------|:--------|
 | `VS2026DarkTheme` | `AvalonDock.Themes.Type3New` | `Dirkster.AvalonDock.Themes.Type3New` | Dark |
 | `VS2026LightTheme` | `AvalonDock.Themes.Type3New` | `Dirkster.AvalonDock.Themes.Type3New` | Light |
-| `VS2010Theme` | `AvalonDock.Themes.Type1Legacy` | `Dirkster.AvalonDock.Themes.Type1Legacy` | Blue-Gray |
+| `VisualStudio2010BlueTheme` | `AvalonDock.Themes.Type1Legacy` | `Dirkster.AvalonDock.Themes.Type1Legacy` | Blue-Gray |
 | `ExpressionDarkTheme` | `AvalonDock.Themes.Type1Legacy` | `Dirkster.AvalonDock.Themes.Type1Legacy` | Dark |
 | `ExpressionLightTheme` | `AvalonDock.Themes.Type1Legacy` | `Dirkster.AvalonDock.Themes.Type1Legacy` | Light |
 | `MetroTheme` | `AvalonDock.Themes.Type1Legacy` | `Dirkster.AvalonDock.Themes.Type1Legacy` | Light |
@@ -48,7 +48,7 @@ Across the three theme category packages (`Type3New`, `Type2Hybrid`, `Type1Legac
 
 ## Step 2: Create a Custom Corporate XAML Theme
 
-Before building the theme selector, let's add a custom corporate theme (`CorporateTheme`) built on top of `Dirkster.AvalonDock.Themes.Type3New` rounded-tab templates using verified `AvalonDock.Themes.Type3New.Themes.ResourceKeys` overrides.
+Before building the theme selector, let's add a custom corporate theme (`CorporateTheme`) built on top of `Dirkster.AvalonDock.Themes.Type3New` VS 2022 templates using verified `AvalonDock.Themes.Type3New.Themes.ResourceKeys` overrides.
 
 ### `Themes/BrandOverrides.xaml`
 
@@ -104,7 +104,7 @@ Create a `Themes` folder and add `Themes/BrandOverrides.xaml` containing just yo
 
 ### `Themes/CorporateTheme.xaml`
 
-Create `Themes/CorporateTheme.xaml` merging the VS 2022 rounded-tab `Generic.xaml` templates first and `BrandOverrides.xaml` last (in `MergedDictionaries`, later dictionaries override keys from earlier ones):
+Create `Themes/CorporateTheme.xaml` merging the VS 2022 `Generic.xaml` templates first and `BrandOverrides.xaml` last (in `MergedDictionaries`, later dictionaries override keys from earlier ones):
 
 ```xml
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -126,7 +126,7 @@ namespace AvalonDockThemeDemo.Themes;
 
 public sealed class CorporateTheme : Theme
 {
-    public override string Name => "Corporate Teal";
+    protected override string DefaultName => "Corporate Teal";
 
     public override Uri GetResourceUri()
     {
@@ -154,14 +154,9 @@ namespace AvalonDockThemeDemo.Themes;
 
 public sealed class NordFrostTheme : DictionaryTheme
 {
-    public NordFrostTheme()
-        : base(BuildDictionary())
-    {
-    }
+    protected override string DefaultName => "Nord Frost";
 
-    public override string Name => "Nord Frost";
-
-    private static ResourceDictionary BuildDictionary()
+    protected override ResourceDictionary CreateResourceDictionary()
     {
         var dict = new VS2022DarkTheme().ThemeResourceDictionary;
 
@@ -219,7 +214,7 @@ public sealed record ThemeOption(
     {
         new("vs2026-dark",    "Visual Studio 2026 Dark",  IsDark: true,  () => new VS2026DarkTheme()),
         new("vs2026-light",   "Visual Studio 2026 Light", IsDark: false, () => new VS2026LightTheme()),
-        new("vs2010",         "Visual Studio 2010",       IsDark: false, () => new VS2010Theme()),
+        new("vs2010-blue",    "Visual Studio 2010 Blue",  IsDark: false, () => new VisualStudio2010BlueTheme()),
         new("expr-dark",      "Expression Dark",          IsDark: true,  () => new ExpressionDarkTheme()),
         new("expr-light",     "Expression Light",         IsDark: false, () => new ExpressionLightTheme()),
         new("metro",          "Metro",                    IsDark: false, () => new MetroTheme()),

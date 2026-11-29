@@ -3,7 +3,7 @@
 		<AssemblyName>AvalonDock.Themes.Type1Legacy</AssemblyName>
 		<RootNamespace>AvalonDock.Themes.Type1Legacy</RootNamespace>
 		<PackageId>Dirkster.AvalonDock.Themes.Type1Legacy</PackageId>
-		<Description>Classic URI-based WPF themes (Aero, Expression Dark/Light, Metro, VS2010) for AvalonDock.</Description>
+		<Description>Classic URI-based WPF themes (Aero, Expression Dark/Light, Metro, Visual Studio 2010 Blue) for AvalonDock.</Description>
 		<TargetFrameworks>$(ComponentTargetFrameworks)</TargetFrameworks>
 		<UseWPF>true</UseWPF>
 		<AssemblyOriginatorKeyFile>sn.snk</AssemblyOriginatorKeyFile>

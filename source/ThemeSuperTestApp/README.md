@@ -3,8 +3,8 @@
 `ThemeSuperTestApp` is a dedicated WPF visual inspection, performance-profiling, best-practices auditing, and multimodal Antigravity bridge workbench for **AvalonDock v5** themes on **`.NET Framework 4.8` (`net48`)**.
 
 > **Companion Technical Reports & Agent Skill:**
-> - [THEMES.md](../Components/THEMES.md) — Complete inventory of all 18 built-in themes across 4 assemblies (`AvalonDock` + `AvalonDock.Themes.{Type1Legacy,Type2Hybrid,Type3New}`).
 > - [THEMES-ANALYSIS-AND-BEST-PRACTICES.md](../Components/THEMES-ANALYSIS-AND-BEST-PRACTICES.md) — Architectural analysis of `Type1Legacy` (`Theme`), `Type2Hybrid` (`DictionaryTheme`), and `Type3New` (`VsTheme : DictionaryTheme`) and `net48` vs. modern `.NET` WPF best practices.
+> - [documentation/themes/index.md](../../documentation/themes/index.md) — Complete inventory of all 18 built-in themes across 4 assemblies (`AvalonDock` + `AvalonDock.Themes.{Type1Legacy,Type2Hybrid,Type3New}`).
 > - [.agents/skills/theme-super-test-bridge/SKILL.md](../../.agents/skills/theme-super-test-bridge/SKILL.md) — Workspace skill enabling Antigravity to inspect `F12` snapshots and remote-control a live `ThemeSuperTestApp.exe` session over XML.
 
 ---
@@ -35,7 +35,7 @@ At the top of `ShellView`, an always-visible two-row command header provides ins
 
 | Tool | Shortcut | Best-Practice Issue Diagnosed |
 | :--- | :--- | :--- |
-| **1. Theme Architecture & Profiler** (`ThemeProfilerViewModel`) | `Ctrl+Alt+P` | Measures cold `new XxxTheme()` constructor latency and managed `KB` allocation (`Theme (URI)` `~0.2 ms / 8 KB` vs. eager `DictionaryTheme` `~2–58 ms / 500–1,700 KB`), full 18-theme `OnThemeChanged` + WPF `Render` sweep latency, and missing `[XmlnsDefinition]` mappings. |
+| **1. Theme Architecture & Profiler** (`ThemeProfilerViewModel`) | `Ctrl+Alt+P` | Measures cold `new XxxTheme()` + first-read `ThemeResourceDictionary` materialization latency and managed `KB` allocation (`Theme (URI)` `~0.2 ms / 8 KB` vs. `DictionaryTheme` lazy palette/BAML build `~2–26 ms / 500–1,700 KB`), full 18-theme `OnThemeChanged` + WPF `Render` sweep latency, and missing `[XmlnsDefinition]` mappings. |
 | **2. Resource & `Freezable` Auditor** (`ResourceAuditorViewModel`) | `Ctrl+Alt+R` | Walks root and nested `MergedDictionaries` in exact WPF lookup precedence order, renders color swatches and `#AARRGGBB` hex codes, flags **unfrozen `Freezable`s** (`!IsFrozen`), and computes cross-theme semantic `ResourceKeys` / `ImplicitStyle` parity diffs. |
 | **3. Multi-Window Dict Sharing** (`WindowSharingTrackerViewModel`) | `Ctrl+Alt+W` | Uses `RuntimeHelpers.GetHashCode(dict)` across `DockingManager`, `LayoutFloatingWindowControl`, `DetachedAnchorableWindow`, `NavigatorWindow`, and `OverlayWindow` to contrast `DictionaryTheme`'s `O(1)` shared `Ref #1` instance against URI `Theme`s' per-window duplicated BAML parses. |
 | **4. WPF XAML Binding & Resource Trace** (`WpfTraceListenerViewModel`) | `Ctrl+Alt+T` | Hooks `PresentationTraceSources` (`DataBindingSource`, `ResourceDictionarySource`, `MarkupSource`) in-process on `net48` to catch `System.Windows.Data Error: 40` and `{DynamicResource}` misses tagged with the active theme. |

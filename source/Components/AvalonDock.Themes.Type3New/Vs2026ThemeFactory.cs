@@ -1,6 +1,4 @@
 using System;
-using System.IO;
-using System.Reflection;
 using System.Windows;
 
 namespace AvalonDock.Themes.Type3New
@@ -27,37 +25,16 @@ namespace AvalonDock.Themes.Type3New
 		/// <exception cref="InvalidOperationException">Thrown if either the base or override resource cannot be found.</exception>
 		public static ResourceDictionary Build(string baseVsThemeResource, string jsonOverrideResource, Uri genericXamlUri)
 		{
-			VsThemeColorPalette basePalette;
-			using (var baseStream = OpenResource(baseVsThemeResource))
-			{
-				basePalette = VsThemeParser.Parse(baseStream);
-			}
+			var basePalette = EmbeddedVsThemeFactory.LoadPalette(baseVsThemeResource);
 
 			VsThemeColorPalette overrides;
-			using (var jsonStream = OpenResource(jsonOverrideResource))
+			using (var jsonStream = EmbeddedVsThemeFactory.OpenResource(jsonOverrideResource))
 			{
 				overrides = VsJsonThemeParser.Parse(jsonStream);
 			}
 
 			var merged = basePalette.Merge(overrides);
 			return VsThemeResourceBuilder.Build(merged, genericXamlUri);
-		}
-
-		/// <summary>
-		/// Opens an embedded manifest resource stream from the current assembly.
-		/// </summary>
-		/// <param name="name">The fully qualified name of the embedded resource.</param>
-		/// <returns>A <see cref="Stream"/> containing the resource data.</returns>
-		/// <exception cref="InvalidOperationException">Thrown if the resource with the specified name does not exist.</exception>
-		private static Stream OpenResource(string name)
-		{
-			var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(name);
-			if (stream == null)
-			{
-				throw new InvalidOperationException($"Embedded resource '{name}' was not found.");
-			}
-
-			return stream;
 		}
 	}
 }

@@ -357,45 +357,11 @@ namespace AvalonDock.Controls
 		}
 
 		/// <summary>
-		/// Updates the theme resources.
+		/// Replaces this window's theme resources with those of the docking manager's current theme.
 		/// </summary>
-		/// <param name="oldTheme">The old theme.</param>
-		internal virtual void UpdateThemeResources(Theme oldTheme = null)
+		internal virtual void UpdateThemeResources()
 		{
-			if (oldTheme != null) // Remove the old theme if present
-			{
-				if (oldTheme is DictionaryTheme)
-				{
-					if (currentThemeResourceDictionary != null)
-					{
-						Resources.MergedDictionaries.Remove(currentThemeResourceDictionary);
-						currentThemeResourceDictionary = null;
-					}
-				}
-				else
-				{
-					var resourceDictionaryToRemove =
-						Resources.MergedDictionaries.FirstOrDefault(r => r.Source == oldTheme.GetResourceUri());
-					if (resourceDictionaryToRemove != null)
-					{
-						Resources.MergedDictionaries.Remove(
-							resourceDictionaryToRemove);
-					}
-				}
-			}
-
-			// Implicit parameter to this method is the new theme already set here
-			var manager = _model.Root?.Manager;
-			if (manager?.Theme == null) return;
-			if (manager.Theme is DictionaryTheme dictionaryTheme)
-			{
-				currentThemeResourceDictionary = dictionaryTheme.ThemeResourceDictionary;
-				Resources.MergedDictionaries.Add(currentThemeResourceDictionary);
-			}
-			else
-			{
-				Resources.MergedDictionaries.Add(new ResourceDictionary { Source = manager.Theme.GetResourceUri() });
-			}
+			ThemeResourceAttacher.Apply(Resources, ref currentThemeResourceDictionary, _model.Root?.Manager?.Theme);
 		}
 
 		/// <summary>

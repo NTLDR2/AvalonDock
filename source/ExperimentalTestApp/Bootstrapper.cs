@@ -32,8 +32,8 @@ namespace ExperimentalTestApp
 	/// </remarks>
 	public sealed class Bootstrapper : BootstrapperBase
 	{
-		/// <summary>The AvalonDock theme applied at start-up (<c>AvalonDock.Themes.Type1Legacy.VS2010Theme</c>).</summary>
-		public const string DefaultThemeName = "VS2010";
+		/// <summary>The AvalonDock theme applied at start-up (<c>AvalonDock.Themes.Type1Legacy.VisualStudio2010BlueTheme</c>).</summary>
+		public const string DefaultThemeName = "VisualStudio2010-Blue";
 
 		private readonly SimpleContainer _container = new SimpleContainer();
 
@@ -75,7 +75,7 @@ namespace ExperimentalTestApp
 
 			var themeManager = new ThemeManager(new Theme[]
 			{
-				new VS2010Theme(),
+				new VisualStudio2010BlueTheme(),
 				new Vs2013LightTheme(),
 				new Vs2013BlueTheme(),
 				new Vs2013DarkTheme(),

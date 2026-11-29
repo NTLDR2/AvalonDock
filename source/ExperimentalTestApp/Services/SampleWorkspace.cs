@@ -94,7 +94,7 @@ namespace ExperimentalTestApp.Services
 				"  * Edit this text - a dot appears in the tab. Close the tab and answer the Save/Discard/Cancel prompt.\n" +
 				"  * Drag tabs and tool windows around, tear them off into floating windows, pin/unpin tool windows.\n" +
 				"  * Toggle tool windows with their shortcuts (View menu) - e.g. Ctrl+Shift+E for the Explorer.\n" +
-				"  * Switch themes with the combo box (VS2010 is the default).\n" +
+				"  * Switch themes with the combo box (Visual Studio 2010 Blue is the default).\n" +
 				"  * Layout > Save, rearrange everything, then Layout > Load or Reset.\n\n" +
 				"Watch the 'Caliburn Log' and 'Event Bus' tool windows while you do it.\n";
 

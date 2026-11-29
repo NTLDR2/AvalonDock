@@ -1,3 +1,5 @@
+using System.Windows;
+
 namespace AvalonDock.Themes.Type2Hybrid
 {
 	/// <summary>
@@ -7,10 +9,16 @@ namespace AvalonDock.Themes.Type2Hybrid
 	{
 		/// <summary>
 		/// Initializes a new instance of the <see cref="Vs2013BlueTheme"/> class.
+		/// The resource dictionary is built on first use.
 		/// </summary>
 		public Vs2013BlueTheme()
-			: base(VsThemePaletteFactory.BuildDictionary(VsThemeResources.Blue))
 		{
+		}
+
+		/// <inheritdoc/>
+		protected override ResourceDictionary CreateResourceDictionary()
+		{
+			return VsThemePaletteFactory.BuildDictionary(VsThemeResources.Blue);
 		}
 	}
 }

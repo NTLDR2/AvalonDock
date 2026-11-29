@@ -142,45 +142,15 @@ namespace AvalonDock.Controls
 		}
 
 		/// <summary>
-		/// Executes the update Theme Resources operation.
+		/// Replaces this window's theme resources with those of the docking manager's current theme.
 		/// </summary>
-		/// <param name="oldTheme">The old Theme.</param>
-		internal void UpdateThemeResources(Theme oldTheme = null)
+		/// <remarks>
+		/// The overlay window is reused across drags, so the dictionary merged earlier must be removed here;
+		/// otherwise every theme switch would add another dictionary.
+		/// </remarks>
+		internal void UpdateThemeResources()
 		{
-			if (oldTheme != null) // Remove the old theme if present
-			{
-				if (oldTheme is DictionaryTheme)
-				{
-					if (currentThemeResourceDictionary != null)
-					{
-						Resources.MergedDictionaries.Remove(currentThemeResourceDictionary);
-						currentThemeResourceDictionary = null;
-					}
-				}
-				else
-				{
-					var resourceDictionaryToRemove =
-						Resources.MergedDictionaries.FirstOrDefault(r => r.Source == oldTheme.GetResourceUri());
-					if (resourceDictionaryToRemove != null)
-					{
-						Resources.MergedDictionaries.Remove(
-							resourceDictionaryToRemove);
-					}
-				}
-			}
-
-			if (_host.Manager.Theme != null) // Implicit parameter to this method is the new theme already set here
-			{
-				if (_host.Manager.Theme is DictionaryTheme theme)
-				{
-					currentThemeResourceDictionary = theme.ThemeResourceDictionary;
-					Resources.MergedDictionaries.Add(currentThemeResourceDictionary);
-				}
-				else
-				{
-					Resources.MergedDictionaries.Add(new ResourceDictionary() { Source = _host.Manager.Theme.GetResourceUri() });
-				}
-			}
+			ThemeResourceAttacher.Apply(Resources, ref currentThemeResourceDictionary, _host.Manager?.Theme);
 		}
 
 		/// <summary>

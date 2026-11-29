@@ -57,11 +57,11 @@ namespace AvalonDockTest
 		}
 
 		[Test]
-		public void VS2010Theme_MenuItemExStyle_SetsContentAlignmentExplicitly()
+		public void VisualStudio2010BlueTheme_MenuItemExStyle_SetsContentAlignmentExplicitly()
 		{
 			_ = new Border();
-			var dict = new ResourceDictionary { Source = new VS2010Theme().GetResourceUri() };
-			var paneStyle = dict["AvalonDock_ThemeVS2010_DocumentPaneControlStyle"] as Style;
+			var dict = new ResourceDictionary { Source = new VisualStudio2010BlueTheme().GetResourceUri() };
+			var paneStyle = dict["AvalonDock_ThemeVisualStudio2010Blue_DocumentPaneControlStyle"] as Style;
 			Assert.That(paneStyle, Is.Not.Null);
 
 			var template = paneStyle!.Setters.OfType<Setter>()

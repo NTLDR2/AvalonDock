@@ -1,5 +1,4 @@
-using System.IO;
-using System.Reflection;
+using System.Windows;
 
 namespace AvalonDock.Themes.Type3New
 {
@@ -10,15 +9,16 @@ namespace AvalonDock.Themes.Type3New
 	{
 		/// <summary>
 		/// Initializes a new instance of the <see cref="VS2015BlueTheme"/> class.
+		/// The resource dictionary is built on first use.
 		/// </summary>
 		public VS2015BlueTheme()
-			: base(LoadEmbeddedResource("AvalonDock.Themes.Type3New.Resources.vs2015blue.vstheme"))
 		{
 		}
 
-		private static Stream LoadEmbeddedResource(string name)
+		/// <inheritdoc/>
+		protected override ResourceDictionary CreateResourceDictionary()
 		{
-			return Assembly.GetExecutingAssembly().GetManifestResourceStream(name);
+			return EmbeddedVsThemeFactory.Build("AvalonDock.Themes.Type3New.Resources.vs2015blue.vstheme", null);
 		}
 	}
 }

@@ -73,7 +73,7 @@ dockManager.Theme = new ExpressionLightTheme();
 | `/AvalonDock.Themes.Type1Legacy;component/Themes/Expression/Theme.xaml` | Shared control templates merged by `DarkTheme.xaml` and `LightTheme.xaml` |
 
 {: .note }
-AvalonDock v5 includes updated docking target overlay hints (`#494`, `#634`) and native [`ToggleDockingManager`]({{ site.baseurl }}{% link guides/toggle-docking-manager.md %}) sidebar support (`#636`) in both `ExpressionDarkTheme` and `ExpressionLightTheme`.
+AvalonDock v5 includes updated docking target overlay hints (`#494`, `#634`), native [`ToggleDockingManager`]({{ site.baseurl }}{% link guides/toggle-docking-manager.md %}) sidebar support (`#636`), `100%` frozen brushes (`po:Freeze="True"`) and cached `ExpressionSplineBorder` geometry, `LayoutDocumentPane.ShowHeader` visibility support, and working auto-hide flyout header right-click context menus in both `ExpressionDarkTheme` and `ExpressionLightTheme`.
 
 ---
 

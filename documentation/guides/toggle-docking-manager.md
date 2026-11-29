@@ -57,7 +57,7 @@ dockManager.LayoutPriority = DockLayoutPriority.BottomFullWidth;
 
 `ToggleDockingManager` works out of the box with **every** AvalonDock theme category package:
 - `Dirkster.AvalonDock.Themes.Type3New` (`VS2015*`, `VS2022*`, `VS2026*`) and `Dirkster.AvalonDock.Themes.Type2Hybrid` (`Vs2013*`)
-- `Dirkster.AvalonDock.Themes.Type1Legacy` (`VS2010`, `Expression`, `Metro`, `Aero`) and built-in `GenericTheme`
+- `Dirkster.AvalonDock.Themes.Type1Legacy` (`VisualStudio2010-Blue`, `Expression`, `Metro`, `Aero`) and built-in `GenericTheme`
 
 | Dark Theme | Light Theme |
 |:-----------|:------------|

@@ -20,7 +20,7 @@ namespace AvalonDockTest
 	using AvalonDock.Themes.Type3New;
 
 	/// <summary>
-	/// Regression tests for #683 and v5.1.0 theme invariants across <see cref="VS2010Theme"/> (<c>Type1Legacy</c>),
+	/// Regression tests for #683 and v5.1.0 theme invariants across <see cref="VisualStudio2010BlueTheme"/> (<c>Type1Legacy</c>),
 	/// <c>AvalonDock.Themes.Type2Hybrid</c> (VS2013), and <c>AvalonDock.Themes.Type3New</c> (VS2015, VS2022, VS2026):
 	/// frozen palette brushes, <see cref="ToggleDockingManager"/> styles, detached window context-menu
 	/// wiring, and leak-free runtime <see cref="DictionaryTheme"/> switching.
@@ -107,7 +107,7 @@ namespace AvalonDockTest
 			var dockManager = new DockingManager();
 			var sequence = new Theme[]
 			{
-				new VS2010Theme(),
+				new VisualStudio2010BlueTheme(),
 				new Vs2013DarkTheme(),
 				new Vs2013BlueTheme(),
 				new VS2015DarkTheme(),
@@ -205,10 +205,42 @@ namespace AvalonDockTest
 		}
 
 		[Test]
-		public void VS2010Theme_ProvidesToggleDockingManagerStyles()
+		public void VisualStudio2010BlueTheme_UsesRenamedIdentity()
 		{
 			_ = new Border();
-			var dict = new ResourceDictionary { Source = new VS2010Theme().GetResourceUri() };
+			var theme = new VisualStudio2010BlueTheme();
+			var dict = new ResourceDictionary { Source = theme.GetResourceUri() };
+
+			Assert.That(theme.Name, Is.EqualTo("VisualStudio2010-Blue"));
+			Assert.That(theme.GetResourceUri().OriginalString, Is.EqualTo("/AvalonDock.Themes.Type1Legacy;component/Themes/VisualStudio2010-Blue/Theme.xaml"));
+			Assert.That(FindInMergedDictionaries(dict, "AvalonDock_ThemeVisualStudio2010Blue_BaseColor1"), Is.InstanceOf<Brush>());
+			Assert.That(FindInMergedDictionaries(dict, "AvalonDock_ThemeVS2010_BaseColor1"), Is.Null, "The old VS2010 key prefix must be gone (hard rename).");
+		}
+
+		private static object FindInMergedDictionaries(ResourceDictionary dictionary, object key)
+		{
+			if (dictionary.Contains(key))
+			{
+				return dictionary[key];
+			}
+
+			foreach (var merged in dictionary.MergedDictionaries)
+			{
+				var value = FindInMergedDictionaries(merged, key);
+				if (value != null)
+				{
+					return value;
+				}
+			}
+
+			return null;
+		}
+
+		[Test]
+		public void VisualStudio2010BlueTheme_ProvidesToggleDockingManagerStyles()
+		{
+			_ = new Border();
+			var dict = new ResourceDictionary { Source = new VisualStudio2010BlueTheme().GetResourceUri() };
 
 			Assert.That(dict["ToggleAnchorablePaneControlStyle"], Is.InstanceOf<Style>());
 			Assert.That(dict[ToggleDockButton.ForegroundBrushKey], Is.InstanceOf<Brush>());
@@ -217,10 +249,10 @@ namespace AvalonDockTest
 		}
 
 		[Test]
-		public void VS2010Theme_ToggleAnchorablePaneTitle_TemplateResolvesAllResources()
+		public void VisualStudio2010BlueTheme_ToggleAnchorablePaneTitle_TemplateResolvesAllResources()
 		{
 			var host = new Border();
-			host.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new VS2010Theme().GetResourceUri() });
+			host.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new VisualStudio2010BlueTheme().GetResourceUri() });
 			var title = new ToggleAnchorablePaneTitle();
 			host.Child = title;
 

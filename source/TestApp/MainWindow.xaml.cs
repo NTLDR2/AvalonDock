@@ -288,7 +288,7 @@ namespace TestApp
 			Theme theme;
 			switch (themeTag)
 			{
-				case "VS2010": theme = new VS2010Theme(); break;
+				case "VisualStudio2010-Blue": theme = new VisualStudio2010BlueTheme(); break;
 				case "ExpressionDark": theme = new ExpressionDarkTheme(); break;
 				case "ExpressionLight": theme = new ExpressionLightTheme(); break;
 				case "Metro": theme = new MetroTheme(); break;

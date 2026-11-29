@@ -78,7 +78,7 @@ Each of the **3 theme category packages** targets `net48` exclusively with zero 
 |:--------|:------------------------------|
 | `Dirkster.AvalonDock.Themes.Type3New` | `AvalonDock.Themes.Type3New` — `VS2026{Dark,Light,Blue}Theme`, `VS2022{Dark,Light,Blue}Theme`, `VS2015{Dark,Light,Blue}Theme`, plus `VsTheme` (`.vstheme` / `.vstheme.gz` / zero-dependency VS2026 JSON) |
 | `Dirkster.AvalonDock.Themes.Type2Hybrid` | `AvalonDock.Themes.Type2Hybrid` — `Vs2013DarkTheme`, `Vs2013LightTheme`, `Vs2013BlueTheme` (`DictionaryTheme`) |
-| `Dirkster.AvalonDock.Themes.Type1Legacy` | `AvalonDock.Themes.Type1Legacy` — `VS2010Theme`, `ExpressionDarkTheme`, `ExpressionLightTheme`, `MetroTheme`, `AeroTheme` (`Theme` URI; paired with core `GenericTheme`) |
+| `Dirkster.AvalonDock.Themes.Type1Legacy` | `AvalonDock.Themes.Type1Legacy` — `VisualStudio2010BlueTheme`, `ExpressionDarkTheme`, `ExpressionLightTheme`, `MetroTheme`, `AeroTheme` (`Theme` URI; paired with core `GenericTheme`) |
 
 ---
 

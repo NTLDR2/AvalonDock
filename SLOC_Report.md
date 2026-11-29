@@ -1,60 +1,56 @@
 # AvalonDock Source Lines of Code (SLOC) Report
 
-**Updated:** 2026-11-27  
+**Updated:** 2026-11-29  
 **Repository Path:** `C:\SOFTDEV\AvalonDock-V5-NEW`  
-**Scope:** Source code and configuration files across the 13 shipped `Dirkster.AvalonDock*` NuGet packages, sample applications, and automated test suites (`AvalonDock.Serializer.Json` and `VS2013Test` were omitted, while `AvalonDock.Themes.VS` and `AvalonDock.Themes.VS2013` were restored on `net48` refactored to pure C# with zero `System.Text.Json`).
+**Scope:** Source code and configuration files across the **9** shipped `Dirkster.AvalonDock*` NuGet packages, sample applications, and automated test suites (`AvalonDock.Serializer.Json`, `AvalonDock.Themes.Arc`, `VS2013Test`, and `WinFormsTestApp` are permanently omitted; all 18 built-in themes ship consolidated across `AvalonDock` and `AvalonDock.Themes.{Type1Legacy,Type2Hybrid,Type3New}` on `net48` with zero `System.Text.Json`).
 
 ---
 
-## 1. Breakdown of Shipped Component Projects (`source/Components/*` — 13 Packages)
+## 1. Breakdown of Shipped Component Projects (`source/Components/*` — 9 Packages)
 
-These 13 projects produce the published `Dirkster.AvalonDock*` NuGet packages:
+These 9 projects produce the published `Dirkster.AvalonDock*` NuGet packages:
 
 | Component Project | Files | Total SLOC | C# SLOC | XAML SLOC | Other SLOC | Total Lines |
 |:---|---:|---:|---:|---:|---:|---:|
-| `AvalonDock` | 192 | **30,169** | 26,162 | 1,631 | 2,376 | 51,126 |
-| `AvalonDock.Themes.VS` | 39 | **9,416** | 1,469 | 6,397 | 1,550 | 11,678 |
-| `AvalonDock.Themes.Arc` | 16 | **4,375** | 150 | 4,208 | 17 | 5,494 |
-| `AvalonDock.Themes.VS2013` | 18 | **3,796** | 343 | 3,430 | 23 | 5,074 |
-| `AvalonDock.Themes.VS2010` | 6 | **2,043** | 33 | 1,993 | 17 | 2,259 |
-| `AvalonDock.Themes.Aero` | 9 | **2,035** | 141 | 1,877 | 17 | 2,335 |
-| `AvalonDock.Themes.Expression` | 12 | **2,002** | 111 | 1,874 | 17 | 2,347 |
-| `AvalonDock.Themes.Metro` | 6 | **1,903** | 31 | 1,855 | 17 | 2,067 |
-| `AvalonDock.Core` | 42 | **1,331** | 1,316 | 0 | 15 | 2,683 |
+| `AvalonDock` | 194 | **31,090** | 26,147 | 1,700 | 3,243 | 51,194 |
+| `AvalonDock.Themes.Type3New` | 36 | **8,632** | 1,568 | 7,020 | 44 | 10,097 |
+| `AvalonDock.Themes.Type1Legacy` | 23 | **8,339** | 366 | 7,954 | 19 | 8,994 |
+| `AvalonDock.Themes.Type2Hybrid` | 16 | **4,088** | 396 | 3,667 | 25 | 4,962 |
+| `AvalonDock.Core` | 42 | **1,332** | 1,316 | 0 | 16 | 2,683 |
 | `AvalonDock.Mvvm` | 8 | **510** | 492 | 0 | 18 | 819 |
 | `AvalonDock.Mvvm.CommunityToolkit` | 5 | **231** | 210 | 0 | 21 | 368 |
 | `AvalonDock.DependencyInjection` | 5 | **208** | 186 | 0 | 22 | 443 |
 | `AvalonDock.Serializer.Xml` | 2 | **56** | 38 | 0 | 18 | 92 |
-| **Components Subtotal** | **360** | **58,075** | **30,682** | **23,265** | **4,128** | **86,785** |
+| **Components Subtotal** | **331** | **54,486** | **30,719** | **20,341** | **3,426** | **79,652** |
 
 ---
 
 ## 2. Subfolder Breakdown of `source/Components/AvalonDock`
 
-| Subfolder | Files | Total SLOC | C# SLOC | XAML SLOC | `.resx` SLOC | Total Lines | Raw Size (KB) |
-|:---|---:|---:|---:|---:|---:|---:|---:|
-| `Controls/` | 75 | **15,078** | 15,078 | 0 | 0 | 28,638 | 931.9 KB |
-| `(Project Root)` (`DockingManager.cs`, `ToggleDockingManager.cs`, `LayoutSyncBridge.cs`, engines, events) | 26 | **5,998** | 5,962 | 0 | 0 | 9,428 | 340.9 KB |
-| `Layout/` | 43 | **3,318** | 3,318 | 0 | 0 | 5,305 | 158.0 KB |
-| `Properties/` (localized `Resources.*.resx` + `AssemblyInfo`) | 20 | **2,514** | 174 | 0 | 2,340 | 3,721 | 159.9 KB |
-| `Themes/` (`generic.xaml`, `Theme.cs`, `DictionaryTheme.cs`, `GenericTheme.cs`) | 5 | **1,683** | 52 | 1,631 | 0 | 1,855 | 85.4 KB |
-| `Commands/` | 8 | **649** | 649 | 0 | 0 | 979 | 19.6 KB |
-| `Serialization/` (`LayoutDtoMapper.cs`) | 1 | **553** | 553 | 0 | 0 | 661 | 19.3 KB |
-| `Converters/` | 14 | **376** | 376 | 0 | 0 | 539 | 16.3 KB |
-| **`AvalonDock` Subtotal** | **192** | **30,169** | **26,162** | **1,631** | **2,340** | **51,126** | **1,731.3 KB** |
+| Subfolder | Files |
+|:---|---:|
+| `Controls/` (pane controls, floating/detached windows, `OverlayWindow`, `NavigatorWindow`, `ToggleDockButtonBar`, `FreezableExtensions`) | 76 |
+| `(Project Root)` (`DockingManager.cs`, `ToggleDockingManager.cs`, `LayoutSyncBridge.cs`, `ThemeManager.cs`, engines, events) | 26 |
+| `Layout/` (`LayoutRoot`, `LayoutPanel`, `LayoutDocument`, `LayoutAnchorable`, panes, floating window models) | 43 |
+| `Properties/` (localized `Resources.*.resx` + `AssemblyInfo`) | 20 |
+| `Themes/` (`generic.xaml`, `Theme.cs`, `DictionaryTheme.cs`, `GenericTheme.cs`, `ThemeResourceAttacher.cs`, `NamespaceDoc.cs`) | 6 |
+| `Commands/` | 8 |
+| `Serialization/` (`LayoutDtoMapper.cs`) | 1 |
+| `Converters/` | 14 |
+| **`AvalonDock` Subtotal** | **194** |
 
 ---
 
-## 3. Sample Projects & Root `source/` Files
+## 3. Sample Projects & Test Suites (`source/*`)
 
 | Folder | Role |
 |:---|:---|
-| `AvalonDockCodeApp/` | Primary v5 MVVM + DI + `ToggleDockingManager` + `Arc` reference app |
-| `MVVMTestApp/` | Classic MVVM + `XmlLayoutSerializer` sample |
-| `TestApp/` | Classic `DockingManager` feature showcase |
-| `WinFormsTestApp/` | `WindowsFormsHost` / `ElementHost` interop sample (`VS2010Theme` default) |
+| `AvalonDockCodeApp/` | Primary v5 MVVM + DI + `ToggleDockingManager` + `VS2026DarkTheme` / `VS2026LightTheme` (`Type3New`) reference app |
+| `FrameWorklessMVVMTestApp/` | 100% frameworkless pure-BCL Mode-B (`DocumentsSource` / `AnchorablesSource`) + 18-theme (`VisualStudio2010-Blue` default) + `XmlLayoutSerializer` sample |
+| `TestApp/` | Classic XAML `DockingManager` feature showcase |
 | `MLibTest/` | MLib theming integration sample |
-| `CaliburnDockTestApp/` | Upstream Caliburn.Micro 4 integration sample |
-| `ExperimentalTestApp/` | Caliburn.Micro 6 + `DockLayout` reference sample |
-| `ThemeSuperTestApp/` | Caliburn.Micro 6 + classic `DockingManager` 20-theme visual debugger, 6-tool profiler/auditor & Antigravity XML `AgentBridge` |
+| `CaliburnDockTestApp/` | Modernized Caliburn.Micro 6.0.15-beta (`SimpleContainer`) Mode-B vs. `TabControl` synchronization harness |
+| `ExperimentalTestApp/` | Caliburn.Micro 6.0.15-beta + `DockLayout` + `IDockLayoutService` Mode-A reference sample (`VisualStudio2010-Blue` default) |
+| `ThemeSuperTestApp/` | Caliburn.Micro 6.0.15-beta + classic `DockingManager` **18-theme** visual debugger, 6-tool profiler/auditor & Antigravity XML `AgentBridge` |
 | `AvalonDocPanelMemoryLeaks/` | Memory-leak regression harness |
+| `AutomationTest/AvalonDockTest/` | NUnit 4 unit & STA test suite (`616` non-FlaUI tests) + FlaUI desktop UIA3 automation suite |

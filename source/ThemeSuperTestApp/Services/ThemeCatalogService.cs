@@ -275,7 +275,7 @@ namespace ThemeSuperTestApp.Services
 				Create<Vs2013LightTheme>("Vs2013Light", "VS 2013 Light", "VS 2013", ThemePolarity.Light, () => new Vs2013LightTheme()),
 
 				// 5. Legacy / Classic URI Themes (AvalonDock.Themes.Type1Legacy)
-				Create<VS2010Theme>("VS2010", "VS 2010", "Classic URI", ThemePolarity.ClassicSystem, () => new VS2010Theme()),
+				Create<VisualStudio2010BlueTheme>("VisualStudio2010-Blue", "Visual Studio 2010 Blue", "Classic URI", ThemePolarity.ClassicSystem, () => new VisualStudio2010BlueTheme()),
 				Create<ExpressionDarkTheme>("ExpressionDark", "Expression Dark", "Expression", ThemePolarity.Dark, () => new ExpressionDarkTheme()),
 				Create<ExpressionLightTheme>("ExpressionLight", "Expression Light", "Expression", ThemePolarity.Light, () => new ExpressionLightTheme()),
 				Create<MetroTheme>("Metro", "Metro", "Classic URI", ThemePolarity.Light, () => new MetroTheme()),

@@ -172,7 +172,7 @@ Antigravity's `read_file` tool supports multimodal `.png` inspection alongside `
 - **Visual Studio 2022 (`VsTheme : DictionaryTheme`, `AvalonDock.Themes.Type3New`):** `VS2022Dark`, `VS2022Blue`, `VS2022Light`
 - **Visual Studio 2015 (`VsTheme : DictionaryTheme`, `AvalonDock.Themes.Type3New`):** `VS2015Dark`, `VS2015Blue`, `VS2015Light`
 - **Visual Studio 2013 (`DictionaryTheme`, `AvalonDock.Themes.Type2Hybrid`):** `Vs2013Dark`, `Vs2013Blue`, `Vs2013Light`
-- **Classic URI & Built-In Core (`Theme`, `AvalonDock.Themes.Type1Legacy`):** `VS2010`, `ExpressionDark` *(startup default)*, `ExpressionLight`, `Metro`, `Aero`, `Generic`
+- **Classic URI & Built-In Core (`Theme`, `AvalonDock.Themes.Type1Legacy`):** `VisualStudio2010-Blue`, `ExpressionDark` *(startup default)*, `ExpressionLight`, `Metro`, `Aero`, `Generic`
 
 ---
 

@@ -39,7 +39,7 @@ Before installing or migrating code from upstream tutorials, note the deliberate
 | **`System.Text.Json` Policy** | Used by JSON serializer and VS2026 JSON theme parser | **Zero `System.Text.Json` anywhere** across all library, sample, and test projects to prevent `net48` DLL hell |
 | **Layout Persistence** | XML (`Serializer.Xml`) + JSON (`Serializer.Json`) | **XML DTO persistence (`AvalonDock.Serializer.Xml`)** using inbox `System.Xml.Serialization` (backward-compatible with v4 XML) + `LayoutSerializerBase` for custom formats |
 | **XAML Namespace URI** | `https://github.com/Dirkster99/AvalonDock` | **`https://github.com/NTLDR2/AvalonDock`** across core `AvalonDock` and all 18 built-in themes |
-| **Available Themes** | `Arc`, `VS` (2015/2022/2026), `VS2013`, `VS2010`, `Expression`, `Metro`, `Aero`, `Generic` | **3 theme category packages (`Type1Legacy` [Aero, Expression, Metro, VS2010], `Type2Hybrid` [VS2013], `Type3New` [VS 2015/2022/2026 + `VsTheme`]) + `GenericTheme`** (18 built-in themes, all zero-dependency on `net48`) |
+| **Available Themes** | `Arc`, `VS` (2015/2022/2026), `VS2013`, `VS2010`, `Expression`, `Metro`, `Aero`, `Generic` | **3 theme category packages (`Type1Legacy` [Aero, Expression, Metro, VisualStudio2010-Blue], `Type2Hybrid` [VS2013], `Type3New` [VS 2015/2022/2026 + `VsTheme`]) + `GenericTheme`** (18 built-in themes, all zero-dependency on `net48`) |
 | **Primary Runtime Focus** | Modern `.NET` + `net48` published via `nuget.org` | **Strict `.NET Framework 4.8` (`net48`) + WPF** (plus `netstandard2.0` UI-agnostic packages), built from source / local NuGet pack / vendored directly (targeting [SomaFrameQD](https://github.com/NTLDR2/SomaFrameQD)) |
 | **Package & Brand Identity** | `Dirkster.AvalonDock*` on `nuget.org` | Retains `Dirkster.AvalonDock*` assembly/package names temporarily for vendored compatibility; **planned rebrand to `AvalonDox`** ([ROADMAP.md](ROADMAP.md)) prior to any standalone NuGet publishing |
 | **Documentation & AI Tooling** | Docs site & GitHub Wiki | **41-page [documentation/](documentation/index.md) site** + **[AGENTS.md](AGENTS.md)** + **[avalondock-internals SKILL.md](.agents/skills/avalondock-internals/SKILL.md)** + **[ROADMAP.md](ROADMAP.md)** |
@@ -175,7 +175,7 @@ All 9 libraries ship with embedded XML IntelliSense documentation (`CS1591` enfo
 
 | Project / Package ID | CLR Namespace & Direct Base | Variants & Style |
 |:---------------------|:----------------------------|:-----------------|
-| `Dirkster.AvalonDock.Themes.Type1Legacy` | `AvalonDock.Themes.Type1Legacy` (`Theme` URI) | `AeroTheme`, `ExpressionDarkTheme`, `ExpressionLightTheme`, `MetroTheme`, `VS2010Theme` *(paired with core `GenericTheme`)* |
+| `Dirkster.AvalonDock.Themes.Type1Legacy` | `AvalonDock.Themes.Type1Legacy` (`Theme` URI) | `AeroTheme`, `ExpressionDarkTheme`, `ExpressionLightTheme`, `MetroTheme`, `VisualStudio2010BlueTheme` *(paired with core `GenericTheme`)* |
 | `Dirkster.AvalonDock.Themes.Type2Hybrid` | `AvalonDock.Themes.Type2Hybrid` (`DictionaryTheme`) | `Vs2013DarkTheme`, `Vs2013LightTheme`, `Vs2013BlueTheme` — flat Visual Studio 2013 themes from embedded `.vstheme.gz` |
 | `Dirkster.AvalonDock.Themes.Type3New` | `AvalonDock.Themes.Type3New` (`VsTheme : DictionaryTheme`) | `VS2026{Dark,Light,Blue}Theme`, `VS2022{Dark,Light,Blue}Theme`, `VS2015{Dark,Light,Blue}Theme`, plus `VsTheme` (`.vstheme` / `.vstheme.gz` / pure-C# VS2026 JSON) |
 
@@ -427,14 +427,14 @@ using AvalonDock.Themes.Type3New;
 dockManager.Theme = new VS2026DarkTheme();      // Visual Studio 2026 dark theme (Type3New)
 dockManager.Theme = new VS2022LightTheme();     // Visual Studio 2022 light theme (Type3New)
 dockManager.Theme = new Vs2013DarkTheme();      // Flat Visual Studio 2013 dark theme (Type2Hybrid)
-dockManager.Theme = new VS2010Theme();          // Classic Visual Studio 2010 style (Type1Legacy)
+dockManager.Theme = new VisualStudio2010BlueTheme();          // Classic Visual Studio 2010 style (Type1Legacy)
 dockManager.Theme = new ExpressionDarkTheme();  // Expression Blend dark style (Type1Legacy)
 dockManager.Theme = new MetroTheme();           // Flat Metro style (Type1Legacy)
 dockManager.Theme = new AeroTheme();            // Classic Windows Aero style (Type1Legacy)
 dockManager.Theme = new GenericTheme();         // Built-in core system fallback (Type1Legacy)
 ```
 
-For custom XAML brush overrides (`AvalonDock.Themes.Type3New.Themes.ResourceKeys`) or `DictionaryTheme` subclasses, see [Theming](documentation/guides/theming.md), [Custom Themes](documentation/guides/custom-themes.md), [THEMES.md](source/Components/THEMES.md), and [THEMES-ANALYSIS-AND-BEST-PRACTICES.md](source/Components/THEMES-ANALYSIS-AND-BEST-PRACTICES.md). To inspect, profile, audit, or live-capture all 18 themes on `net48` (with multimodal Antigravity XML `AgentBridge` support), launch [ThemeSuperTestApp](source/ThemeSuperTestApp/README.md).
+For custom XAML brush overrides (`AvalonDock.Themes.Type3New.Themes.ResourceKeys`) or `DictionaryTheme` subclasses, see [Theming](documentation/guides/theming.md), [Custom Themes](documentation/guides/custom-themes.md), and [THEMES-ANALYSIS-AND-BEST-PRACTICES.md](source/Components/THEMES-ANALYSIS-AND-BEST-PRACTICES.md). To inspect, profile, audit, or live-capture all 18 themes on `net48` (with multimodal Antigravity XML `AgentBridge` support), launch [ThemeSuperTestApp](source/ThemeSuperTestApp/README.md).
 
 ---
 
@@ -543,7 +543,7 @@ See [Building from Source](documentation/getting-started/building-from-source.md
 - **[Caliburn.Micro AI-Ready Internals (`NTLDR2/Caliburn.Micro`)](https://github.com/NTLDR2/Caliburn.Micro)** — Companion AI-friendly repository documenting Caliburn.Micro internals inside-out for implementing `AvalonDock.Mvvm.CaliburnMicro`
 - **[AI Agent Orientation (`AGENTS.md`)](AGENTS.md)** — Guardrails, build/test commands, v4 → v5 anti-hallucination rules, and documentation lookup map
 - **[Engine Internals Deep Dive (`SKILL.md`)](.agents/skills/avalondock-internals/SKILL.md)** — Inside-out explanation of the 3 parallel trees, `LayoutItem` depth ordering, `LayoutSyncBridge`, 6-zone sidebars, windowing/airspace, and DTO fixup
-- **[Theme Architecture, Best Practices & Visual Debugger (`THEMES.md`)](source/Components/THEMES.md)** — Complete 18-theme inventory, [WPF Theme Best Practices (`THEMES-ANALYSIS-AND-BEST-PRACTICES.md`)](source/Components/THEMES-ANALYSIS-AND-BEST-PRACTICES.md), and the 6-tool [ThemeSuperTestApp](source/ThemeSuperTestApp/README.md) (`F12` dual-mode screenshots + Antigravity XML `AgentBridge`)
+- **[WPF Theme Architecture & Best Practices (`THEMES-ANALYSIS-AND-BEST-PRACTICES.md`)](source/Components/THEMES-ANALYSIS-AND-BEST-PRACTICES.md)** — Complete 3-tier theme analysis, [Themes Overview](documentation/themes/index.md), and the 6-tool [ThemeSuperTestApp](source/ThemeSuperTestApp/README.md) (`F12` dual-mode screenshots + Antigravity XML `AgentBridge`)
 - **[Repository Map (`REPO_MAP.md`)](REPO_MAP.md)** & **[SLOC Report (`SLOC_Report.md`)](SLOC_Report.md)** — Complete directory map and source metrics
 - **[Contributing Guidelines (`CONTRIBUTING.md`)](CONTRIBUTING.md)** & **[License — Ms-PL (`LICENSE`)](LICENSE)**
 - **Upstream Creator Repository:** [Dirkster99/AvalonDock](https://github.com/Dirkster99/AvalonDock) | [Upstream Releases](https://github.com/Dirkster99/AvalonDock/releases)

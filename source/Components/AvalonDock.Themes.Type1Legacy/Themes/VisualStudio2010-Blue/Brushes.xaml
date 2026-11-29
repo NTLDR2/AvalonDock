@@ -5,7 +5,7 @@
                     mc:Ignorable="po">
 
 
-    <DrawingBrush x:Key="AvalonDock_ThemeVS2010_BaseColor1" 
+    <DrawingBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor1" 
                   TileMode="Tile"  
                 Viewport="0 0 5 5" 
 				ViewportUnits="Absolute" 
@@ -41,19 +41,19 @@
         </DrawingBrush.Drawing>
     </DrawingBrush>
 
-    <SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor2" 
+    <SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor2" 
                      Color="White" po:Freeze="True" />
 
-    <SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor3" 
+    <SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor3" 
                      Color="Black" po:Freeze="True" />
 
-    <SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor4" 
+    <SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor4" 
                      Color="Transparent" po:Freeze="True" />
 
-    <SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor5" 
+    <SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor5" 
                      Color="#293955" po:Freeze="True" />
 
-    <LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_BaseColor6"
+    <LinearGradientBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor6"
                          StartPoint="0,0"
                          EndPoint="0,1" po:Freeze="True">
         <LinearGradientBrush.GradientStops>
@@ -64,7 +64,7 @@
         </LinearGradientBrush.GradientStops>
     </LinearGradientBrush>
 
-    <LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_BaseColor7"
+    <LinearGradientBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor7"
                          StartPoint="0,1"
                          EndPoint="0,0" po:Freeze="True">
         <LinearGradientBrush.GradientStops>
@@ -75,28 +75,28 @@
         </LinearGradientBrush.GradientStops>
     </LinearGradientBrush>
 
-    <SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor8"
+    <SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor8"
                      Color="White" po:Freeze="True" />
 
-    <SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor9"
+    <SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor9"
                      Color="#FFF5F4EA" po:Freeze="True" />
 
-    <SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor10" 
+    <SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor10" 
                      Color="White" po:Freeze="True" />
 
-    <SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor11" 
+    <SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor11" 
                      Color="#FFBBC0C7" po:Freeze="True" />
 
-    <!--<SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor12"
+    <!--<SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor12"
                      Color="White"/>-->
 
-    <SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor13"
+    <SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor13"
                      Color="White" po:Freeze="True" />
 
-    <SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor14"
+    <SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor14"
                      Color="White" po:Freeze="True" />
 
-    <LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_BaseColor15"
+    <LinearGradientBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor15"
                          StartPoint="0,0"
                          EndPoint="0,1" po:Freeze="True">
         <GradientStop Color="#FFFCF2" Offset="0" />
@@ -106,47 +106,47 @@
     </LinearGradientBrush>
 
 
-    <LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_BaseColor16"
+    <LinearGradientBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor16"
                          StartPoint="0,0"
                          EndPoint="0,1" po:Freeze="True">
         <GradientStop Color="#4D6082" Offset="0" />
         <GradientStop Color="#3D5277" Offset="1" />
     </LinearGradientBrush>
 
-    <!--<SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor17" 
+    <!--<SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor17" 
         Color="White"/>
 
-    <SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor18" 
+    <SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor18" 
         Color="Black"/>
 
-    <SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor20" 
+    <SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor20" 
                      Color="White"/>
 
-    <SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor21" 
+    <SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor21" 
         Color="White"/>
 
-    <SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor22" 
+    <SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor22" 
         Color="Black"/>
 
-    <SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor23" 
+    <SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor23" 
         Color="Black"/>-->
 
 
-    <LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_BaseColor24" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
+    <LinearGradientBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor24" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
         <GradientStop Color="#FBFCFC" Offset="0" />
         <GradientStop Color="#D7DCE4" Offset="0.5" />
         <GradientStop Color="#CED4DF" Offset="0.5" />
         <GradientStop Color="#CED4DF" Offset="1" />
     </LinearGradientBrush>
 
-    <LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_BaseColor25" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
+    <LinearGradientBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor25" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
         <GradientStop Color="#FFFCF2" Offset="0" />
         <GradientStop Color="#FFEDBA" Offset="0.5" />
         <GradientStop Color="#FFE8A6" Offset="0.5" />
         <GradientStop Color="#FFE8A6" Offset="1" />
     </LinearGradientBrush>
 
-    <!--<LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_BaseColor26" StartPoint="0,0" EndPoint="0,1">
+    <!--<LinearGradientBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor26" StartPoint="0,0" EndPoint="0,1">
         <LinearGradientBrush.GradientStops>
             <GradientStop Color="#50FFE8A6" Offset="0" />
             <GradientStop Color="#50FFE8A6" Offset="0.5" />
@@ -155,7 +155,7 @@
         </LinearGradientBrush.GradientStops>
     </LinearGradientBrush>
 
-    <LinearGradientBrush x:Key="AvalonDock_ThemeVS2010_BaseColor27"
+    <LinearGradientBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor27"
                          StartPoint="0,0" EndPoint="0,1">
         <LinearGradientBrush.GradientStops>
             <GradientStop Color="#50FFE8A6" Offset="0" />
@@ -165,18 +165,18 @@
         </LinearGradientBrush.GradientStops>
     </LinearGradientBrush>-->
 
-    <SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor28"
+    <SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor28"
                          Color="White" po:Freeze="True" />
 
-    <SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor30" 
+    <SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor30" 
         Color="#CED4DF" po:Freeze="True" />
 
-    <SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor31" 
+    <SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor31" 
         Color="#FFE8A6" po:Freeze="True" />
 
-    <!--<SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor32"
+    <!--<SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor32"
                      Color="Transparent"/>-->
 
-    <SolidColorBrush x:Key="AvalonDock_ThemeVS2010_BaseColor33"
+    <SolidColorBrush x:Key="AvalonDock_ThemeVisualStudio2010Blue_BaseColor33"
         Color="#3D5277" po:Freeze="True" />    
 </ResourceDictionary>

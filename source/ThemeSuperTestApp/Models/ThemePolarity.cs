@@ -14,7 +14,7 @@ namespace ThemeSuperTestApp.Models
 		/// <summary>Visual Studio Blue chrome palette with light content surfaces.</summary>
 		Blue,
 
-		/// <summary>Classic/system-inspired palette (<c>Aero</c>, <c>VS2010</c>, <c>Metro</c>, <c>Generic</c>).</summary>
+		/// <summary>Classic/system-inspired palette (<c>Aero</c>, <c>VisualStudio2010-Blue</c>, <c>Metro</c>, <c>Generic</c>).</summary>
 		ClassicSystem,
 	}
 }

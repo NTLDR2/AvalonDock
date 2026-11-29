@@ -329,7 +329,7 @@ namespace AvalonDockTest
 		}
 
 		[Test]
-		public async Task StartupComposition_RoutesBothToolsAppliesVs2010ThemeAndSeedsWelcomeDocument()
+		public async Task StartupComposition_RoutesBothToolsAppliesVisualStudio2010BlueThemeAndSeedsWelcomeDocument()
 		{
 			await TestHost.SwitchToAppThread();
 
@@ -344,7 +344,7 @@ namespace AvalonDockTest
 			{
 				var dockManager = mainWin.DockingManager;
 				Assert.That(mainWin.Workspace, Is.SameAs(workspace));
-				Assert.That(dockManager.Theme, Is.TypeOf<VS2010Theme>());
+				Assert.That(dockManager.Theme, Is.TypeOf<VisualStudio2010BlueTheme>());
 				Assert.That(workspace.Files, Has.Count.EqualTo(1));
 				Assert.That(workspace.ActiveDocument.Title, Is.EqualTo("Welcome.md"));
 				Assert.That(workspace.ActiveDocument.IsDirty, Is.False);

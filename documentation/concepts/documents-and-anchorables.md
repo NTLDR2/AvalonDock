@@ -71,7 +71,7 @@ A `LayoutDocument` represents primary user content in the document well. Closing
 | `ToolTip` | `object` | `null` | Optional tab tooltip (not serialized; bind from the view or `LayoutItemContainerStyle`). |
 
 {: .note }
-**Tab Icons Across Themes:** All 18 built-in themes (`VS` 2015/2022/2026, `VS2013`, `VS2010`, `Expression`, `Metro`, `Aero`, and `GenericTheme`) render `IconSource` in document and tool headers automatically; you can supply a custom `DockingManager.DocumentHeaderTemplate` or `AnchorableHeaderTemplate` whenever you want custom tab header chrome.
+**Tab Icons Across Themes:** All 18 built-in themes (`VS` 2015/2022/2026, `VS2013`, `VisualStudio2010-Blue`, `Expression`, `Metro`, `Aero`, and `GenericTheme`) render `IconSource` in document and tool headers automatically; you can supply a custom `DockingManager.DocumentHeaderTemplate` or `AnchorableHeaderTemplate` whenever you want custom tab header chrome.
 
 ---
 

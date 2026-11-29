@@ -106,7 +106,7 @@ namespace ThemeSuperTestApp.ViewModels.Tools
 			TemplateSets = new[]
 			{
 				new VsTemplateSetOption(
-					"VS 2022 / 2026 Rounded (Themes/VS2022/Generic.xaml)",
+					"VS 2022 / 2026 Modern (Themes/VS2022/Generic.xaml)",
 					new Uri("/AvalonDock.Themes.Type3New;component/Themes/VS2022/Generic.xaml", UriKind.Relative)),
 				new VsTemplateSetOption(
 					"VS 2015 Classic (Themes/Generic.xaml)",

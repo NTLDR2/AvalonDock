@@ -22,7 +22,7 @@ AvalonDock gives you two clean ways to create a custom theme—ranging from a ru
 When you want to start from an existing theme (such as `VS2022DarkTheme` or `Vs2013DarkTheme`) and override brushes in C#—for example, applying a user-picked accent color at runtime—subclass `DictionaryTheme` (or `VsTheme`).
 
 {: .important }
-`DictionaryTheme` is an **`abstract`** class (`public abstract class DictionaryTheme : Theme`). Always define a small concrete subclass that passes your `ResourceDictionary` to `base(dictionary)`.
+`DictionaryTheme` is an **`abstract`** class (`public abstract class DictionaryTheme : Theme`) and both of its constructors are **`protected`**. Define a small concrete subclass that either overrides `CreateResourceDictionary()` (recommended: the dictionary is built once, on the first read of `ThemeResourceDictionary`) or passes a ready, non-null dictionary to `base(dictionary)`. `base(null)` throws `ArgumentNullException`, and a parameterless subclass that does not override `CreateResourceDictionary()` throws `InvalidOperationException` on first use.
 
 ### Example: Dynamic Accent Override on Top of VS 2022 Dark
 
@@ -38,17 +38,21 @@ using VsKeys = AvalonDock.Themes.Type3New.Themes.ResourceKeys;
 
 public sealed class AccentedVsDarkTheme : DictionaryTheme
 {
+    private readonly Color _accent;
+
     public AccentedVsDarkTheme(Color accentColor)
-        : base(BuildDictionary(accentColor))
     {
+        _accent = accentColor;
     }
 
-    private static ResourceDictionary BuildDictionary(Color accent)
+    // Called once, the first time AvalonDock (or your code) reads ThemeResourceDictionary.
+    protected override ResourceDictionary CreateResourceDictionary()
     {
         // 1. Start from the complete VS 2022 Dark dictionary (frozen brushes + VS2022 Generic.xaml)
         var dict = new VS2022DarkTheme().ThemeResourceDictionary;
 
         // 2. Override accent and active tab/caption keys in place
+        var accent = _accent;
         var accentBrush = CreateFrozenBrush(accent);
         var whiteBrush = CreateFrozenBrush(Colors.White);
         var previewFill = CreateFrozenBrush(Color.FromArgb(0x66, accent.R, accent.G, accent.B));
@@ -92,7 +96,7 @@ dockManager.Theme = new AccentedVsDarkTheme(Color.FromRgb(0x10, 0xB9, 0x81));
 
 ## Approach 2: Reusable XAML `Theme` Subclass
 
-To package a custom theme as compiled XAML resources (either inside your application or in a dedicated class library), create a XAML `ResourceDictionary` and a `Theme` subclass returning its pack URI. For rounded modern tabs, merge `/AvalonDock.Themes.Type3New;component/Themes/VS2022/Generic.xaml` and define `AvalonDock.Themes.Type3New.Themes.ResourceKeys` tokens (or merge **`/AvalonDock.Themes.Type1Legacy;component/Themes/Expression/DarkTheme.xaml`**, `Themes/Metro/Theme.xaml`, or `Themes/Aero/Theme.xaml`).
+To package a custom theme as compiled XAML resources (either inside your application or in a dedicated class library), create a XAML `ResourceDictionary` and a `Theme` subclass returning its pack URI. For modern VS 2022 tab templates, merge `/AvalonDock.Themes.Type3New;component/Themes/VS2022/Generic.xaml` and define `AvalonDock.Themes.Type3New.Themes.ResourceKeys` tokens (or merge **`/AvalonDock.Themes.Type1Legacy;component/Themes/Expression/DarkTheme.xaml`**, `Themes/Metro/Theme.xaml`, or `Themes/Aero/Theme.xaml`).
 
 ### Step 1: Create the Theme `ResourceDictionary`
 
@@ -105,7 +109,7 @@ Create `Themes/BrandDarkTheme.xaml` (ensure Build Action is **`Page`**, the defa
                     xmlns:avalonDockControls="clr-namespace:AvalonDock.Controls;assembly=AvalonDock"
                     xmlns:vsKeys="clr-namespace:AvalonDock.Themes.Type3New.Themes;assembly=AvalonDock.Themes.Type3New">
 
-    <!-- 1. Pull in VS 2022 rounded-tab control templates -->
+    <!-- 1. Pull in VS 2022 control templates -->
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/AvalonDock.Themes.Type3New;component/Themes/VS2022/Generic.xaml" />
     </ResourceDictionary.MergedDictionaries>
@@ -159,7 +163,7 @@ namespace MyApp.Themes;
 
 public sealed class BrandDarkTheme : Theme
 {
-    public override string Name => "Brand Dark";
+    protected override string DefaultName => "Brand Dark";
 
     public override Uri GetResourceUri()
     {

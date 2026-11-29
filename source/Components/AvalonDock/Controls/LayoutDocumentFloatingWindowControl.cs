@@ -220,6 +220,14 @@ namespace AvalonDock.Controls
 
 		private OverlayWindow _overlayWindow = null;
 
+		/// <inheritdoc/>
+		/// <remarks>Also re-themes this window's drop-target overlay, which is reused across drags.</remarks>
+		internal override void UpdateThemeResources()
+		{
+			base.UpdateThemeResources();
+			_overlayWindow?.UpdateThemeResources();
+		}
+
 		private void CreateOverlayWindow(LayoutFloatingWindowControl draggingWindow)
 		{
 			if (_overlayWindow == null) _overlayWindow = new OverlayWindow(this);

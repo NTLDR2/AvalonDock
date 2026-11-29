@@ -41,7 +41,7 @@ AvalonDock is used by [many open source and commercial projects](https://github.
 | **DTO Layout Serialization** | Save and restore layouts via XML (`XmlLayoutSerializer`) with backward-compatible reading of v4 XML layouts and extensible `LayoutSerializerBase` DTO hooks. |
 | **First-Class MVVM** | Bind view-model trees via `AvalonDock.Mvvm` (zero external dependencies) or `AvalonDock.Mvvm.CommunityToolkit` (`[ObservableProperty]` / `[RelayCommand]` support). |
 | **Dependency Injection** | Register `IDockLayoutService`, toolboxes, and docking options cleanly via `Microsoft.Extensions.DependencyInjection`. |
-| **3 Theme Category Packages + `GenericTheme`** | `Type3New` (VS 2015, 2022 & 2026 Dark/Light/Blue + `.vstheme`/JSON loader), `Type2Hybrid` (VS 2013 Dark/Light/Blue), and `Type1Legacy` (`VS2010`, `Expression` Dark & Light, `Metro`, `Aero`, plus core `GenericTheme`) — 18 built-in themes with live runtime switching. |
+| **3 Theme Category Packages + `GenericTheme`** | `Type3New` (VS 2015, 2022 & 2026 Dark/Light/Blue + `.vstheme`/JSON loader), `Type2Hybrid` (VS 2013 Dark/Light/Blue), and `Type1Legacy` (`VisualStudio2010-Blue`, `Expression` Dark & Light, `Metro`, `Aero`, plus core `GenericTheme`) — 18 built-in themes with live runtime switching. |
 | **Focused `.NET Framework 4.8` & `netstandard2.0` Targets** | Targets `.NET Framework 4.8` (`net48`) across all WPF controls, themes, samples, and test suites (Windows 7 SP1 through Windows 11 with zero `System.Text.Json` dependencies), plus `netstandard2.0` core/MVVM/DI/serializer packages. |
 
 ---
@@ -108,7 +108,7 @@ This fork builds **9 modular libraries** (all with embedded XML IntelliSense doc
 |:--------|:---------|:------------|
 | `Dirkster.AvalonDock.Themes.Type3New` | VS2015, VS2022, VS2026 (Dark, Light, Blue) | `VsTheme : DictionaryTheme` Visual Studio 2015/2022/2026 themes plus `.vstheme`, `.vstheme.gz`, and zero-dependency VS2026 JSON loading (`AvalonDock.Themes.Type3New`) |
 | `Dirkster.AvalonDock.Themes.Type2Hybrid` | Dark, Light, Blue | `DictionaryTheme` flat Visual Studio 2013 themes (`Vs2013DarkTheme`, `Vs2013LightTheme`, `Vs2013BlueTheme` in `AvalonDock.Themes.Type2Hybrid`) |
-| `Dirkster.AvalonDock.Themes.Type1Legacy` | VS2010, Expression Dark/Light, Metro, Aero | Classic URI-based `Theme` subclasses (`VS2010Theme`, `ExpressionDarkTheme`, `ExpressionLightTheme`, `MetroTheme`, `AeroTheme` in `AvalonDock.Themes.Type1Legacy`) |
+| `Dirkster.AvalonDock.Themes.Type1Legacy` | VisualStudio2010-Blue, Expression Dark/Light, Metro, Aero | Classic URI-based `Theme` subclasses (`VisualStudio2010BlueTheme`, `ExpressionDarkTheme`, `ExpressionLightTheme`, `MetroTheme`, `AeroTheme` in `AvalonDock.Themes.Type1Legacy`) |
 
 ---
 

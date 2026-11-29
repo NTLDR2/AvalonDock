@@ -62,7 +62,7 @@ source/
 │   ├── AvalonDock.Mvvm.CommunityToolkit/   # CommunityToolkit.Mvvm ObservableObject base classes (netstandard2.0)
 │   ├── AvalonDock.DependencyInjection/     # IServiceCollection & DockLayoutBuilder extensions (netstandard2.0)
 │   ├── AvalonDock.Serializer.Xml/          # XML layout serializer (netstandard2.0)
-│   ├── AvalonDock.Themes.Type1Legacy/      # Classic URI themes (Aero, Expression Dark/Light, Metro, VS2010)
+│   ├── AvalonDock.Themes.Type1Legacy/      # Classic URI themes (Aero, Expression Dark/Light, Metro, VisualStudio2010-Blue)
 │   ├── AvalonDock.Themes.Type2Hybrid/      # DictionaryTheme Visual Studio 2013 Dark, Light & Blue themes
 │   └── AvalonDock.Themes.Type3New/         # VsTheme Visual Studio 2015, 2022 & 2026 themes + .vstheme / JSON loader
 ├── AutomationTest/                         # NUnit unit tests & FlaUI UI automation tests

@@ -1,6 +1,8 @@
 # AvalonDock v5 Theme Architecture Analysis, Pros & Cons, and WPF Best Practices (`Type1Legacy` vs. `Type2Hybrid` vs. `Type3New`)
 
-> **Companion Documents:** See [THEMES.md](THEMES.md) for the complete inventory of all 18 concrete themes across 4 assemblies (`AvalonDock` + `AvalonDock.Themes.{Type1Legacy,Type2Hybrid,Type3New}`) and [ROADMAP.md](../../ROADMAP.md) for the planned Phase 5 `AvalonDox` cutover.
+> **Companion Documents:** See [documentation/themes/index.md](../../documentation/themes/index.md) for the complete inventory of all 18 concrete themes across 4 assemblies (`AvalonDock` + `AvalonDock.Themes.{Type1Legacy,Type2Hybrid,Type3New}`), [29NOV2026_Themes_Changelog.md](29NOV2026_Themes_Changelog.md) for the consolidated 28–29 Nov 2026 theme fixes, and [ROADMAP.md](../../ROADMAP.md) for the planned Phase 5 `AvalonDox` cutover.
+>
+> **Post-Audit Status Note (2026-11-29):** Sections 1–4 below record the **pre-fix baseline audit** captured on 2026-11-28 (verified independently in [THEMES-ANALYSIS-AND-BEST-PRACTICES_ByClaude.md](THEMES-ANALYSIS-AND-BEST-PRACTICES_ByClaude.md)). All **P2 `Freezable` hygiene** items (`100%` frozen across all 18 themes), the **`VS2010` → `VisualStudio2010-Blue` hard rename**, all **5 P1 bug fixes** (`ThemeResourceAttacher` across all 5 hosts, `Expression` auto-hide context menu & `ShowHeader`, `protected`/lazy `DictionaryTheme.CreateResourceDictionary()`, settable `Theme.Name` & name-based `ThemeManager` deduplication, and hardened `VsThemeExtension`), and the **square-corner (`CornerRadius="0"`) + `4px`/`5px` padding enhancements** across `VisualStudio2010-Blue`, `Type2Hybrid`, and `Type3New` have since been implemented. See **[29NOV2026_Themes_Changelog.md](29NOV2026_Themes_Changelog.md)** for the current post-fix state.
 
 This document provides a code-verified architectural analysis and WPF best-practices audit of AvalonDock's three-tier theme taxonomy in `NTLDR2 Fork v5.1.0`:
 
@@ -31,7 +33,7 @@ System.Windows.DependencyObject (DispatcherObject)
         │     ├── AeroTheme                                (in AvalonDock.Themes.Type1Legacy.dll)
         │     ├── ExpressionDarkTheme, ExpressionLightTheme(in AvalonDock.Themes.Type1Legacy.dll)
         │     ├── MetroTheme                               (in AvalonDock.Themes.Type1Legacy.dll)
-        │     └── VS2010Theme                              (in AvalonDock.Themes.Type1Legacy.dll)
+        │     └── VisualStudio2010BlueTheme                              (in AvalonDock.Themes.Type1Legacy.dll)
         └── AvalonDock.Themes.DictionaryTheme              (abstract in AvalonDock.dll — ThemeResourceDictionary; GetResourceUri() => null)
               ├── AvalonDock.Themes.Type2Hybrid            (Category 2 — Closed Hybrid GZIP Palette + Vector BAML)
               │     └── Vs2013BlueTheme, Vs2013DarkTheme, Vs2013LightTheme (in AvalonDock.Themes.Type2Hybrid.dll)
@@ -95,23 +97,23 @@ Modern WPF toolkit engineering (`ControlzEx` / `MahApps.Metro`, `MaterialDesignI
 
 ### 2.1 Category-by-Category Best-Practices Findings
 
-#### A. `Type1Legacy` (`Aero`, `ExpressionDark`, `ExpressionLight`, `Metro`, `VS2010`, `Generic`)
+#### A. `Type1Legacy` (`Aero`, `ExpressionDark`, `ExpressionLight`, `Metro`, `VisualStudio2010-Blue`, `Generic`)
 - **Conforms well to:**
   - **Lazy instantiation:** `new ExpressionDarkTheme()` allocates no brushes or BAML streams until assigned to `DockingManager.Theme`.
   - **Standard XAML workflows:** Every dictionary has a concrete `pack://` URI (`IThemeInfo.ResourceUri != null`), supporting `<ResourceDictionary Source="..."/>` in `App.xaml`, Visual Studio XAML Designer previews, and XAML Hot Reload.
-  - **Rich non-solid brushes:** `Aero` and `VS2010` freely express multi-stop `LinearGradientBrush`es and tiled `DrawingBrush` textures in declarative XAML.
+  - **Rich non-solid brushes:** `Aero` and `VisualStudio2010-Blue` freely express multi-stop `LinearGradientBrush`es and tiled `DrawingBrush` textures in declarative XAML.
 - **Violates WPF best practices in:**
   1. **Zero `po:Freeze="True"` across all XAML dictionaries:** Neither `AvalonDock/Themes/generic.xaml` nor any `Brushes.xaml` / `DarkBrushes.xaml` / `LightBrushes.xaml` / `Theme.xaml` in `Type1Legacy` declares `xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"` with `po:Freeze="True"`. Every `SolidColorBrush`, `LinearGradientBrush`, and `DrawingBrush` remains unfrozen, allocating change-notification event storage and pinning thread affinity.
   2. **Redundant per-window BAML parsing:** WPF does not globally cache `new ResourceDictionary { Source = uri }` for non-system theme assemblies. Opening $N$ floating/detached windows re-parses ~95 KB of BAML and re-allocates unfrozen brushes $N$ separate times.
   3. **`AeroSplineBorder` & `ExpressionSplineBorder` custom-drawing anti-patterns ([`AeroSplineBorder.cs`](AvalonDock.Themes.Type1Legacy/Controls/AeroSplineBorder.cs), [`ExpressionSplineBorder.cs`](AvalonDock.Themes.Type1Legacy/Controls/ExpressionSplineBorder.cs)):**
      - Both inherit from `System.Windows.Controls.Control` instead of `FrameworkElement` without setting `Focusable = false` or `IsTabStop = false`, leaving decorative tab-edge borders with `ControlTemplate` overhead and `IsTabStop == true` defaults.
      - Both allocate new unfrozen `PathGeometry`, `PathFigure`, `QuadraticBezierSegment`, and `new Pen(Stroke, Thickness)` objects on **every `OnRender` pass** instead of caching/freezing geometry per `RenderSize`. `ExpressionSplineBorder.cs` line 125 also appends a `LineSegment` to `pfFill` *after* `pgFill` has already been drawn.
-  4. **Non-semantic & inconsistent resource keys:** `Aero` uses numbered `ComponentResourceKey`s (`AeroColors.BaseColor1Key`..`BaseColor33Key`, with `18`–`23` and `29` missing), whereas `Expression`, `Metro`, and `VS2010` use plain `string` keys (`"AvalonDock_Expression_BaseColor1"`), preventing uniform cross-theme key overrides.
+  4. **Non-semantic & inconsistent resource keys:** `Aero` uses numbered `ComponentResourceKey`s (`AeroColors.BaseColor1Key`..`BaseColor33Key`, with `18`–`23` and `29` missing), whereas `Expression`, `Metro`, and `VisualStudio2010-Blue` use plain `string` keys (`"AvalonDock_Expression_BaseColor1"`), preventing uniform cross-theme key overrides.
   5. **96-DPI raster PNGs (`146` in `Type1Legacy` + `22` in `AvalonDock`):** Fixed-pixel PNGs (`PinClose.png`, `DockPaneEmpty.png`) blur on 150%–300% high-DPI monitors and require separate `_Black` / `_Dark` / `_Light` image files instead of foreground-bound vector paths.
   6. **Template feature drift in `Expression` & Legacy Dark Menus:**
-     - [`Themes/Expression/Theme.xaml`](AvalonDock.Themes.Type1Legacy/Themes/Expression/Theme.xaml) line 70 omits the `Model.ShowHeader` visibility binding on `LayoutDocumentPaneControl`'s tab header `Grid` (present in `Aero`, `Metro`, `VS2010`, `Type2Hybrid`, `Type3New`, and `generic.xaml`).
+     - [`Themes/Expression/Theme.xaml`](AvalonDock.Themes.Type1Legacy/Themes/Expression/Theme.xaml) line 70 omits the `Model.ShowHeader` visibility binding on `LayoutDocumentPaneControl`'s tab header `Grid` (present in `Aero`, `Metro`, `VisualStudio2010-Blue`, `Type2Hybrid`, `Type3New`, and `generic.xaml`).
      - [`Themes/Expression/Theme.xaml`](AvalonDock.Themes.Type1Legacy/Themes/Expression/Theme.xaml) line 1501 binds `DropDownContextMenuDataContext` inside `LayoutAutoHideWindowControl` to `Model` (`LayoutAnchorable`) rather than `LayoutItem` (`LayoutAnchorableItem`).
-     - None of the `Type1Legacy` themes restyle `MenuItemEx` (`MLibMenuItem`), so `ExpressionDarkTheme` and `VS2010Theme` render system-light overflow `MenuItem` highlights on `net48`.
+     - None of the `Type1Legacy` themes restyle `MenuItemEx` (`MLibMenuItem`), so `ExpressionDarkTheme` and `VisualStudio2010BlueTheme` render system-light overflow `MenuItem` highlights on `net48`.
      - `Type1Legacy` does not define a custom `ToggleAnchorablePaneTitle` style, falling back to `AvalonDock/Themes/generic.xaml`.
 
 #### B. `Type2Hybrid` (`Vs2013BlueTheme`, `Vs2013DarkTheme`, `Vs2013LightTheme`)
@@ -163,13 +165,13 @@ Rescanning the shared host attachment and base control templates surfaced four c
 
 | Dimension | `Type1Legacy` (`Theme` — URI) | `Type2Hybrid` (`DictionaryTheme` — VS2013) | `Type3New` (`VsTheme` — VS2015/2022/2026) |
 | :--- | :--- | :--- | :--- |
-| **Built-In Presets** | `6` (`Generic`, `Aero`, `ExpressionDark`, `ExpressionLight`, `Metro`, `VS2010`) | `3` (`Vs2013Blue`, `Vs2013Dark`, `Vs2013Light`) | `9` (`VS2015*`, `VS2022*`, `VS2026*`) + arbitrary runtime `VsTheme` instances |
+| **Built-In Presets** | `6` (`Generic`, `Aero`, `ExpressionDark`, `ExpressionLight`, `Metro`, `VisualStudio2010-Blue`) | `3` (`Vs2013Blue`, `Vs2013Dark`, `Vs2013Light`) | `9` (`VS2015*`, `VS2022*`, `VS2026*`) + arbitrary runtime `VsTheme` instances |
 | **Palette Storage** | Static BAML XAML (`Brushes.xaml`) | Embedded GZIP `.vstheme.gz` (`14.4–18.6 KB` full VS dumps) | Embedded trimmed `.vstheme` XML (`~10.7 KB`) + `.json` delta (`589 B`) |
 | **Constructor Cost (`new`)** | **~0 ms / ~0 KB** (lazy URI wrapper) | **Eager** (GZIP decompress + XDocument + 100 brushes + BAML load) | **Eager** (XML/JSON parse + 100 brushes + BAML load) |
 | **Multi-Window Tear-Off** | **Slow / High-Alloc:** Re-parses BAML per floating/detached window | **Fast (`O(1)`):** Shares 1 `ResourceDictionary` reference across all hosts | **Fast (`O(1)`):** Shares 1 `ResourceDictionary` reference across all hosts |
 | **Brush `IsFrozen` State** | `0%` frozen (all XAML brushes unfrozen) | `100%` C# brushes frozen (`13` BAML geometries/drawings unfrozen) | `100%` C# brushes frozen (`13` BAML geometries/drawings unfrozen) |
 | **High-DPI Scaling** | Blurry raster PNGs (`146` + `22` images) | Crisp `100%` vector `Path` / `PathGeometry` | Crisp `100%` vector `Path` / `PathGeometry` |
-| **Visual Geometry Variety** | **Highest:** Custom splines (`Aero`/`Expression`), gradients, hatches (`VS2010`) | **Single flat geometry:** Classic VS2013 sharp-cornered flat chrome | **Dual geometry:** Flat (`VS2015`) + rounded corners (`VS2022`/`VS2026`) |
+| **Visual Geometry Variety** | **Highest:** Custom splines (`Aero`/`Expression`), gradients, hatches (`VisualStudio2010-Blue`) | **Single flat geometry:** Classic VS2013 sharp-cornered flat chrome | **Dual geometry:** Flat (`VS2015`) + rounded corners (`VS2022`/`VS2026`) |
 | **Runtime User Themes** | Not supported (compile-time BAML only) | Not exposed (`VsThemePaletteFactory` is `internal`) | **First-class:** `.vstheme`, `.vstheme.gz`, `.json` overrides, or C# `VsThemeColorPalette` |
 | **`App.xaml` Merging & Hot Reload** | **First-class:** `Source="pack://..."` + full Hot Reload | `GetResourceUri() == null`; templates mergeable manually, brushes in C# | `GetResourceUri() == null`; `{avalonDock:VsTheme}` XAML extension available |
 | **Assembly Dependencies** | `AvalonDock` only | `AvalonDock` + **`AvalonDock.Themes.Type3New`** | `AvalonDock` only |
@@ -178,7 +180,7 @@ Rescanning the shared host attachment and base control templates surfaced four c
 
 **Pros:**
 - **Zero cold-instantiation overhead:** Pre-creating all 6 `Type1Legacy` theme objects for menus or DI costs virtually `0 ms` and `0 KB` until one is applied.
-- **Unrestricted declarative XAML expressiveness:** Supports bespoke per-skin silhouettes (curved `AeroSplineBorder` / `ExpressionSplineBorder` tabs, `VS2010` diagonal `DrawingBrush` stipple, multi-stop gradients) without forcing every visual detail through a flat `Color -> SolidColorBrush` schema.
+- **Unrestricted declarative XAML expressiveness:** Supports bespoke per-skin silhouettes (curved `AeroSplineBorder` / `ExpressionSplineBorder` tabs, `VisualStudio2010-Blue` diagonal `DrawingBrush` stipple, multi-stop gradients) without forcing every visual detail through a flat `Color -> SolidColorBrush` schema.
 - **Best native XAML tooling:** `GetResourceUri()` returns a real `pack://` path, enabling direct `<ResourceDictionary Source="..."/>` merging in `App.xaml`, Visual Studio Designer previews, and live XAML Hot Reload while editing skin files.
 - **Standalone dependency footprint:** Depends only on core `AvalonDock`.
 
@@ -229,21 +231,19 @@ Rescanning the shared host attachment and base control templates surfaced four c
 
 ## 5. Prioritized Improvement & Bugfix Checklist
 
-When executing theme bugfixes and improvements, the highest-leverage items uncovered by this audit are:
+Status of the items uncovered by this audit as of **2026-11-29** (see [29NOV2026_Themes_Changelog.md](29NOV2026_Themes_Changelog.md) for full details):
 
 1. **Core Multi-Window Theme Cleanup (`AvalonDock`):**
-   - Pass `oldTheme` to `_navigatorWindow?.UpdateThemeResources(oldTheme)` and `_overlayWindow?.UpdateThemeResources(oldTheme)` in `DockingManager.OnThemeChanged` (and clean up `currentThemeResourceDictionary` even when `Theme` becomes `null`).
-   - Override `UpdateThemeResources(Theme oldTheme = null)` on `LayoutDocumentFloatingWindowControl` to forward to `_overlayWindow?.UpdateThemeResources(oldTheme)`.
-   - Cache the loaded `ResourceDictionary` for URI-based `Type1Legacy` `Theme`s on `DockingManager` so floating/detached/overlay/navigator windows share a single parsed instance in `O(1)` instead of re-parsing BAML per window.
+   - ✅ **Done:** [`ThemeResourceAttacher`](AvalonDock/Themes/ThemeResourceAttacher.cs) tracks the exact attached `ResourceDictionary` reference across all 5 visual hosts (`DockingManager`, `LayoutFloatingWindowControl`, `NavigatorWindow`, `OverlayWindow`, `DetachedAnchorableWindow`), removing it cleanly even when `Theme` becomes `null` without disturbing app-merged dictionaries (`ThemeHostDictionaryTests`).
+   - ✅ **Done:** `LayoutDocumentFloatingWindowControl` overrides `UpdateThemeResources()` and forwards to `_overlayWindow?.UpdateThemeResources()`.
+   - *Open (P3):* Cache a single loaded `ResourceDictionary` for URI-based `Type1Legacy` `Theme`s on `DockingManager` across secondary windows.
 2. **Lazy `DictionaryTheme` Materialization & Stream Hygiene (`AvalonDock` + `Type2Hybrid` + `Type3New`):**
-   - Support lazy `CreateResourceDictionary()` on `DictionaryTheme` (materialized on first access to `ThemeResourceDictionary` rather than inside `.ctor`) and make `public DictionaryTheme()` `protected`.
-   - Wrap `GetManifestResourceStream` in `using` with null checks in `VS2015*Theme` and `VS2022*Theme`.
-   - Update `ThemeManager.RegisterTheme` to deduplicate by `Name` (case-insensitive) rather than `GetType()` so multiple runtime `VsTheme` instances can coexist.
-3. **100% `Freezable` Compliance Across All BAML Files (`Type1Legacy`, `Type2Hybrid`, `Type3New`, `AvalonDock`):**
-   - Add `xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"` and `po:Freeze="True"` to all static brushes in `Type1Legacy` + `AvalonDock/Themes/generic.xaml`, all `11` `PathGeometry` resources in `IconGeometry.xaml` (`Type2Hybrid` & `Type3New`), and inline `DrawingBrush` / `Pen` resources in `Generic.xaml`.
+   - ✅ **Done:** `DictionaryTheme` constructors are `protected` (`base(null)` throws `ArgumentNullException`), `ThemeResourceDictionary` builds lazily on first access via `protected virtual CreateResourceDictionary()`, and all 12 built-in `Vs2013*` / `VS2015*` / `VS2022*` / `VS2026*` themes are now lazy (`DictionaryThemeTests`).
+   - ✅ **Done:** `EmbeddedVsThemeFactory` wraps `GetManifestResourceStream` in `using` with null checks for all embedded `.vstheme` resources.
+   - ✅ **Done:** `Theme.Name` is settable (`DefaultName` strips only one trailing `"Theme"`), and `ThemeManager` deduplicates case-insensitively by `Name` in both its constructor and `RegisterTheme` (`ThemeNamingTests`).
+3. **100% `Freezable` Compliance Across All BAML & C# Files (`Type1Legacy`, `Type2Hybrid`, `Type3New`, `AvalonDock`):**
+   - ✅ **Done (`c2f2d13`):** Added `po:Freeze="True"` (`mc:Ignorable="po"`) to all constant keyed brushes/pens/geometries/transforms across `generic.xaml`, `Type1Legacy`, `IconGeometry.xaml`, and `OverlayButtons.xaml`, plus cached frozen C# resources in `ToggleDockDragOverlay`, `ToggleDockingManager`, spline borders, and drop targets (`0` unfrozen Freezables across all 18 themes, guarded by `ThemeFreezeComplianceTests`).
 4. **Template & Control Bugfixes:**
-   - Remove the redundant inner `DropDownControlArea` (`DropDownContextMenuDataContext="{Binding Path=Model}"`) inside `LayoutAnchorableTabItem` across `generic.xaml` and all theme `Theme.xaml` / `Generic.xaml` files, and fix `Expression/Theme.xaml:1501` to bind `LayoutItem`.
-   - Add the missing `Model.ShowHeader` visibility binding to `Expression/Theme.xaml`'s `LayoutDocumentPaneControl` template.
-   - Change `AeroSplineBorder` and `ExpressionSplineBorder` to subclass `FrameworkElement` (or set `Focusable = false` and `IsTabStop = false` in static metadata), freeze cached `PathGeometry` / `Pen` instances in `OnRender`, and fix the `pfFill` typo in `ExpressionSplineBorder.cs:125`.
-   - Harden `VsThemeExtension` (`AppDomain.CurrentDomain.BaseDirectory`, `DesignerProperties.GetIsInDesignMode`, null/empty `Path` check, `.json` auto-detection) and either populate or remove `MenuKeys.DropShadowEffectKey` in `MenuItem.xaml` (`Type2Hybrid` & `Type3New`).
-   - Decouple `AvalonDock.Themes.Type2Hybrid` from `AvalonDock.Themes.Type3New` (or intentionally share common vector/menu dictionaries) and trim `vs2013*.vstheme.gz` to the `Environment` category.
+   - ✅ **Done (Expression):** Fixed `Expression/Theme.xaml` auto-hide flyout header right-click context menu (`DropDownControlArea` bound to `LayoutItem`) and added the missing `Model.ShowHeader` visibility binding on `LayoutDocumentPaneControl` (`ExpressionThemeTemplateTests`). *(Removing the benign redundant inner `DropDownControlArea` on `LayoutAnchorableTabItem` in other templates remains optional P4 cleanup.)*
+   - ✅ **Done (`c2f2d13`):** `AeroSplineBorder` and `ExpressionSplineBorder` set `Focusable = false` and `IsTabStop = false` in static metadata, cache frozen `PathGeometry` / `Pen` instances per `RenderSize`, and remove the dead post-draw `LineSegment` in `ExpressionSplineBorder.cs`.
+   - ✅ **Done:** Hardened `VsThemeExtension` (`AppDomain.CurrentDomain.BaseDirectory` fallback, design-mode `null`, `Path` validation, `.json` routing to `VsTheme.FromJson`, plus `Name` and `BasePalette` properties — `VsThemeExtensionTests`). *(Cleaning up `MenuKeys.DropShadowEffectKey` and decoupling `Type2Hybrid` from `Type3New` remain open P3/P4 items.)*

@@ -305,10 +305,10 @@ namespace AvalonDock.Controls
 		}
 
 		/// <inheritdoc/>
-		internal override void UpdateThemeResources(Themes.Theme oldTheme = null)
+		internal override void UpdateThemeResources()
 		{
-			base.UpdateThemeResources(oldTheme);
-			_overlayWindow?.UpdateThemeResources(oldTheme);
+			base.UpdateThemeResources();
+			_overlayWindow?.UpdateThemeResources();
 		}
 
 		private void _model_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)

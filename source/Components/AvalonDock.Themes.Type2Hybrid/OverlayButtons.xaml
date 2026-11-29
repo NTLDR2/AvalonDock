@@ -29,7 +29,7 @@
 			<Border
 				Padding="10"
 				Background="{DynamicResource {x:Static reskeys:ResourceKeys.DockingButtonStarBackgroundBrushKey}}"
-				CornerRadius="5">
+				CornerRadius="0">
 				<Grid>
 					<Grid.ColumnDefinitions>
 						<ColumnDefinition Width="4*" />
@@ -80,7 +80,7 @@
 			<Border
 				Padding="10"
 				Background="{DynamicResource {x:Static reskeys:ResourceKeys.DockingButtonStarBackgroundBrushKey}}"
-				CornerRadius="5">
+				CornerRadius="0">
 				<Grid>
 					<Grid.ColumnDefinitions>
 						<ColumnDefinition Width="2*" />
@@ -129,7 +129,7 @@
 			<Border
 				Padding="10"
 				Background="{DynamicResource {x:Static reskeys:ResourceKeys.DockingButtonStarBackgroundBrushKey}}"
-				CornerRadius="5">
+				CornerRadius="0">
 				<Grid>
 					<Grid.RowDefinitions>
 						<RowDefinition Height="2*" />
@@ -176,7 +176,7 @@
 			<Border
 				Padding="10"
 				Background="{DynamicResource {x:Static reskeys:ResourceKeys.DockingButtonStarBackgroundBrushKey}}"
-				CornerRadius="5">
+				CornerRadius="0">
 				<Grid>
 					<Grid.RowDefinitions>
 						<RowDefinition Height="2*" />
@@ -225,7 +225,7 @@
 		<Border
 			Margin="5"
 			Background="{DynamicResource {x:Static reskeys:ResourceKeys.DockingButtonStarBackgroundBrushKey}}"
-			CornerRadius="5">
+			CornerRadius="0">
 			<Grid>
 				<Grid.RowDefinitions>
 					<RowDefinition Height="*" />
@@ -262,7 +262,7 @@
 		<Border
 			Margin="5"
 			Background="{DynamicResource {x:Static reskeys:ResourceKeys.DockingButtonStarBackgroundBrushKey}}"
-			CornerRadius="5">
+			CornerRadius="0">
 			<Grid>
 				<Grid.RowDefinitions>
 					<RowDefinition Height="*" />
@@ -288,7 +288,7 @@
 		<Border
 			Margin="5"
 			Background="{DynamicResource {x:Static reskeys:ResourceKeys.DockingButtonStarBackgroundBrushKey}}"
-			CornerRadius="5">
+			CornerRadius="0">
 			<Grid>
 				<Grid.RowDefinitions>
 					<RowDefinition Height="*" />
@@ -326,7 +326,7 @@
 		<Border
 			Margin="5"
 			Background="{DynamicResource {x:Static reskeys:ResourceKeys.DockingButtonStarBackgroundBrushKey}}"
-			CornerRadius="5">
+			CornerRadius="0">
 			<Grid>
 				<Grid.RowDefinitions>
 					<RowDefinition Height="*" />
@@ -363,7 +363,7 @@
 		<Border
 			Margin="5"
 			Background="{DynamicResource {x:Static reskeys:ResourceKeys.DockingButtonStarBackgroundBrushKey}}"
-			CornerRadius="5">
+			CornerRadius="0">
 			<Grid>
 				<Grid.RowDefinitions>
 					<RowDefinition Height="*" />
@@ -402,7 +402,7 @@
 		<Border
 			Margin="5"
 			Background="{DynamicResource {x:Static reskeys:ResourceKeys.DockingButtonStarBackgroundBrushKey}}"
-			CornerRadius="5">
+			CornerRadius="0">
 			<Grid Background="Transparent">
 				<Grid.RowDefinitions>
 					<RowDefinition Height="2*" />
@@ -447,7 +447,7 @@
 		<Border
 			Margin="5"
 			Background="{DynamicResource {x:Static reskeys:ResourceKeys.DockingButtonStarBackgroundBrushKey}}"
-			CornerRadius="5">
+			CornerRadius="0">
 			<Grid>
 				<Grid.ColumnDefinitions>
 					<ColumnDefinition Width="2*" />
@@ -494,7 +494,7 @@
 		<Border
 			Margin="5"
 			Background="{DynamicResource {x:Static reskeys:ResourceKeys.DockingButtonStarBackgroundBrushKey}}"
-			CornerRadius="5">
+			CornerRadius="0">
 			<Grid>
 				<Grid.RowDefinitions>
 					<RowDefinition Height="2*" />
@@ -542,7 +542,7 @@
 		<Border
 			Margin="5"
 			Background="{DynamicResource {x:Static reskeys:ResourceKeys.DockingButtonStarBackgroundBrushKey}}"
-			CornerRadius="5">
+			CornerRadius="0">
 			<Grid Background="Transparent">
 				<Grid.ColumnDefinitions>
 					<ColumnDefinition Width="4*" />

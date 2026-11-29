@@ -29,40 +29,40 @@
     <!--#region CornerRadius-->
     <CornerRadius
         x:Key="TopBottomCornerRadius"
-        BottomLeft="4"
-        BottomRight="4"
-        TopLeft="4"
-        TopRight="4" />
+        BottomLeft="0"
+        BottomRight="0"
+        TopLeft="0"
+        TopRight="0" />
     <CornerRadius
         x:Key="TopCornerRadius"
         BottomLeft="0"
         BottomRight="0"
-        TopLeft="4"
-        TopRight="4" />
+        TopLeft="0"
+        TopRight="0" />
     <CornerRadius
         x:Key="BottomCornerRadius"
-        BottomLeft="4"
-        BottomRight="4"
+        BottomLeft="0"
+        BottomRight="0"
         TopLeft="0"
         TopRight="0" />
     <CornerRadius
         x:Key="LeftCornerRadius"
-        BottomLeft="4"
-        BottomRight="4"
+        BottomLeft="0"
+        BottomRight="0"
         TopLeft="0"
         TopRight="0" />
     <CornerRadius
         x:Key="RightCornerRadius"
-        BottomLeft="4"
-        BottomRight="4"
+        BottomLeft="0"
+        BottomRight="0"
         TopLeft="0"
         TopRight="0" />
     <CornerRadius
         x:Key="SmallCornerRadius"
-        BottomLeft="2"
-        BottomRight="2"
-        TopLeft="2"
-        TopRight="2" />
+        BottomLeft="0"
+        BottomRight="0"
+        TopLeft="0"
+        TopRight="0" />
     <!--#endregion-->
 
     <!--
@@ -84,7 +84,7 @@
 						Background="{TemplateBinding Background}"
 						BorderBrush="{TemplateBinding BorderBrush}"
 						BorderThickness="{TemplateBinding BorderThickness}"
-						CornerRadius="2"
+						CornerRadius="0"
 						SnapsToDevicePixels="True"
 						Style="{DynamicResource DarkBorder}">
                         <TextBlock
@@ -367,7 +367,6 @@
                     <Setter Property="Foreground" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabUnselectedText}}" />
                     <Setter Property="BorderBrush" Value="Transparent" />
                     <Setter Property="ToolTip" Value="{Binding ToolTip}" />
-                    <Setter Property="Height" Value="25" />
                     <Setter Property="Padding" Value="6,0" />
                     <Setter Property="Margin" Value="0" />
                     <Setter Property="Template">
@@ -386,7 +385,7 @@
                                         Width="4"
                                         Margin="0,0,0,0"
                                         Background="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabUnselectedBackground}}"
-                                        CornerRadius="2,0,0,0"
+                                        CornerRadius="0"
                                         Visibility="Visible" />
                                     <!--#endregion-->
                                     <!--#region 背景-->
@@ -396,7 +395,7 @@
                                         Background="{TemplateBinding Background}"
                                         BorderBrush="{Binding Background, RelativeSource={RelativeSource Self}}"
                                         BorderThickness="0,0,0,0"
-                                        CornerRadius="0,2,0,0" />
+                                        CornerRadius="0" />
                                     <!--#endregion-->
                                     <ContentPresenter
                                         x:Name="Content"
@@ -568,7 +567,7 @@
                                         BorderThickness="1,0,1,1">
                                         <ContentPresenter
                                             x:Name="Content"
-                                            Margin="6,1,6,3"
+                                            Margin="6,4"
                                             HorizontalAlignment="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
                                             VerticalAlignment="{Binding VerticalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
                                             ContentSource="Header"
@@ -659,7 +658,7 @@
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{StaticResource BottomCornerRadius}">
-                        <Grid Margin="2,2,3,3">
+                        <Grid Margin="5">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
@@ -1552,9 +1551,8 @@
                         <!--#endregion-->
                         <Border
                             x:Name="Header"
-                            Height="19"
                             Margin="0,0,0,2"
-                            Padding="0,0"
+                            Padding="4"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{DynamicResource {x:Static reskeys:ResourceKeys.Background}}"
                             BorderThickness="0,0,0,0">
@@ -1566,7 +1564,7 @@
                                 </Grid.ColumnDefinitions>
                                 <Border Grid.ColumnSpan="2" Background="Transparent" />
                                 <ContentPresenter
-                                    Margin="4,0,4,1"
+                                    Margin="0"
                                     VerticalAlignment="Center"
                                     Content="{Binding Model, RelativeSource={RelativeSource TemplatedParent}}"
                                     ContentTemplate="{Binding DocumentHeaderTemplate, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type avalonDock:DockingManager}, Mode=FindAncestor}}"
@@ -1633,7 +1631,7 @@
                                 <Condition Binding="{Binding IsLastFocusedDocument}" Value="true" />
                             </MultiDataTrigger.Conditions>
                             <Setter TargetName="Header" Property="BorderThickness" Value="0" />
-                            <Setter TargetName="Header" Property="Padding" Value="0" />
+                            <Setter TargetName="Header" Property="Padding" Value="4" />
                             <Setter TargetName="PART_ImgPinClose" Property="Fill" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedInactiveGlyph}}" />
 </MultiDataTrigger>
 
@@ -1644,7 +1642,7 @@
                                 <Condition Binding="{Binding IsMouseOver, ElementName=DocumentCloseButton}" Value="True" />
                             </MultiDataTrigger.Conditions>
                             <Setter TargetName="Header" Property="BorderThickness" Value="0" />
-                            <Setter TargetName="Header" Property="Padding" Value="0" />
+                            <Setter TargetName="Header" Property="Padding" Value="4" />
                             <Setter TargetName="DocumentCloseButton" Property="Background" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedInactiveHoveredBackground}}" />
                             <Setter TargetName="DocumentCloseButton" Property="BorderBrush" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedInactiveHoveredBorder}}" />
                             <Setter TargetName="PART_ImgPinClose" Property="Fill" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedInactiveHoveredGlyph}}" />
@@ -1657,7 +1655,7 @@
                                 <Condition Binding="{Binding IsMouseCaptured, ElementName=DocumentCloseButton}" Value="True" />
                             </MultiDataTrigger.Conditions>
                             <Setter TargetName="Header" Property="BorderThickness" Value="0" />
-                            <Setter TargetName="Header" Property="Padding" Value="0" />
+                            <Setter TargetName="Header" Property="Padding" Value="4" />
                             <Setter TargetName="DocumentCloseButton" Property="Background" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedInactivePressedBackground}}" />
                             <Setter TargetName="DocumentCloseButton" Property="BorderBrush" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedInactivePressedBorder}}" />
                             <Setter TargetName="PART_ImgPinClose" Property="Fill" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedInactivePressedGlyph}}" />
@@ -1666,7 +1664,7 @@
                         <!--  Document Well : Tab : Button / Selected, active  -->
                         <DataTrigger Binding="{Binding IsActive}" Value="true">
                             <Setter TargetName="Header" Property="BorderThickness" Value="0" />
-                            <Setter TargetName="Header" Property="Padding" Value="0" />
+                            <Setter TargetName="Header" Property="Padding" Value="4" />
                             <Setter TargetName="PART_ImgPinClose" Property="Fill" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedActiveGlyph}}" />
 </DataTrigger>
 
@@ -1678,7 +1676,7 @@
                                 <Condition Binding="{Binding IsMouseOver, ElementName=DocumentCloseButton}" Value="True" />
                             </MultiDataTrigger.Conditions>
                             <Setter TargetName="Header" Property="BorderThickness" Value="0" />
-                            <Setter TargetName="Header" Property="Padding" Value="0" />
+                            <Setter TargetName="Header" Property="Padding" Value="4" />
                             <Setter TargetName="DocumentCloseButton" Property="Background" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedActiveHoveredBackground}}" />
                             <Setter TargetName="DocumentCloseButton" Property="BorderBrush" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedActiveHoveredBorder}}" />
                             <Setter TargetName="PART_ImgPinClose" Property="Fill" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedActiveHoveredGlyph}}" />
@@ -1691,7 +1689,7 @@
                                 <Condition Binding="{Binding IsMouseCaptured, ElementName=DocumentCloseButton}" Value="True" />
                             </MultiDataTrigger.Conditions>
                             <Setter TargetName="Header" Property="BorderThickness" Value="0" />
-                            <Setter TargetName="Header" Property="Padding" Value="0" />
+                            <Setter TargetName="Header" Property="Padding" Value="4" />
                             <Setter TargetName="DocumentCloseButton" Property="Background" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedActivePressedBackground}}" />
                             <Setter TargetName="DocumentCloseButton" Property="BorderBrush" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedActivePressedBorder}}" />
                             <Setter TargetName="PART_ImgPinClose" Property="Fill" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedActivePressedGlyph}}" />
@@ -1743,7 +1741,7 @@
                                 <Condition Binding="{Binding Path=IsSelected}" Value="True" />
                             </MultiDataTrigger.Conditions>
                             <Setter TargetName="Header" Property="BorderThickness" Value="0" />
-                            <Setter TargetName="Header" Property="Padding" Value="0" />
+                            <Setter TargetName="Header" Property="Padding" Value="4" />
 <Setter TargetName="PART_ImgPinClose" Property="Fill" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedActiveGlyph}}" />
                         </MultiDataTrigger>
 
@@ -1755,7 +1753,7 @@
                                 <Condition Binding="{Binding IsMouseOver, ElementName=DocumentCloseButton}" Value="True" />
                             </MultiDataTrigger.Conditions>
                             <Setter TargetName="Header" Property="BorderThickness" Value="0" />
-                            <Setter TargetName="Header" Property="Padding" Value="0" />
+                            <Setter TargetName="Header" Property="Padding" Value="4" />
                             <Setter TargetName="DocumentCloseButton" Property="Background" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedInactiveHoveredBackground}}" />
                             <Setter TargetName="DocumentCloseButton" Property="BorderBrush" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedInactiveHoveredBorder}}" />
                             <Setter TargetName="PART_ImgPinClose" Property="Fill" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedInactiveHoveredGlyph}}" />
@@ -1769,7 +1767,7 @@
                                 <Condition Binding="{Binding IsMouseCaptured, ElementName=DocumentCloseButton}" Value="True" />
                             </MultiDataTrigger.Conditions>
                             <Setter TargetName="Header" Property="BorderThickness" Value="0" />
-                            <Setter TargetName="Header" Property="Padding" Value="0" />
+                            <Setter TargetName="Header" Property="Padding" Value="4" />
                             <Setter TargetName="DocumentCloseButton" Property="Background" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedInactivePressedBackground}}" />
                             <Setter TargetName="DocumentCloseButton" Property="BorderBrush" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedInactivePressedBorder}}" />
                             <Setter TargetName="PART_ImgPinClose" Property="Fill" Value="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabButtonSelectedInactivePressedGlyph}}" />
@@ -1938,7 +1936,7 @@
 
                                 <Border
                                     x:Name="Header"
-                                    Padding="0,0,0,0"
+                                    Padding="4"
                                     Background="Transparent"
                                     TextElement.Foreground="{DynamicResource {x:Static reskeys:ResourceKeys.DocumentWellTabSelectedInactiveText}}">
                                     <Grid UseLayoutRounding="True">
@@ -2260,7 +2258,7 @@
                                 </Grid.RowDefinitions>
                                 <Border
                                     x:Name="Header"
-                                    Padding="2,2,3,3"
+                                    Padding="5"
                                     Background="{DynamicResource {x:Static reskeys:ResourceKeys.ToolWindowCaptionInactiveBackground}}"
                                     TextElement.Foreground="{DynamicResource {x:Static reskeys:ResourceKeys.ToolWindowCaptionInactiveText}}">
                                     <Grid UseLayoutRounding="True">
@@ -2902,7 +2900,7 @@
                 <ControlTemplate TargetType="{x:Type avalonDockControls:ToggleAnchorablePaneTitle}">
                     <Border
                         x:Name="TitleBorder"
-                        CornerRadius="6,6,0,0"
+                        CornerRadius="0"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}">
@@ -3127,7 +3125,7 @@
                                     <Border
                                         x:Name="Bd"
                                         Margin="0"
-                                        CornerRadius="0,0,4,4"
+                                        CornerRadius="0"
                                         Background="{TemplateBinding Background}"
                                         BorderBrush="{TemplateBinding Background}"
                                         BorderThickness="0">
@@ -3204,7 +3202,7 @@
                             <ControlTemplate TargetType="{x:Type avalonDockControls:LayoutAnchorableControl}">
                                 <Border
                                     x:Name="Bd"
-                                    CornerRadius="6"
+                                    CornerRadius="0"
                                     Background="{TemplateBinding Background}"
                                     BorderBrush="{DynamicResource {x:Static reskeys:ResourceKeys.PanelBorderBrush}}"
                                     BorderThickness="1"
@@ -3271,7 +3269,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="4"
+                        CornerRadius="0"
                         Padding="{TemplateBinding Padding}"
                         SnapsToDevicePixels="True">
                         <StackPanel x:Name="ContentPanel" Orientation="Horizontal"

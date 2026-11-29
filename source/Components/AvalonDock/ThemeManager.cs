@@ -18,13 +18,15 @@ namespace AvalonDock
 		/// <summary>
 		/// Initializes a new instance of the <see cref="ThemeManager"/> class.
 		/// </summary>
-		/// <param name="themes">The themes.</param>
+		/// <param name="themes">The themes. Duplicates are skipped by the rules of <see cref="RegisterTheme"/>.</param>
+		/// <exception cref="ArgumentNullException">Thrown when <paramref name="themes"/> contains <see langword="null"/>.</exception>
+		/// <exception cref="ArgumentException">Thrown when a theme in <paramref name="themes"/> has a blank <see cref="Theme.Name"/>.</exception>
 		public ThemeManager(IEnumerable<Theme> themes = null)
 		{
 			if (themes != null)
 			{
 				foreach (var theme in themes)
-					_themes.Add(theme);
+					RegisterTheme(theme);
 			}
 		}
 
@@ -56,13 +58,25 @@ namespace AvalonDock
 		}
 
 		/// <summary>
-		/// Executes the register Theme operation.
+		/// Registers a theme so it can be applied by name.
 		/// </summary>
+		/// <remarks>
+		/// Themes are identified by <see cref="Theme.Name"/>, compared case-insensitively. If a theme with the same
+		/// name is already registered, the call is ignored and the first registration wins. Give runtime themes of
+		/// the same class (for example two <c>VsTheme</c> palettes) distinct names to register both.
+		/// </remarks>
 		/// <param name="theme">The theme.</param>
+		/// <exception cref="ArgumentNullException">Thrown when <paramref name="theme"/> is <see langword="null"/>.</exception>
+		/// <exception cref="ArgumentException">Thrown when <paramref name="theme"/> has a blank <see cref="Theme.Name"/>.</exception>
 		public void RegisterTheme(Theme theme)
 		{
 			if (theme == null) throw new ArgumentNullException(nameof(theme));
-			if (!_themes.Any(t => t.GetType() == theme.GetType()))
+
+			var name = theme.Name;
+			if (string.IsNullOrWhiteSpace(name))
+				throw new ArgumentException($"Theme '{theme.GetType().FullName}' has no name.", nameof(theme));
+
+			if (!_themes.Any(t => string.Equals(t.Name, name, StringComparison.OrdinalIgnoreCase)))
 				_themes.Add(theme);
 		}
 
