@@ -1,35 +1,43 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using ToggleTestApp.ViewModels;
+using AvalonDockCodeApp.ViewModels;
 
-namespace ToggleTestApp.Views;
-
-public partial class FolderExplorerView : UserControl
+namespace AvalonDockCodeApp.Views
 {
-	public FolderExplorerView()
+	/// <summary>
+	/// Folder tree explorer view paired with <see cref="FolderExplorerViewModel"/>.
+	/// </summary>
+	public partial class FolderExplorerView : UserControl
 	{
-		InitializeComponent();
-	}
-
-	private void OnTreeViewItemExpanded(object sender, RoutedEventArgs e)
-	{
-		if (e.OriginalSource is TreeViewItem { DataContext: FileTreeItem item })
+		/// <summary>
+		/// Initializes a new instance of the <see cref="FolderExplorerView"/> class.
+		/// </summary>
+		public FolderExplorerView()
 		{
-			item.LoadChildren();
+			InitializeComponent();
 		}
-	}
 
-	private void OnTreeViewItemDoubleClick(object sender, MouseButtonEventArgs e)
-	{
-		// Prevent event bubbling from child TreeViewItems
-		if (e.Handled) return;
-
-		if (sender is TreeView tree && tree.SelectedItem is FileTreeItem { IsDirectory: false } item)
+		private void OnTreeViewItemExpanded(object sender, RoutedEventArgs e)
 		{
-			if (DataContext is FolderExplorerViewModel vm)
+			if (e.OriginalSource is TreeViewItem { DataContext: FileTreeItem item })
 			{
-				vm.OpenFileCommand.Execute(item);
+				item.LoadChildren();
+			}
+		}
+
+		private void OnTreeViewItemDoubleClick(object sender, MouseButtonEventArgs e)
+		{
+			if (e.Handled)
+			{
+				return;
+			}
+
+			if (sender is TreeView tree &&
+				tree.SelectedItem is FileTreeItem { IsDirectory: false } item &&
+				DataContext is FolderExplorerViewModel vm)
+			{
+				vm.OpenFile(item);
 				e.Handled = true;
 			}
 		}

@@ -21,7 +21,7 @@ Because this documentation covers the **`NTLDR2/AvalonDock` (`v5.1.0`) fork** ra
 
 1. **`Upstream v5.0.0` ([Dirkster99/AvalonDock](https://github.com/Dirkster99/AvalonDock)):** Extracted `Serializer.Xml`, `Core`, `Mvvm`, `Mvvm.CommunityToolkit`, and `DependencyInjection` (`AddDockLayoutService` `#584`); replaced `IXmlSerializable` with plain DTOs (`#580`); added `ToggleDockingManager`, `DetachedAnchorableWindow`, `AllowFloatingWindows` / `AllowDetachedWindows` (`#637`), and `Themes.Arc`; dropped `< net48` and `.NET Core 3.x / .NET 5`. *(Note: upstream `v5.0.0` originally shipped **14 packages** on `nuget.org`, including `Serializer.Json`, `Themes.VS`, and `Themes.VS2013`.)*
 2. **`Upstream v5.0.2` & `v5.1.0`:** Added `net8.0-windows` (`v5.0.2`, `#673`) and `net11.0-windows` (`v5.1.0`).
-3. **`NTLDR2 Fork v5.1.0` ([NTLDR2/AvalonDock](https://github.com/NTLDR2/AvalonDock)):** Omits `Serializer.Json` and `Themes.Arc`, consolidates themes into 3 category packages (`Themes.{Type1Legacy,Type2Hybrid,Type3New}`) refactored to pure zero-dependency C# — shipping **9 zero-`System.Text.Json` libraries** to eliminate `net48` binding-redirect DLL hell — cuts over the XAML XML namespace URI to **`https://github.com/NTLDR2/AvalonDock`**, targets `.NET Framework 4.8` (`net48`) strictly across all WPF packages/samples/tests (with `netstandard2.0` UI-agnostic libraries), and uses vendored `ProjectReference` / local `dotnet pack` distribution rather than publishing fork builds to `nuget.org`.
+3. **`NTLDR2 Fork v5.1.0` ([NTLDR2/AvalonDock](https://github.com/NTLDR2/AvalonDock)):** Omits `Serializer.Json`, `Themes.Arc`, and `Mvvm.CommunityToolkit`, lowers `DependencyInjection` to `Abstractions` `2.1.1+`, and consolidates themes into 3 category packages (`Themes.{Type1Legacy,Type2Hybrid,Type3New}`) refactored to pure zero-dependency C# — shipping **8 zero-`System.Text.Json`, zero-OOB libraries** to eliminate `net48` binding-redirect DLL hell — cuts over the XAML XML namespace URI to **`https://github.com/NTLDR2/AvalonDock`**, prioritizes **Caliburn.Micro** as a first-class citizen, targets `.NET Framework 4.8` (`net48`) strictly across all WPF packages/samples/tests (with `netstandard2.0` UI-agnostic libraries), and uses vendored `ProjectReference` / local `dotnet pack` distribution rather than publishing fork builds to `nuget.org`.
 
 {: .important }
 Review this guide alongside the complete [Breaking Changes]({{ site.baseurl }}{% link migration/breaking-changes.md %}) reference before starting your upgrade.
@@ -78,9 +78,8 @@ In v4, XML serialization was bundled inside `Dirkster.AvalonDock`. Starting in `
 <!-- REQUIRED if you use XmlLayoutSerializer (extracted in Upstream v5.0.0) -->
 <PackageReference Include="Dirkster.AvalonDock.Serializer.Xml" Version="5.1.0" />
 
-<!-- OPTIONAL v5 MVVM & DI packages (introduced in Upstream v5.0.0) -->
+<!-- OPTIONAL v5 MVVM & DI packages (zero Microsoft OOB BCL dependencies on net48) -->
 <PackageReference Include="Dirkster.AvalonDock.Mvvm" Version="5.1.0" />
-<PackageReference Include="Dirkster.AvalonDock.Mvvm.CommunityToolkit" Version="5.1.0" />
 <PackageReference Include="Dirkster.AvalonDock.DependencyInjection" Version="5.1.0" />
 ```
 
@@ -92,8 +91,8 @@ In v4, XML serialization was bundled inside `Dirkster.AvalonDock`. Starting in `
 | — | `Dirkster.AvalonDock.Core` | `Upstream v5.0.0` | Transitive for WPF apps; reference directly in UI-agnostic `netstandard2.0` libraries |
 | *(bundled in `AvalonDock`)* | `Dirkster.AvalonDock.Serializer.Xml` | `Upstream v5.0.0` | **Reference explicitly** if using `XmlLayoutSerializer` |
 | — | `Dirkster.AvalonDock.Mvvm` | `Upstream v5.0.0` | Optional zero-dependency MVVM base classes & `DockLayoutService` |
-| — | `Dirkster.AvalonDock.Mvvm.CommunityToolkit` | `Upstream v5.0.0` | Optional `CommunityToolkit.Mvvm` (`ObservableObject`) base classes |
-| — | `Dirkster.AvalonDock.DependencyInjection` | `Upstream v5.0.0` | Optional `IServiceCollection` & `DockLayoutBuilder` integration |
+| *(upstream `v5.0.0` `Mvvm.CommunityToolkit`)* | `Dirkster.AvalonDock.Mvvm` *(or Caliburn.Micro)* | **`NTLDR2 Fork v5.1.0`** *(introduced in upstream `v5.0.0`)* | Surgically removed in this fork to eliminate `System.Memory`/`Unsafe` OOB dependencies on `net48`; use zero-dep `AvalonDock.Mvvm` or **Caliburn.Micro** |
+| — | `Dirkster.AvalonDock.DependencyInjection` | `Upstream v5.0.0` + **`NTLDR2 Fork v5.1.0`** | Optional `IServiceCollection` & `DockLayoutBuilder` integration (floor lowered to `2.1.1` for zero OOB DLLs on `net48`) |
 | `Dirkster.AvalonDock.Themes.VS2013` | `Dirkster.AvalonDock.Themes.Type2Hybrid` *(or `Themes.Type3New`)* | `Upstream v5.0.0` (`#572`) + **`NTLDR2 Fork v5.1.0`** | `Vs2013*Theme` live in `AvalonDock.Themes.Type2Hybrid` (zero `System.Text.Json`); loose v4 XAML files (`DarkBrushs.xaml` / `DarkTheme.xaml`) were replaced by embedded `.vstheme.gz` resources |
 | — | `Dirkster.AvalonDock.Themes.Type3New` | `Upstream v5.0.0` + **`NTLDR2 Fork v5.1.0`** | Optional `VS2015*`, `VS2022*`, and `VS2026*` themes + `.vstheme` / pure-C# VS2026 JSON loader (`AvalonDock.Themes.Type3New` namespace; zero `System.Text.Json`) |
 | *(early v5 `Serializer.Json`)* | `Dirkster.AvalonDock.Serializer.Xml` | **`NTLDR2 Fork v5.1.0`** *(introduced in upstream `v5.0.0`)* | Not shipped in this fork (zero `System.Text.Json` policy); use `XmlLayoutSerializer` or subclass `LayoutSerializerBase` |

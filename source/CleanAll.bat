@@ -6,23 +6,23 @@ ECHO.
 ECHO This script deletes all temporary build files in their
 ECHO corresponding BIN and OBJ Folder contained in the following projects
 ECHO.
-ECHO MLibTest
-ECHO MLibTest_Components
-ECHO.
-ECHO MVVMTestApp
+ECHO AvalonDockCodeApp
+ECHO FrameWorklessMVVMTestApp
 ECHO TestApp
-ECHO WinFormsTestApp
+ECHO CaliburnDockTestApp
+ECHO ExperimentalTestApp
+ECHO ThemeSuperTestApp
 ECHO.
 ECHO Components\AvalonDock
+ECHO Components\AvalonDock.Core
+ECHO Components\AvalonDock.Mvvm
+ECHO Components\AvalonDock.DependencyInjection
+ECHO Components\AvalonDock.Serializer.Xml
 ECHO Components\AvalonDock.Themes.Type1Legacy
 ECHO Components\AvalonDock.Themes.Type2Hybrid
 ECHO Components\AvalonDock.Themes.Type3New
 ECHO.
 ECHO AutomationTest\AvalonDockTest
-ECHO CaliburnDockTestApp
-ECHO ExperimentalTestApp
-ECHO ThemeSuperTestApp
-ECHO AvalonDocPanelMemoryLeaks
 ECHO.
 REM Ask the user if hes really sure to continue beyond this point XXXXXXXX
 set /p choice=Are you sure to continue (Y/N)?
@@ -37,41 +37,45 @@ ECHO Removing vs settings folder with *.sou file
 ECHO.
 RMDIR /S /Q .vs
 
-ECHO Deleting BIN and OBJ Folders in MLibTest
+ECHO Deleting BIN and OBJ Folders in AvalonDockCodeApp
 ECHO.
-RMDIR /S /Q MLibTest\MLibTest\bin
-RMDIR /S /Q MLibTest\MLibTest\obj
+RMDIR /S /Q AvalonDockCodeApp\bin
+RMDIR /S /Q AvalonDockCodeApp\obj
 
-ECHO Deleting BIN and OBJ Folders in MLibTest_Components
+ECHO Deleting BIN and OBJ Folders in FrameWorklessMVVMTestApp
 ECHO.
-RMDIR /S /Q MLibTest\MLibTest_Components\ServiceLocator\bin
-RMDIR /S /Q MLibTest\MLibTest_Components\ServiceLocator\obj
-
-RMDIR /S /Q MLibTest\MLibTest_Components\Settings\Settings\bin
-RMDIR /S /Q MLibTest\MLibTest_Components\Settings\Settings\obj
-
-RMDIR /S /Q MLibTest\MLibTest_Components\Settings\SettingsModel\bin
-RMDIR /S /Q MLibTest\MLibTest_Components\Settings\SettingsModel\obj
-
-ECHO Deleting BIN and OBJ Folders in MVVMTestApp
-ECHO.
-RMDIR /S /Q MVVMTestApp\bin
-RMDIR /S /Q MVVMTestApp\obj
+RMDIR /S /Q FrameWorklessMVVMTestApp\bin
+RMDIR /S /Q FrameWorklessMVVMTestApp\obj
 
 ECHO Deleting BIN and OBJ Folders in TestApp
 ECHO.
 RMDIR /S /Q TestApp\bin
 RMDIR /S /Q TestApp\obj
 
-ECHO Deleting BIN and OBJ Folders in WinFormsTestApp
-ECHO.
-RMDIR /S /Q WinFormsTestApp\bin
-RMDIR /S /Q WinFormsTestApp\obj
-
 ECHO Deleting BIN and OBJ Folders in AvalonDock
 ECHO.
 RMDIR /S /Q Components\AvalonDock\bin
 RMDIR /S /Q Components\AvalonDock\obj
+
+ECHO Deleting BIN and OBJ Folders in AvalonDock.Core
+ECHO.
+RMDIR /S /Q Components\AvalonDock.Core\bin
+RMDIR /S /Q Components\AvalonDock.Core\obj
+
+ECHO Deleting BIN and OBJ Folders in AvalonDock.Mvvm
+ECHO.
+RMDIR /S /Q Components\AvalonDock.Mvvm\bin
+RMDIR /S /Q Components\AvalonDock.Mvvm\obj
+
+ECHO Deleting BIN and OBJ Folders in AvalonDock.DependencyInjection
+ECHO.
+RMDIR /S /Q Components\AvalonDock.DependencyInjection\bin
+RMDIR /S /Q Components\AvalonDock.DependencyInjection\obj
+
+ECHO Deleting BIN and OBJ Folders in AvalonDock.Serializer.Xml
+ECHO.
+RMDIR /S /Q Components\AvalonDock.Serializer.Xml\bin
+RMDIR /S /Q Components\AvalonDock.Serializer.Xml\obj
 
 ECHO Deleting BIN and OBJ Folders in AvalonDock.Themes.Type1Legacy
 ECHO.
@@ -107,11 +111,6 @@ ECHO Deleting BIN and OBJ Folders in ThemeSuperTestApp
 ECHO.
 RMDIR /S /Q ThemeSuperTestApp\bin
 RMDIR /S /Q ThemeSuperTestApp\obj
-
-ECHO Deleting BIN and OBJ Folders in AvalonDocPanelMemoryLeaks
-ECHO.
-RMDIR /S /Q AvalonDocPanelMemoryLeaks\bin
-RMDIR /S /Q AvalonDocPanelMemoryLeaks\obj
 
 PAUSE
 

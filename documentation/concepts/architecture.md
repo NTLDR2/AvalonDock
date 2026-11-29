@@ -17,9 +17,7 @@ AvalonDock v5 is built on a modular, layered architecture that cleanly separates
 ```text
 ┌───────────────────────────────────────────────────────────────────┐
 │                         Your Application                          │
-├───────────────────────────────────────────────────────────────────┤
-│      AvalonDock.Mvvm.CommunityToolkit  (optional, netstandard2.0) │
-│      (ObservableObject-based dockables & toolboxes)               │
+│         (Caliburn.Micro 6.0.15-beta / AvalonDock.Mvvm / DI)       │
 ├───────────────────────────────────┬───────────────────────────────┤
 │  AvalonDock.Mvvm (netstandard2.0) │ AvalonDock.DependencyInjection│
 │  (DockableBase, ToolboxBase,      │ (IServiceCollection &         │
@@ -47,10 +45,10 @@ AvalonDock v5 is built on a modular, layered architecture that cleanly separates
 
 ## Package Architecture (`NTLDR2 Fork v5.1.0`)
 
-**[NTLDR2/AvalonDock](https://github.com/NTLDR2/AvalonDock) (`v5.1.0` fork)** ships as **9 focused libraries** with strict dependency boundaries:
+**[NTLDR2/AvalonDock](https://github.com/NTLDR2/AvalonDock) (`v5.1.0` fork)** ships as **8 focused libraries** with strict dependency boundaries:
 
 {: .note }
-**Fork vs. Upstream `v5.0.0` Scope:** Upstream [Dirkster99/AvalonDock](https://github.com/Dirkster99/AvalonDock) `v5.0.0` introduced this layered architecture across 14 packages. `NTLDR2 Fork v5.1.0` omits `Serializer.Json` and `Themes.Arc`, consolidates the remaining themes into 3 category packages (`Themes.{Type1Legacy,Type2Hybrid,Type3New}`) refactored to zero `System.Text.Json` dependencies, and maps XAML to `https://github.com/NTLDR2/AvalonDock` so all 9 libraries deploy cleanly on `.NET Framework 4.8` without binding-redirect conflicts.
+**Fork vs. Upstream `v5.0.0` Scope:** Upstream [Dirkster99/AvalonDock](https://github.com/Dirkster99/AvalonDock) `v5.0.0` introduced this layered architecture across 14 packages. `NTLDR2 Fork v5.1.0` omits `Serializer.Json`, `Themes.Arc`, and `Mvvm.CommunityToolkit`, lowers `DependencyInjection` to `Abstractions` `2.1.1+` (zero transitive OOB dependencies), consolidates the remaining themes into 3 category packages (`Themes.{Type1Legacy,Type2Hybrid,Type3New}`) refactored to zero `System.Text.Json` dependencies, and maps XAML to `https://github.com/NTLDR2/AvalonDock` so all 8 libraries deploy cleanly on `.NET Framework 4.8` with zero binding-redirect conflicts.
 
 ### Core & WPF Host Packages
 
@@ -61,13 +59,12 @@ AvalonDock v5 is built on a modular, layered architecture that cleanly separates
 
 ### MVVM, DI & Serializer Extension Packages
 
-All four extension packages target **`netstandard2.0`**, allowing your ViewModel, application service, and persistence layers to remain completely decoupled from WPF:
+All three extension packages target **`netstandard2.0`**, allowing your ViewModel, application service, and persistence layers to remain completely decoupled from WPF:
 
 | Package | Target Frameworks | Purpose |
 |:--------|:------------------|:--------|
 | `Dirkster.AvalonDock.Mvvm` | `netstandard2.0` | Zero-dependency MVVM base classes (`DockableBase`, `ToolboxBase`, `DockBase`, `RootDock`, `DocumentDock`, `ToolDock`, `Document`, `Tool`), `DockLayoutService`, `SideToggleManager`, and `Factory`. |
-| `Dirkster.AvalonDock.Mvvm.CommunityToolkit` | `netstandard2.0` | `CommunityToolkit.Mvvm` `ObservableObject`-backed equivalents (`ObservableDockableBase`, `ObservableToolboxBase`, `ObservableDockBase`, `ObservableDocument`, `ObservableTool`) supporting `[ObservableProperty]` and `[RelayCommand]` source generators. |
-| `Dirkster.AvalonDock.DependencyInjection` | `netstandard2.0` | `Microsoft.Extensions.DependencyInjection` extensions (`AddDockLayoutService`, `DockLayoutBuilder`, `DockingOptions`, `ToggleDockOptions`, `AddAvalonDock<TFactory>`). |
+| `Dirkster.AvalonDock.DependencyInjection` | `netstandard2.0` | `Microsoft.Extensions.DependencyInjection` extensions (`AddDockLayoutService`, `DockLayoutBuilder`, `DockingOptions`, `ToggleDockOptions`, `AddAvalonDock<TFactory>`; `Abstractions` `2.1.1+` with zero OOB dependencies). |
 | `Dirkster.AvalonDock.Serializer.Xml` | `netstandard2.0` | Zero-dependency XML layout persistence via `XmlLayoutSerializer` (reads both v5 DTO XML and legacy v4 XML layouts). |
 
 ### Theme Category Packages

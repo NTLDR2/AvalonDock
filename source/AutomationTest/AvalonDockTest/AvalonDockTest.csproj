@@ -19,14 +19,13 @@
 		<PackageReference Include="NUnit.Analyzers" Version="4.14.0"/>
 		<PackageReference Include="FlaUI.Core" Version="5.0.0"/>
 		<PackageReference Include="FlaUI.UIA3" Version="5.0.0"/>
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.12"/>
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="2.1.1"/>
 	</ItemGroup>
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\Components\AvalonDock\AvalonDock.csproj"/>
 		<ProjectReference Include="..\..\Components\AvalonDock.Core\AvalonDock.Core.csproj"/>
 		<ProjectReference Include="..\..\Components\AvalonDock.Mvvm\AvalonDock.Mvvm.csproj"/>
-		<ProjectReference Include="..\..\Components\AvalonDock.Mvvm.CommunityToolkit\AvalonDock.Mvvm.CommunityToolkit.csproj"/>
 		<ProjectReference Include="..\..\Components\AvalonDock.DependencyInjection\AvalonDock.DependencyInjection.csproj"/>
 		<ProjectReference Include="..\..\Components\AvalonDock.Serializer.Xml\AvalonDock.Serializer.Xml.csproj"/>
 		<ProjectReference Include="..\..\Components\AvalonDock.Themes.Type1Legacy\AvalonDock.Themes.Type1Legacy.csproj"/>
@@ -35,6 +34,7 @@
 		<ProjectReference Include="..\..\ThemeSuperTestApp\ThemeSuperTestApp.csproj"/>
 		<ProjectReference Include="..\..\CaliburnDockTestApp\CaliburnDockTestApp.csproj"/>
 		<ProjectReference Include="..\..\FrameWorklessMVVMTestApp\FrameWorklessMVVMTestApp.csproj"/>
+		<ProjectReference Include="..\..\AvalonDockCodeApp\AvalonDockCodeApp.csproj"/>
 	</ItemGroup>
 
 </Project>

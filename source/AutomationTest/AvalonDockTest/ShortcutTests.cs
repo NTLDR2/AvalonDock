@@ -1,14 +1,13 @@
 using System.ComponentModel;
 using AvalonDock.Core;
 using AvalonDock.Mvvm;
-using AvalonDock.Mvvm.CommunityToolkit;
 using NUnit.Framework;
 
 namespace AvalonDockTest
 {
 	/// <summary>
 	/// Unit tests for the <see cref="IToolbox.Shortcut"/> MVVM contract and its
-	/// implementations on the supplied toolbox base classes.
+	/// implementation on <see cref="ToolboxBase"/>.
 	/// </summary>
 	[TestFixture]
 	public class ShortcutTests
@@ -19,15 +18,6 @@ namespace AvalonDockTest
 			{
 				Id = "test";
 				Title = "Test";
-			}
-		}
-
-		private sealed class TestObservableToolbox : ObservableToolboxBase
-		{
-			public TestObservableToolbox()
-			{
-				Id = "test-observable";
-				Title = "Test Observable";
 			}
 		}
 
@@ -45,7 +35,6 @@ namespace AvalonDockTest
 		public void Shortcut_DefaultsToNull()
 		{
 			Assert.That(new TestToolbox().Shortcut, Is.Null);
-			Assert.That(new TestObservableToolbox().Shortcut, Is.Null);
 		}
 
 		[Test]
@@ -56,28 +45,9 @@ namespace AvalonDockTest
 		}
 
 		[Test]
-		public void ObservableToolboxBase_Shortcut_RoundTrips()
-		{
-			var toolbox = new TestObservableToolbox { Shortcut = "Ctrl+OemTilde" };
-			Assert.That(toolbox.Shortcut, Is.EqualTo("Ctrl+OemTilde"));
-		}
-
-		[Test]
 		public void ToolboxBase_Shortcut_RaisesPropertyChanged()
 		{
 			var toolbox = new TestToolbox();
-			string changed = null;
-			((INotifyPropertyChanged)toolbox).PropertyChanged += (_, e) => changed = e.PropertyName;
-
-			toolbox.Shortcut = "Ctrl+Shift+F";
-
-			Assert.That(changed, Is.EqualTo(nameof(IToolbox.Shortcut)));
-		}
-
-		[Test]
-		public void ObservableToolboxBase_Shortcut_RaisesPropertyChanged()
-		{
-			var toolbox = new TestObservableToolbox();
 			string changed = null;
 			((INotifyPropertyChanged)toolbox).PropertyChanged += (_, e) => changed = e.PropertyName;
 

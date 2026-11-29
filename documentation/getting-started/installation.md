@@ -8,7 +8,7 @@ description: "Install AvalonDock v5 NuGet packages and configure target framewor
 
 # Installation
 
-**[NTLDR2/AvalonDock](https://github.com/NTLDR2/AvalonDock) (`v5.1.0` fork)** is organized into a modular family of **9 component libraries** under the `Dirkster.AvalonDock*` package prefix, targeting **`.NET Framework 4.8` (`net48`)** for WPF assemblies and **`.NET Standard 2.0` (`netstandard2.0`)** for UI-agnostic libraries, with **zero `System.Text.Json` dependencies**.
+**[NTLDR2/AvalonDock](https://github.com/NTLDR2/AvalonDock) (`v5.1.0` fork)** is organized into a modular family of **8 component libraries** under the `Dirkster.AvalonDock*` package prefix, targeting **`.NET Framework 4.8` (`net48`)** for WPF assemblies and **`.NET Standard 2.0` (`netstandard2.0`)** for UI-agnostic libraries, with **zero `System.Text.Json` and zero Microsoft OOB BCL dependencies**.
 
 {: .important }
 **Fork vs. Upstream Distribution & Planned `AvalonDox` Rebrand:**
@@ -68,15 +68,14 @@ dotnet add package Dirkster.AvalonDock.Themes.Type1Legacy
 
 ## 3. Optional Architecture & Persistence Packages
 
-All five extension packages below target **`netstandard2.0`** and have **no WPF dependency**, making them safe to reference directly from cross-platform or UI-agnostic ViewModel and domain projects:
+All four extension packages below target **`netstandard2.0`** and have **no WPF dependency**, making them safe to reference directly from cross-platform or UI-agnostic ViewModel and domain projects:
 
 | Area | Install Command | Transitive Dependencies & Purpose |
 |:-----|:----------------|:----------------------------------|
 | **Core Contracts** | `dotnet add package Dirkster.AvalonDock.Core` | Zero dependencies. UI-agnostic interfaces (`IDockable`, `IRootDock`, `IToolbox`, `IDockLayoutService`), enums, and serialization DTOs for decoupled class libraries. |
 | **Serializer (XML)** | `dotnet add package Dirkster.AvalonDock.Serializer.Xml` | Depends only on `Core` (zero external dependencies). Save/restore layouts via `XmlLayoutSerializer` (compatible with legacy v4 XML files). |
-| **MVVM** | `dotnet add package Dirkster.AvalonDock.Mvvm` | Depends only on `Core` (no third-party packages). Provides `DockableBase`, `ToolboxBase`, `DockLayoutService`, and `SideToggleManager`. |
-| **MVVM + CommunityToolkit** | `dotnet add package Dirkster.AvalonDock.Mvvm.CommunityToolkit` | Depends on `Core` + `CommunityToolkit.Mvvm`. Provides `ObservableObject`-backed `ObservableDockableBase`, `ObservableToolboxBase`, `ObservableDocument`, and `ObservableTool` for `[ObservableProperty]` and `[RelayCommand]` source generators. |
-| **Dependency Injection** | `dotnet add package Dirkster.AvalonDock.DependencyInjection` | Depends on `Core`, `Mvvm`, and `Microsoft.Extensions.DependencyInjection.Abstractions`. Provides `AddDockLayoutService(dock => ...)` builder registration. |
+| **MVVM** | `dotnet add package Dirkster.AvalonDock.Mvvm` | Depends only on `Core` (no third-party packages). Provides `DockableBase`, `ToolboxBase`, `DockLayoutService`, and `SideToggleManager` — pairs seamlessly with **Caliburn.Micro** (see [Caliburn.Micro Integration]({{ site.baseurl }}{% link guides/caliburn-micro.md %})). |
+| **Dependency Injection** | `dotnet add package Dirkster.AvalonDock.DependencyInjection` | Depends on `Core`, `Mvvm`, and `Microsoft.Extensions.DependencyInjection.Abstractions` (`2.1.1+`, zero transitive OOB dependencies). Provides `AddDockLayoutService(dock => ...)` builder registration. |
 
 ---
 
@@ -106,7 +105,7 @@ Build the project (`dotnet build`). Once it compiles cleanly, continue to the [Q
 
 ## Target Framework Compatibility
 
-| Target Framework | WPF Libraries (`AvalonDock`, `Themes.*`) | UI-Agnostic Libraries (`Core`, `Mvvm*`, `DI`, `Serializer.Xml`) | Introduced In / Scope |
+| Target Framework | WPF Libraries (`AvalonDock`, `Themes.*`) | UI-Agnostic Libraries (`Core`, `Mvvm`, `DI`, `Serializer.Xml`) | Introduced In / Scope |
 |:-----------------|:----------------------------------------:|:---------------------------------------------------------------:|:----------------------|
 | `.NET Framework 4.8` (`net48`) | ✅ | ✅ (via `netstandard2.0`) | **Exclusive desktop WPF target in `NTLDR2 Fork v5.1.0`** (`Upstream v5.0.0+`) |
 | `.NET Standard 2.0` (`netstandard2.0`) | — (requires WPF) | ✅ | `Upstream v5.0.0+` & `NTLDR2 Fork v5.1.0` |

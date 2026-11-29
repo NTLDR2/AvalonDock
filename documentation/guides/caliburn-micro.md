@@ -9,7 +9,7 @@ description: "How to host AvalonDock v5 (classic DockingManager + DockLayout/IDo
 # Caliburn.Micro Integration
 
 {: .note }
-**Scope: NTLDR2 Fork v5.1.0.** This guide and its live reference implementation, `source/ExperimentalTestApp`, belong to this fork; upstream AvalonDock ships no Caliburn.Micro guidance. The sample was rewritten for **Caliburn.Micro 6.0.15-beta**, the NuGet build of upstream commit `83e93b34`. That commit is part of the [NTLDR2/Caliburn.Micro](https://github.com/NTLDR2/Caliburn.Micro) fork, which adds AI-friendly documentation only. When this guide and the Caliburn.Micro fork documentation disagree, prefer the Caliburn.Micro documentation.
+**Scope: NTLDR2 Fork v5.1.0.** This guide and its live reference implementations (`source/ExperimentalTestApp` for classic `DockingManager` and `source/AvalonDockCodeApp` for `ToggleDockingManager`) belong to this fork; upstream AvalonDock ships no Caliburn.Micro guidance. Both samples target **Caliburn.Micro 6.0.15-beta**, the NuGet build of upstream commit `83e93b34`. That commit is part of the [NTLDR2/Caliburn.Micro](https://github.com/NTLDR2/Caliburn.Micro) fork, which adds AI-friendly documentation only. When this guide and the Caliburn.Micro fork documentation disagree, prefer the Caliburn.Micro documentation.
 
 This guide shows how to combine:
 
@@ -159,7 +159,7 @@ public override async Task<bool> CanCloseAsync(CancellationToken cancellationTok
 ## 5. XAML
 
 ```xml
-<!-- Implicit template keyed by the ViewModel base type. Do NOT use DockingManager.LayoutItemTemplate (see the warning below). -->
+<!-- Place in Application.Resources so top-level floating and DetachedAnchorableWindow hosts also see it! -->
 <DataTemplate DataType="{x:Type boilerplate:DockableScreen}">
 	<ContentControl cal:View.Model="{Binding}" IsTabStop="False" />
 </DataTemplate>
@@ -262,7 +262,8 @@ serializer.Deserialize(reader);
 
 ## See also
 
-- `source/ExperimentalTestApp/README.md`: a file-by-file guide to the sample.
+- `source/ExperimentalTestApp/README.md`: a file-by-file guide to classic `DockingManager` hosting.
+- [Tutorial: Build an MVVM IDE Application]({{ site.baseurl }}{% link tutorials/mvvm-ide.md %}): `ToggleDockingManager` + Caliburn.Micro (`source/AvalonDockCodeApp`).
 - [MVVM Integration]({{ site.baseurl }}{% link guides/mvvm.md %}): the `IDockLayoutService` + `DockLayout` architecture.
 - [Layout Serialization]({{ site.baseurl }}{% link guides/serialization.md %}) and [Theming]({{ site.baseurl }}{% link guides/theming.md %}).
 - [NTLDR2/Caliburn.Micro](https://github.com/NTLDR2/Caliburn.Micro): `AGENTS.md` plus `docs/01-core` (screens, conductors, event aggregator) and `docs/02-platform` (bootstrapper, actions, view location).

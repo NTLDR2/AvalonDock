@@ -9,8 +9,8 @@ Scoped architectural rules, activation gate, and anti-hallucination guardrails f
 > 2. **Circumvent `Caliburn.Micro`** in an existing application that uses `Caliburn.Micro` in order to implement a unique feature or fix a peculiar AvalonDock/WPF edge case.  
 >
 > **If neither condition was explicitly requested by the user, STOP and use:**  
-> - `../ExperimentalTestApp/`, `../CaliburnDockTestApp/`, and `../../documentation/guides/caliburn-micro.md` for **Caliburn.Micro** apps, or  
-> - `../AvalonDockCodeApp/` and `../../documentation/guides/mvvm.md` for **`AvalonDock.Mvvm` / `CommunityToolkit.Mvvm`** apps.
+> - `../AvalonDockCodeApp/`, `../ExperimentalTestApp/`, `../CaliburnDockTestApp/`, and `../../documentation/guides/caliburn-micro.md` for **Caliburn.Micro** apps, or  
+> - `../../documentation/guides/mvvm.md` for zero-dependency **`AvalonDock.Mvvm`** apps.
 
 ---
 

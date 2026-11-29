@@ -24,7 +24,7 @@ Source-verified reference documentation for AvalonDock v5 controls, layout model
 | [Layout Classes]({{ site.baseurl }}{% link api-reference/layout-classes.md %}) | Full `AvalonDock.Layout` class hierarchy, `LayoutRoot`, `LayoutContent`, `LayoutDocument`, `LayoutAnchorable`, panes, `ILayoutEngine`, and layout interfaces. |
 | [Controls]({{ site.baseurl }}{% link api-reference/controls.md %}) | Visual WPF controls (`LayoutItem`, `LayoutDocumentItem`, `LayoutAnchorableItem`, floating windows, `DetachedAnchorableWindow`, `NavigatorWindow`, `OverlayWindow`). |
 | [Events]({{ site.baseurl }}{% link api-reference/events.md %}) | Lifecycle, floating, docking, and layout tree events on `DockingManager`, `IDockingManager`, `LayoutRoot`, and `LayoutContent`. |
-| [Core, MVVM & DI]({{ site.baseurl }}{% link api-reference/core-and-mvvm.md %}) | UI-agnostic interfaces (`IDockable`, `IToolbox`, `IDockLayoutService`, `ILayoutSerializer`), `AvalonDock.Mvvm`, `AvalonDock.Mvvm.CommunityToolkit`, and DI registration APIs. |
+| [Core, MVVM & DI]({{ site.baseurl }}{% link api-reference/core-and-mvvm.md %}) | UI-agnostic interfaces (`IDockable`, `IToolbox`, `IDockLayoutService`, `ILayoutSerializer`), `AvalonDock.Mvvm`, and DI registration APIs. |
 
 ---
 
@@ -47,6 +47,5 @@ Source-verified reference documentation for AvalonDock v5 controls, layout model
 | `AvalonDock.Core.Serialization` | `Dirkster.AvalonDock.Core` | `ILayoutDtoMapper` and `ISerializable*` layout interfaces. |
 | `AvalonDock.Core.Serialization.Dto` | `Dirkster.AvalonDock.Core` | All 17 plain-C# layout serialization DTOs (`LayoutRootDto`, `LayoutPanelDto`, `LayoutDocumentDto`, `LayoutAnchorableDto`, etc.). |
 | `AvalonDock.Mvvm` | `Dirkster.AvalonDock.Mvvm` | Zero-dependency MVVM base classes and services (`DockableBase`, `ToolboxBase`, `DockLayoutService`, `SideToggleManager`, `RootDock`, `DocumentDock`, `ToolDock`). |
-| `AvalonDock.Mvvm.CommunityToolkit` | `Dirkster.AvalonDock.Mvvm.CommunityToolkit` | `CommunityToolkit.Mvvm` source-generator-compatible base classes (`ObservableDockableBase`, `ObservableToolboxBase`, `ObservableDocument`, `ObservableTool`). |
 | `AvalonDock.DependencyInjection` | `Dirkster.AvalonDock.DependencyInjection` | `IServiceCollection` extensions (`AddAvalonDock`, `AddDockLayoutService`, `DockLayoutBuilder`, `DockingOptions`, `ToggleDockOptions`). |
 | `AvalonDock.Serializer.Xml` | `Dirkster.AvalonDock.Serializer.Xml` | `XmlLayoutSerializer`. |

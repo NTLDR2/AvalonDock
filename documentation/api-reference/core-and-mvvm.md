@@ -3,7 +3,7 @@ title: Core, MVVM & DI
 layout: default
 parent: API Reference
 nav_order: 6
-description: "API reference for AvalonDock.Core, AvalonDock.Mvvm, AvalonDock.Mvvm.CommunityToolkit, and AvalonDock.DependencyInjection."
+description: "API reference for AvalonDock.Core, AvalonDock.Mvvm, and AvalonDock.DependencyInjection."
 ---
 
 # Core, MVVM & Dependency Injection Reference
@@ -11,12 +11,11 @@ description: "API reference for AvalonDock.Core, AvalonDock.Mvvm, AvalonDock.Mvv
 {: .new }
 > New in v5
 
-This page documents the UI-agnostic `netstandard2.0` packages introduced in AvalonDock v5:
+This page documents the UI-agnostic `netstandard2.0` packages in AvalonDock v5:
 
 - **`Dirkster.AvalonDock.Core`** — Core interfaces, enums, event args, drop-zone geometry rules, and `FactoryBase`
 - **`Dirkster.AvalonDock.Mvvm`** — Zero-dependency view-model base classes, `DockLayoutService`, `SideToggleManager`, and `Factory`
-- **`Dirkster.AvalonDock.Mvvm.CommunityToolkit`** — `CommunityToolkit.Mvvm` `ObservableObject`-based view-model base classes
-- **`Dirkster.AvalonDock.DependencyInjection`** — `IServiceCollection` extensions, `DockLayoutBuilder`, `DockingOptions`, and `ToggleDockOptions`
+- **`Dirkster.AvalonDock.DependencyInjection`** — `IServiceCollection` extensions (`Microsoft.Extensions.DependencyInjection.Abstractions` `2.1.1+`, zero transitive OOB dependencies), `DockLayoutBuilder`, `DockingOptions`, and `ToggleDockOptions`
 
 *(For `AvalonDock.Core.Serialization` and DTO types, see [Layout Serialization]({{ site.baseurl }}{% link guides/serialization.md %}).)*
 
@@ -218,21 +217,7 @@ Zero-dependency `INotifyPropertyChanged` implementations (`namespace AvalonDock.
 
 ---
 
-## 4. `AvalonDock.Mvvm.CommunityToolkit` Classes
-
-`CommunityToolkit.Mvvm` equivalents (`namespace AvalonDock.Mvvm.CommunityToolkit`) inheriting from `ObservableObject` so derived classes can use `[ObservableProperty]` and `[RelayCommand]` source generators:
-
-| Type | Inherits / Implements | Purpose |
-|:-----|:----------------------|:--------|
-| `ObservableDockableBase` *(abstract)* | `ObservableObject`, `IDockable` | Source-generator-compatible base for any dockable view model. |
-| `ObservableToolboxBase` *(abstract)* | `ObservableDockableBase`, `IToolbox` | Source-generator-compatible base for sidebar toolboxes. |
-| `ObservableDockBase` *(abstract)* | `ObservableDockableBase`, `IDock` | Source-generator-compatible base for dock containers. |
-| `ObservableDocument` | `ObservableDockableBase` | Concrete leaf document view model. |
-| `ObservableTool` | `ObservableDockableBase` | Concrete leaf tool/anchorable view model. |
-
----
-
-## 5. `AvalonDock.DependencyInjection` Classes
+## 4. `AvalonDock.DependencyInjection` Classes
 
 DI registration types (`namespace AvalonDock.DependencyInjection`):
 

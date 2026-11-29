@@ -14,7 +14,7 @@ In this tutorial you will build a WPF application that switches live across Aval
 
 ## Prerequisites
 
-Create a new WPF application and install `Dirkster.AvalonDock`, `CommunityToolkit.Mvvm`, and the theme packages you want to offer:
+Create a new WPF application and install `Dirkster.AvalonDock` along with the theme packages you want to offer:
 
 ```bash
 dotnet new wpf -n AvalonDockThemeDemo
@@ -24,7 +24,6 @@ cd AvalonDockThemeDemo
 dotnet add package Dirkster.AvalonDock
 dotnet add package Dirkster.AvalonDock.Themes.Type3New
 dotnet add package Dirkster.AvalonDock.Themes.Type1Legacy
-dotnet add package CommunityToolkit.Mvvm
 ```
 
 ---
@@ -290,25 +289,54 @@ Create `ViewModels/MainViewModel.cs`:
 ```csharp
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Media;
 using AvalonDock.Themes;
 using AvalonDockThemeDemo.Models;
 using AvalonDockThemeDemo.Services;
-using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace AvalonDockThemeDemo.ViewModels;
 
-public partial class MainViewModel : ObservableObject
+public class MainViewModel : INotifyPropertyChanged
 {
+    private ThemeOption _selectedThemeOption;
+    private Theme _currentTheme;
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
     public IReadOnlyList<ThemeOption> Themes => ThemeOption.All;
 
-    [ObservableProperty]
-    private ThemeOption _selectedThemeOption;
+    public ThemeOption SelectedThemeOption
+    {
+        get => _selectedThemeOption;
+        set
+        {
+            if (value is not null && !ReferenceEquals(_selectedThemeOption, value))
+            {
+                _selectedThemeOption = value;
+                OnPropertyChanged();
+                CurrentTheme = value.Factory();
+                ApplyAppChromeResources(value.IsDark);
+                UserSettingsService.Save(new UserSettings { ThemeId = value.Id });
+            }
+        }
+    }
 
-    [ObservableProperty]
-    private Theme _currentTheme;
+    public Theme CurrentTheme
+    {
+        get => _currentTheme;
+        private set
+        {
+            if (!ReferenceEquals(_currentTheme, value))
+            {
+                _currentTheme = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     public MainViewModel()
     {
@@ -322,17 +350,8 @@ public partial class MainViewModel : ObservableObject
         ApplyAppChromeResources(initial.IsDark);
     }
 
-    partial void OnSelectedThemeOptionChanged(ThemeOption value)
-    {
-        if (value is null)
-        {
-            return;
-        }
-
-        CurrentTheme = value.Factory();
-        ApplyAppChromeResources(value.IsDark);
-        UserSettingsService.Save(new UserSettings { ThemeId = value.Id });
-    }
+    protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
     private static void ApplyAppChromeResources(bool isDark)
     {

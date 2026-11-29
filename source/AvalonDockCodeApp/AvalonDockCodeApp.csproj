@@ -1,32 +1,31 @@
-<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
-    <PropertyGroup>
-        <RootNamespace>ToggleTestApp</RootNamespace>
-        <TargetFrameworks>net48</TargetFrameworks>
-        <UseWPF>true</UseWPF>
-        <UseWindowsForms>true</UseWindowsForms>
-        <ApplicationIcon />
-        <OutputType>WinExe</OutputType>
-        <StartupObject />
-        <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
-        <LangVersion>latest</LangVersion>
-        <Nullable>enable</Nullable>
-        <PackageId>AvalonDockCodeApp</PackageId>
-    </PropertyGroup>
-    <PropertyGroup>
-        <ApplicationManifest>app.manifest</ApplicationManifest>
-    </PropertyGroup>
-    <ItemGroup>
-        <ProjectReference Include="..\Components\AvalonDock\AvalonDock.csproj" />
-        <ProjectReference Include="..\Components\AvalonDock.Core\AvalonDock.Core.csproj" />
-        <ProjectReference Include="..\Components\AvalonDock.Mvvm\AvalonDock.Mvvm.csproj" />
-        <ProjectReference Include="..\Components\AvalonDock.Mvvm.CommunityToolkit\AvalonDock.Mvvm.CommunityToolkit.csproj" />
-        <ProjectReference Include="..\Components\AvalonDock.DependencyInjection\AvalonDock.DependencyInjection.csproj" />
-        <ProjectReference Include="..\Components\AvalonDock.Serializer.Xml\AvalonDock.Serializer.Xml.csproj" />
-        <ProjectReference Include="..\Components\AvalonDock.Themes.Type3New\AvalonDock.Themes.Type3New.csproj" />
-    </ItemGroup>
-    <ItemGroup>
-        <PackageReference Include="AvalonEdit" Version="6.3.1.120" />
-        <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
-        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.12" />
-    </ItemGroup>
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFrameworks>net48</TargetFrameworks>
+		<UseWPF>true</UseWPF>
+		<UseWindowsForms>true</UseWindowsForms>
+		<!-- Caliburn.Micro resolves pack URIs from the root namespace: keep RootNamespace == AssemblyName. -->
+		<RootNamespace>AvalonDockCodeApp</RootNamespace>
+		<AssemblyName>AvalonDockCodeApp</AssemblyName>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<IsPackable>false</IsPackable>
+		<PackageId>AvalonDockCodeApp</PackageId>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Components\AvalonDock\AvalonDock.csproj" />
+		<ProjectReference Include="..\Components\AvalonDock.Core\AvalonDock.Core.csproj" />
+		<ProjectReference Include="..\Components\AvalonDock.Mvvm\AvalonDock.Mvvm.csproj" />
+		<ProjectReference Include="..\Components\AvalonDock.Serializer.Xml\AvalonDock.Serializer.Xml.csproj" />
+		<ProjectReference Include="..\Components\AvalonDock.Themes.Type3New\AvalonDock.Themes.Type3New.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="AvalonEdit" Version="6.3.1.120" />
+		<PackageReference Include="Caliburn.Micro" Version="6.0.15-beta" />
+	</ItemGroup>
+
 </Project>

@@ -1,23 +1,30 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using ToggleTestApp.ViewModels;
+using AvalonDockCodeApp.ViewModels;
 
-namespace ToggleTestApp.Views;
-
-public partial class SourceControlView : UserControl
+namespace AvalonDockCodeApp.Views
 {
-	public SourceControlView()
+	/// <summary>
+	/// Git source-control view paired with <see cref="SourceControlViewModel"/>.
+	/// </summary>
+	public partial class SourceControlView : UserControl
 	{
-		InitializeComponent();
-	}
-
-	private void OnChangeItemClick(object sender, MouseButtonEventArgs e)
-	{
-		if (sender is FrameworkElement fe && fe.DataContext is ChangeItem item
-			&& DataContext is SourceControlViewModel vm)
+		/// <summary>
+		/// Initializes a new instance of the <see cref="SourceControlView"/> class.
+		/// </summary>
+		public SourceControlView()
 		{
-			vm.OpenFileCommand.Execute(item);
+			InitializeComponent();
+		}
+
+		private void OnChangeItemClick(object sender, MouseButtonEventArgs e)
+		{
+			if (sender is FrameworkElement { DataContext: ChangeItem item } &&
+				DataContext is SourceControlViewModel vm)
+			{
+				vm.OpenFile(item);
+			}
 		}
 	}
 }

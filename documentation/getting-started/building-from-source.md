@@ -55,25 +55,22 @@ Tests **must** run single-threaded (`-m:1`) because WPF requires STA threads on 
 source/
 ├── AvalonDock.sln                          # Main Visual Studio / dotnet CLI solution
 ├── Directory.Build.props                   # Shared TFMs, version, license, and analyzer settings
-├── Components/                             # 9 NuGet package projects
+├── Components/                             # 8 NuGet package projects
 │   ├── AvalonDock/                         # Main WPF docking library (DockingManager, ToggleDockingManager)
 │   ├── AvalonDock.Core/                    # UI-agnostic interfaces, enums, and serialization DTOs (netstandard2.0)
 │   ├── AvalonDock.Mvvm/                    # Zero-dependency MVVM base classes & DockLayoutService (netstandard2.0)
-│   ├── AvalonDock.Mvvm.CommunityToolkit/   # CommunityToolkit.Mvvm ObservableObject base classes (netstandard2.0)
 │   ├── AvalonDock.DependencyInjection/     # IServiceCollection & DockLayoutBuilder extensions (netstandard2.0)
 │   ├── AvalonDock.Serializer.Xml/          # XML layout serializer (netstandard2.0)
 │   ├── AvalonDock.Themes.Type1Legacy/      # Classic URI themes (Aero, Expression Dark/Light, Metro, VisualStudio2010-Blue)
 │   ├── AvalonDock.Themes.Type2Hybrid/      # DictionaryTheme Visual Studio 2013 Dark, Light & Blue themes
 │   └── AvalonDock.Themes.Type3New/         # VsTheme Visual Studio 2015, 2022 & 2026 themes + .vstheme / JSON loader
 ├── AutomationTest/                         # NUnit unit tests & FlaUI UI automation tests
-├── AvalonDockCodeApp/                      # v5 reference app (ToggleDockingManager + MVVM + DI)
+├── AvalonDockCodeApp/                      # v5 reference IDE (ToggleDockingManager + Caliburn.Micro 6 + AvalonDock.Mvvm)
 ├── FrameWorklessMVVMTestApp/               # Pure-BCL frameworkless MVVM sample (DocumentsSource / AnchorablesSource + 18 themes + XML)
-├── TestApp/                                # Classic code-behind showcase (themes, serialization, interop)
-├── MLibTest/                               # MLib application theming integration demo
+├── TestApp/                                # Legacy code-behind & HwndHost target coupled to FlaUI UIA3 tests
 ├── CaliburnDockTestApp/                    # Caliburn.Micro 6 side-by-side DockingManager vs TabControl sync harness
 ├── ExperimentalTestApp/                    # Caliburn.Micro 6 + classic DockingManager (DockLayout) reference sample
-├── ThemeSuperTestApp/                      # 18-theme visual debugger, 6-tool profiler/auditor & Antigravity XML AgentBridge
-└── AvalonDocPanelMemoryLeaks/              # Memory-leak regression harness (standalone)
+└── ThemeSuperTestApp/                      # 18-theme visual debugger, 6-tool profiler/auditor & Antigravity XML AgentBridge
 ```
 
 ---

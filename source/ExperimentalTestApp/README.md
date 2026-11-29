@@ -81,7 +81,7 @@ The layout is saved to `%LOCALAPPDATA%\ExperimentalTestApp\layout.xml` when the 
 
 ## Why is there a `Boilerplate` folder?
 
-No Caliburn.Micro ↔ AvalonDock base class library ships today. When a library is missing, applications write the glue themselves; this folder is that glue. It is **sample-internal and not a supported API**. A dedicated, optional base class library (like `AvalonDock.Mvvm.CommunityToolkit` for CommunityToolkit.Mvvm) is future work; see [ROADMAP.md](../../ROADMAP.md), Phase 3. The class names deliberately differ from the names sketched there.
+No Caliburn.Micro ↔ AvalonDock base class library ships today. When a library is missing, applications write the glue themselves; this folder (and its sibling in `AvalonDockCodeApp` and `ThemeSuperTestApp`) is that glue. It is **sample-internal and not a supported API**. A dedicated, optional base class library (`AvalonDock.Mvvm.CaliburnMicro`, mirroring zero-dependency `AvalonDock.Mvvm`) is planned in [ROADMAP.md](../../ROADMAP.md), Phase 3. The class names deliberately differ from the names sketched there.
 
 ## Caliburn.Micro notes that matter inside a docking manager
 

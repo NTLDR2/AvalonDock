@@ -11,7 +11,7 @@ description: "Register AvalonDock v5 services, toolboxes, and docking options wi
 AvalonDock v5 provides first-class integration with `Microsoft.Extensions.DependencyInjection` via the `Dirkster.AvalonDock.DependencyInjection` (`netstandard2.0`) package.
 
 {: .tip }
-For a complete application walkthrough, see [Tutorial: Dependency Injection App]({{ site.baseurl }}{% link tutorials/dependency-injection-app.md %}). The `source/AvalonDockCodeApp` sample project demonstrates these patterns in action.
+For a complete application walkthrough, see [Tutorial: Dependency Injection App]({{ site.baseurl }}{% link tutorials/dependency-injection-app.md %}).
 
 ---
 
@@ -19,10 +19,11 @@ For a complete application walkthrough, see [Tutorial: Dependency Injection App]
 
 ```bash
 dotnet add package Dirkster.AvalonDock.DependencyInjection
+dotnet add package Microsoft.Extensions.DependencyInjection --version 2.1.1
 ```
 
 {: .note }
-`Dirkster.AvalonDock.DependencyInjection` transitively references `Dirkster.AvalonDock.Core`, `Dirkster.AvalonDock.Mvvm`, and `Microsoft.Extensions.DependencyInjection.Abstractions`. In your WPF startup project, also install `Microsoft.Extensions.DependencyInjection` (to build the `ServiceProvider`) and `Dirkster.AvalonDock`.
+`Dirkster.AvalonDock.DependencyInjection` transitively references `Dirkster.AvalonDock.Core`, `Dirkster.AvalonDock.Mvvm`, and `Microsoft.Extensions.DependencyInjection.Abstractions` (`2.1.1+`, zero transitive Microsoft OOB BCL dependencies). Pairing it with `Microsoft.Extensions.DependencyInjection` `2.1.1` on `net48` requires zero `.exe.config` binding redirects, while hosts using `8.0.x` or `10.0.x` unify upward automatically.
 
 ---
 

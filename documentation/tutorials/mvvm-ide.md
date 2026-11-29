@@ -3,27 +3,28 @@ title: "Tutorial: MVVM IDE Application"
 layout: default
 parent: Tutorials
 nav_order: 1
-description: "Build a VS Code / Rider-style multi-document IDE using AvalonDock v5 MVVM, CommunityToolkit.Mvvm, Dependency Injection, and ToggleDockingManager."
+description: "Build a VS Code / Rider-style multi-document IDE using AvalonDock v5 ToggleDockingManager, AvalonDock.Mvvm, and Caliburn.Micro 6.0.15-beta."
 ---
 
 # Tutorial: Build an MVVM IDE Application (v5)
 
-In this tutorial you will build a Visual Studio Code / JetBrains Rider-style IDE from scratch using AvalonDock v5's `ToggleDockingManager`, `AvalonDock.Mvvm.CommunityToolkit`, and `AvalonDock.DependencyInjection`. Every document and tool window is driven by view models injected through `IDockLayoutService`.
+In this tutorial you will build a Visual Studio Code / JetBrains Rider-style IDE from scratch on `.NET Framework 4.8` (`net48`) using AvalonDock v5's `ToggleDockingManager`, `AvalonDock.Mvvm` (`IDockLayoutService` + `SideToggleManager`), and **Caliburn.Micro `6.0.15-beta`** (`SimpleContainer`, `Screen`, and action conventions — zero `ICommand` boilerplate and zero Microsoft OOB BCL dependencies).
 
 ![MVVM IDE Application Reference Preview]({{ site.baseurl }}/images/AvalonDockCodeApp_Dark_Welcome.png)
 
 {: .tip }
-This tutorial mirrors the architecture of `source/AvalonDockCodeApp` in the AvalonDock repository.
+This tutorial mirrors the exact architecture of `source/AvalonDockCodeApp` in the AvalonDock repository. If you prefer `Microsoft.Extensions.DependencyInjection` (`AddDockLayoutService`) with pure `AvalonDock.Mvvm` base classes instead of Caliburn.Micro, see [Tutorial: Dependency Injection App]({{ site.baseurl }}{% link tutorials/dependency-injection-app.md %}).
 
 ---
 
 ## What You'll Build
 
 - **6-zone sidebar toggle bars** with keyboard shortcuts (`Ctrl+Shift+E`, `Ctrl+Shift+F`, `Ctrl+Shift+U`)
-- **Explorer panel** (`LeftTop`) — double-click a file to open or activate its editor tab
-- **Search panel** (`LeftTop`) — shares the upper-left zone with Explorer
+- **Explorer panel** (`LeftTop`) — open or activate editor tabs for workspace files
+- **Search panel** (`LeftTop`) — shares the upper-left zone exclusively with Explorer
 - **Output panel** (`BottomLeft`, open on startup) — logs workspace activity
-- **Workspace sidebar toggles** — top-right buttons using `SideToggleManager` to collapse/restore entire sides at once
+- **Workspace sidebar toggles** — top-right buttons using `SideToggleManager` and Caliburn actions to collapse/restore entire sides at once
+- **Single-instance view hosting** — one implicit `<ContentControl cal:View.Model="{Binding}" IsTabStop="False" />` `DataTemplate` supporting docked panes, tear-off floating windows, and standalone `DetachedAnchorableWindow`s
 - **XML layout save & restore** — preserves panel zones, sizes, and open state across sessions
 
 ---
@@ -35,16 +36,14 @@ This tutorial mirrors the architecture of `source/AvalonDockCodeApp` in the Aval
 ```bash
 dotnet new wpf -n MvvmIdeApp
 cd MvvmIdeApp
-# In MvvmIdeApp.csproj, set <TargetFramework>net48</TargetFramework> and <LangVersion>12</LangVersion>
+# In MvvmIdeApp.csproj, set <TargetFramework>net48</TargetFramework>, <LangVersion>12</LangVersion>,
+# and ensure <RootNamespace>MvvmIdeApp</RootNamespace> matches <AssemblyName>MvvmIdeApp</AssemblyName>.
 
 dotnet add package Dirkster.AvalonDock
 dotnet add package Dirkster.AvalonDock.Mvvm
-dotnet add package Dirkster.AvalonDock.Mvvm.CommunityToolkit
-dotnet add package Dirkster.AvalonDock.DependencyInjection
 dotnet add package Dirkster.AvalonDock.Serializer.Xml
 dotnet add package Dirkster.AvalonDock.Themes.Type3New
-dotnet add package Microsoft.Extensions.DependencyInjection
-dotnet add package CommunityToolkit.Mvvm
+dotnet add package Caliburn.Micro --version 6.0.15-beta
 ```
 
 ---
@@ -52,61 +51,173 @@ dotnet add package CommunityToolkit.Mvvm
 ## How the Pieces Fit Together
 
 ```text
-App.xaml.cs (Composition Root)
-├── AddDockLayoutService(dock => {
-│       dock.ConfigureToggleDock(...)       ← sidebar button size, default dock widths/heights, priority
-│       dock.AddToolbox<ExplorerToolbox>()  ← singleton IToolbox registrations
-│       dock.AddToolbox<SearchToolbox>()
-│       dock.AddToolbox<OutputToolbox>()
-│   })                                      ← also registers IDockLayoutService & SideToggleManager
-└── AddSingleton<MainViewModel>()           ← injects IDockLayoutService & SideToggleManager
+Bootstrapper.cs (Caliburn.Micro SimpleContainer)
+├── RegisterToolbox<ExplorerViewModel>()    ← singleton under both T and IToolbox
+├── RegisterToolbox<SearchViewModel>()
+├── RegisterToolbox<OutputViewModel>()
+├── new DockLayoutService(toolboxes)        ← builds IRootDock tree & registers IDockLayoutService
+├── new SideToggleManager(layoutService)    ← registers SideToggleManager
+└── DisplayRootViewForAsync<ShellViewModel>()
 
-MainViewModel
+ShellViewModel (: Screen)
+├── DisplayName                             ← automatically bound to Window.Title
 ├── DockLayout (IRootDock)                  ← bound to ToggleDockingManager.DockLayout
 ├── OpenFile()                              ← _dockService.OpenOrActivateDocument(...)
-└── ToggleLeft / ToggleBottom               ← _sideToggle.Toggle(ToolboxSide.*)
+└── TogglePrimarySideBar / ToggleBottomPanel← bound via cal:Message.Attach (0 ICommand code)
 
-MainWindow.xaml (ToggleDockingManager)
+Views/ShellView.xaml (ToggleDockingManager)
 ├── DockLayout="{Binding DockLayout}"       ← synchronizes ViewModel tree ↔ WPF layout
-├── DataTemplates per ViewModel type        ← renders Explorer, Search, Output & Editor views
+├── Implicit DataTemplate (DockableScreen)  ← resolves Views/*View via cal:View.Model="{Binding}"
 └── PanesStyleSelector                      ← binds LayoutItem.ContentId ← Model.Id & Title ← Model.Title
 ```
 
 ---
 
-## Step 1: Create Toolbox View Models
+## Step 1: Add the Caliburn `Screen` ↔ `IDockable` Base Classes
 
-Inherit each tool panel from `ObservableToolboxBase` (`AvalonDock.Mvvm.CommunityToolkit`) so you can use `[ObservableProperty]` and `[RelayCommand]` source generators. *(If you prefer zero third-party dependencies, inherit from `ToolboxBase` in `AvalonDock.Mvvm` instead.)*
+Bridge Caliburn.Micro's `Screen` (`DisplayName` + `Set(...)`) with `AvalonDock.Core`'s `IDockable` and `IToolbox` contracts:
+
+**File: `Boilerplate/DockableScreen.cs`**
+
+```csharp
+using AvalonDock.Core;
+using Caliburn.Micro;
+
+namespace MvvmIdeApp.Boilerplate;
+
+public abstract class DockableScreen : Screen, IDockable
+{
+    private string _id = string.Empty;
+    private string _title = string.Empty;
+    private object? _context;
+    private IDockable? _owner;
+    private IFactory? _factory;
+    private bool _canClose = true;
+    private bool _canPin = true;
+    private bool _canFloat = true;
+    private bool _canDrag = true;
+    private bool _canDrop = true;
+    private bool _isModified;
+    private bool _isDockActive;
+    private DockState _dockState = DockState.Docked;
+
+    public string Id
+    {
+        get => _id;
+        set => Set(ref _id, value ?? string.Empty);
+    }
+
+    public override string DisplayName
+    {
+        get => _title;
+        set
+        {
+            if (Set(ref _title, value ?? string.Empty))
+                NotifyOfPropertyChange(nameof(Title));
+        }
+    }
+
+    public string Title
+    {
+        get => DisplayName;
+        set => DisplayName = value;
+    }
+
+    public object? Context { get => _context; set => Set(ref _context, value); }
+    public IDockable? Owner { get => _owner; set => Set(ref _owner, value); }
+    public IFactory? Factory { get => _factory; set => Set(ref _factory, value); }
+    public bool CanClose { get => _canClose; set => Set(ref _canClose, value); }
+    public bool CanPin { get => _canPin; set => Set(ref _canPin, value); }
+    public bool CanFloat { get => _canFloat; set => Set(ref _canFloat, value); }
+    public bool CanDrag { get => _canDrag; set => Set(ref _canDrag, value); }
+    public bool CanDrop { get => _canDrop; set => Set(ref _canDrop, value); }
+    public bool IsModified { get => _isModified; set => Set(ref _isModified, value); }
+    public DockState DockState { get => _dockState; set => Set(ref _dockState, value); }
+
+    bool IDockable.IsActive
+    {
+        get => _isDockActive;
+        set => Set(ref _isDockActive, value);
+    }
+
+    bool IDockable.OnClose() => CanClose;
+    void IDockable.OnSelected() { }
+}
+```
+
+**File: `Boilerplate/ToolboxScreen.cs` & `Boilerplate/DocumentScreen.cs`**
+
+```csharp
+using AvalonDock.Core;
+
+namespace MvvmIdeApp.Boilerplate;
+
+public abstract class ToolboxScreen : DockableScreen, IToolbox
+{
+    private string? _toolTipText;
+    private DockZone _zone = DockZone.LeftTop;
+    private string? _shortcut;
+    private bool _isOpenByDefault;
+    private bool _isOpen;
+    private object? _icon;
+
+    public string? ToolTipText { get => _toolTipText; set => Set(ref _toolTipText, value); }
+    public DockZone Zone { get => _zone; set => Set(ref _zone, value); }
+    public string? Shortcut { get => _shortcut; set => Set(ref _shortcut, value); }
+    public bool IsOpenByDefault { get => _isOpenByDefault; set => Set(ref _isOpenByDefault, value); }
+    public bool IsOpen { get => _isOpen; set => Set(ref _isOpen, value); }
+    public object? Icon { get => _icon; set => Set(ref _icon, value); }
+}
+
+public abstract class DocumentScreen : DockableScreen
+{
+    private string _toolTip = string.Empty;
+
+    public string ToolTip
+    {
+        get => _toolTip;
+        set => Set(ref _toolTip, value ?? string.Empty);
+    }
+}
+```
+
+---
+
+## Step 2: Create Toolbox & Document ViewModels
 
 {: .note }
-Set `ToolTipText` to the base label (e.g. `"Explorer"`) and set `Shortcut` separately (e.g. `"Ctrl+Shift+E"`). `ToggleDockButton` automatically appends `" (Ctrl+Shift+E)"` to the tooltip and registers the `KeyBinding` on the host window!
+Keep ViewModel and View class names aligned (`ViewModels.ExplorerViewModel` ↔ `Views.ExplorerView`) so Caliburn.Micro's `ViewLocator` resolves views automatically.
 
-**File: `ViewModels/ExplorerToolbox.cs`**
+**File: `ViewModels/ExplorerViewModel.cs`**
 
 ```csharp
 using System;
 using System.Collections.ObjectModel;
 using AvalonDock.Core;
-using AvalonDock.Mvvm.CommunityToolkit;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
+using MvvmIdeApp.Boilerplate;
 
 namespace MvvmIdeApp.ViewModels;
 
-public partial class ExplorerToolbox : ObservableToolboxBase
+public sealed class ExplorerViewModel : ToolboxScreen
 {
     private Action<string> _openFileCallback = _ => { };
+    private string? _selectedFile;
 
-    [ObservableProperty]
-    private ObservableCollection<string> _files = new()
+    public ObservableCollection<string> Files { get; } = new()
     {
         "Program.cs",
-        "MainWindow.xaml",
-        "App.xaml",
+        "ShellView.xaml",
+        "Bootstrapper.cs",
         "README.md"
     };
 
-    public ExplorerToolbox()
+    public string? SelectedFile
+    {
+        get => _selectedFile;
+        set => Set(ref _selectedFile, value);
+    }
+
+    public ExplorerViewModel()
     {
         Id = "Explorer";
         Title = "Explorer";
@@ -116,35 +227,29 @@ public partial class ExplorerToolbox : ObservableToolboxBase
         IsOpenByDefault = true;
     }
 
-    public void SetOpenFileCallback(Action<string> callback)
-        => _openFileCallback = callback;
+    public void SetOpenFileCallback(Action<string> callback) => _openFileCallback = callback;
 
-    [RelayCommand]
-    private void OpenSelectedFile(string? fileName)
+    public void OpenSelectedFile()
     {
-        if (!string.IsNullOrEmpty(fileName))
-        {
-            _openFileCallback(fileName);
-        }
+        if (!string.IsNullOrEmpty(SelectedFile))
+            _openFileCallback(SelectedFile!);
     }
 }
 ```
 
-**File: `ViewModels/SearchToolbox.cs`**
+**File: `ViewModels/SearchViewModel.cs` & `ViewModels/OutputViewModel.cs`**
 
 ```csharp
 using AvalonDock.Core;
-using AvalonDock.Mvvm.CommunityToolkit;
-using CommunityToolkit.Mvvm.ComponentModel;
+using MvvmIdeApp.Boilerplate;
 
 namespace MvvmIdeApp.ViewModels;
 
-public partial class SearchToolbox : ObservableToolboxBase
+public sealed class SearchViewModel : ToolboxScreen
 {
-    [ObservableProperty]
     private string _searchText = string.Empty;
 
-    public SearchToolbox()
+    public SearchViewModel()
     {
         Id = "Search";
         Title = "Search";
@@ -152,24 +257,19 @@ public partial class SearchToolbox : ObservableToolboxBase
         Shortcut = "Ctrl+Shift+F";
         Zone = DockZone.LeftTop;
     }
+
+    public string SearchText
+    {
+        get => _searchText;
+        set => Set(ref _searchText, value);
+    }
 }
-```
 
-**File: `ViewModels/OutputToolbox.cs`**
-
-```csharp
-using AvalonDock.Core;
-using AvalonDock.Mvvm.CommunityToolkit;
-using CommunityToolkit.Mvvm.ComponentModel;
-
-namespace MvvmIdeApp.ViewModels;
-
-public partial class OutputToolbox : ObservableToolboxBase
+public sealed class OutputViewModel : ToolboxScreen
 {
-    [ObservableProperty]
     private string _outputText = "Ready.\n";
 
-    public OutputToolbox()
+    public OutputViewModel()
     {
         Id = "Output";
         Title = "Output";
@@ -179,36 +279,40 @@ public partial class OutputToolbox : ObservableToolboxBase
         IsOpenByDefault = true;
     }
 
+    public string OutputText
+    {
+        get => _outputText;
+        set => Set(ref _outputText, value);
+    }
+
     public void AppendLine(string text) => OutputText += text + "\n";
 }
 ```
 
----
-
-## Step 2: Create the Document View Model
-
-Documents inherit from `ObservableDocument` (or `Document` in `AvalonDock.Mvvm`). Setting `Id = path` gives every open file a stable identifier for duplicate detection and layout serialization.
-
 **File: `ViewModels/EditorTabViewModel.cs`**
 
 ```csharp
-using System;
 using System.IO;
-using AvalonDock.Mvvm.CommunityToolkit;
-using CommunityToolkit.Mvvm.ComponentModel;
+using MvvmIdeApp.Boilerplate;
 
 namespace MvvmIdeApp.ViewModels;
 
-public partial class EditorTabViewModel : ObservableDocument
+public sealed class EditorTabViewModel : DocumentScreen
 {
-    [ObservableProperty]
     private string _filePath = string.Empty;
-
-    [ObservableProperty]
     private string _content = string.Empty;
 
-    [ObservableProperty]
-    private string _toolTip = string.Empty;
+    public string FilePath
+    {
+        get => _filePath;
+        set => Set(ref _filePath, value);
+    }
+
+    public string Content
+    {
+        get => _content;
+        set => Set(ref _content, value);
+    }
 
     public void LoadFile(string path)
     {
@@ -216,16 +320,9 @@ public partial class EditorTabViewModel : ObservableDocument
         Id = path;
         Title = Path.GetFileName(path);
         ToolTip = path;
-
-        if (File.Exists(path))
-        {
-            Content = File.ReadAllText(path);
-        }
-        else
-        {
-            Content = $"// Sample content for {Title}\nnamespace MvvmIdeApp;\n";
-        }
-
+        Content = File.Exists(path)
+            ? File.ReadAllText(path)
+            : $"// Sample content for {Title}\nnamespace MvvmIdeApp;\n";
         IsModified = false;
     }
 }
@@ -233,42 +330,37 @@ public partial class EditorTabViewModel : ObservableDocument
 
 ---
 
-## Step 3: Create `MainViewModel`
+## Step 3: Create `ShellViewModel`
 
-`MainViewModel` receives `IDockLayoutService` and `SideToggleManager` through constructor injection:
+`ShellViewModel` sets `DisplayName` (which Caliburn.Micro binds to `Window.Title`) and exposes plain public methods (`TogglePrimarySideBar`, `ToggleBottomPanel`) wired directly to XAML controls:
 
-**File: `ViewModels/MainViewModel.cs`**
+**File: `ViewModels/ShellViewModel.cs`**
 
 ```csharp
 using AvalonDock.Core;
 using AvalonDock.Mvvm;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
+using Caliburn.Micro;
 
 namespace MvvmIdeApp.ViewModels;
 
-public partial class MainViewModel : ObservableObject
+public sealed class ShellViewModel : Screen
 {
     private readonly IDockLayoutService _dockService;
     private readonly SideToggleManager _sideToggle;
 
-    /// <summary>Bind to ToggleDockingManager.DockLayout in XAML.</summary>
     public IRootDock DockLayout => _dockService.Layout;
-
-    /// <summary>Exposed so MainWindow can reconnect toolboxes on layout deserialization.</summary>
     public IDockLayoutService LayoutService => _dockService;
+    public ExplorerViewModel? Explorer => _dockService.GetAnchorable<ExplorerViewModel>();
+    public OutputViewModel? Output => _dockService.GetAnchorable<OutputViewModel>();
 
-    public ExplorerToolbox? Explorer => _dockService.GetAnchorable<ExplorerToolbox>();
-
-    public OutputToolbox? Output => _dockService.GetAnchorable<OutputToolbox>();
-
-    public MainViewModel(IDockLayoutService dockService, SideToggleManager sideToggle)
+    public ShellViewModel(IDockLayoutService dockService, SideToggleManager sideToggle)
     {
         _dockService = dockService;
         _sideToggle = sideToggle;
+        DisplayName = "MVVM IDE — AvalonDock v5";
 
         Explorer?.SetOpenFileCallback(OpenFile);
-        Output?.AppendLine("IDE initialized via Dependency Injection.");
+        Output?.AppendLine("IDE initialized via Caliburn.Micro SimpleContainer.");
     }
 
     public void OpenFile(string filePath)
@@ -285,20 +377,18 @@ public partial class MainViewModel : ObservableObject
         Output?.AppendLine($"Opened: {filePath}");
     }
 
-    [RelayCommand]
-    private void TogglePrimarySideBar() => _sideToggle.Toggle(ToolboxSide.Left);
+    public void TogglePrimarySideBar() => _sideToggle.Toggle(ToolboxSide.Left);
 
-    [RelayCommand]
-    private void ToggleBottomPanel() => _sideToggle.Toggle(ToolboxSide.Bottom);
+    public void ToggleBottomPanel() => _sideToggle.Toggle(ToolboxSide.Bottom);
 }
 ```
 
 ---
 
-## Step 4: Configure Dependency Injection (`App.xaml` & `App.xaml.cs`)
+## Step 4: Configure `Bootstrapper.cs` & `App.xaml`
 
 {: .important }
-Remove `StartupUri="MainWindow.xaml"` from `App.xaml` so WPF does not instantiate a second parameterless `MainWindow` outside DI.
+Remove `StartupUri` from `App.xaml`, register `ShellView` as a **`.Singleton<ShellView>()`** (never `PerRequest`), and forward `IToolbox` registrations via `RegisterHandler` so both concrete lookup and `GetAllInstances(typeof(IToolbox))` share the same singleton instance.
 
 **File: `App.xaml`**
 
@@ -306,80 +396,119 @@ Remove `StartupUri="MainWindow.xaml"` from `App.xaml` so WPF does not instantiat
 <Application x:Class="MvvmIdeApp.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:boilerplate="clr-namespace:MvvmIdeApp.Boilerplate"
+             xmlns:cal="http://caliburnmicro.com"
+             xmlns:local="clr-namespace:MvvmIdeApp"
              ShutdownMode="OnMainWindowClose">
-    <Application.Resources />
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary>
+                    <local:Bootstrapper x:Key="Bootstrapper" />
+
+                    <!--
+                        Place the implicit DockableScreen DataTemplate in Application.Resources (not Window.Resources)
+                        so top-level floating windows and DetachedAnchorableWindow ("Window" mode) also resolve views
+                        even when an unopened toolbox is detached directly from a sidebar button.
+                    -->
+                    <DataTemplate DataType="{x:Type boilerplate:DockableScreen}">
+                        <ContentControl cal:View.Model="{Binding}" IsTabStop="False" />
+                    </DataTemplate>
+                </ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
 </Application>
 ```
 
-**File: `App.xaml.cs`**
+**File: `Bootstrapper.cs`**
 
 ```csharp
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
-using AvalonDock;
-using AvalonDock.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection;
+using AvalonDock.Core;
+using AvalonDock.Mvvm;
+using Caliburn.Micro;
 using MvvmIdeApp.ViewModels;
+using MvvmIdeApp.Views;
 
 namespace MvvmIdeApp;
 
-public partial class App : Application
+public sealed class Bootstrapper : BootstrapperBase
 {
-    private IServiceProvider? _serviceProvider;
+    private readonly SimpleContainer _container = new();
 
-    protected override void OnStartup(StartupEventArgs e)
+    public Bootstrapper() => Initialize();
+
+    protected override void Configure()
     {
-        base.OnStartup(e);
+        _container.Instance(_container);
+        _container
+            .Singleton<IWindowManager, WindowManager>()
+            .Singleton<IEventAggregator, EventAggregator>()
+            .Singleton<ShellViewModel>()
+            .Singleton<ShellView>();
 
-        var services = new ServiceCollection();
-        ConfigureServices(services);
-        _serviceProvider = services.BuildServiceProvider();
+        RegisterToolbox<ExplorerViewModel>();
+        RegisterToolbox<SearchViewModel>();
+        RegisterToolbox<OutputViewModel>();
 
-        var mainWindow = _serviceProvider.GetRequiredService<MainWindow>();
-        mainWindow.Show();
+        var toolboxes = _container.GetAllInstances(typeof(IToolbox)).Cast<IToolbox>().ToList();
+        var layoutService = new DockLayoutService(toolboxes);
+        _container.Instance<IDockLayoutService>(layoutService);
+        _container.Instance(new SideToggleManager(layoutService));
     }
 
-    private static void ConfigureServices(IServiceCollection services)
+    protected override object GetInstance(Type service, string key) => _container.GetInstance(service, key);
+    protected override IEnumerable<object> GetAllInstances(Type service) => _container.GetAllInstances(service);
+    protected override void BuildUp(object instance) => _container.BuildUp(instance);
+
+    protected override async void OnStartup(object sender, StartupEventArgs e)
+        => await DisplayRootViewForAsync<ShellViewModel>();
+
+    protected override void OnExit(object sender, EventArgs e)
     {
-        services.AddDockLayoutService(dock =>
-        {
-            dock.ConfigureToggleDock(opts =>
-            {
-                opts.ButtonSize = 28;
-                opts.DefaultDockWidth = 260;
-                opts.DefaultDockHeight = 200;
-                opts.LayoutPriority = nameof(DockLayoutPriority.BottomFullWidth);
-            });
-
-            // Registration order sets initial button order within each DockZone
-            dock.AddToolbox<ExplorerToolbox>();
-            dock.AddToolbox<SearchToolbox>();
-            dock.AddToolbox<OutputToolbox>();
-        });
-
-        services.AddSingleton<MainViewModel>();
-        services.AddSingleton<MainWindow>();
-    }
-
-    protected override void OnExit(ExitEventArgs e)
-    {
-        if (_serviceProvider is IDisposable disposable)
-        {
+        foreach (var disposable in _container.GetAllInstances(typeof(IToolbox)).OfType<IDisposable>())
             disposable.Dispose();
-        }
 
-        base.OnExit(e);
+        base.OnExit(sender, e);
+    }
+
+    private void RegisterToolbox<TToolbox>()
+        where TToolbox : class, IToolbox
+    {
+        _container.Singleton<TToolbox>();
+        _container.RegisterHandler(typeof(IToolbox), null, c => c.GetInstance(typeof(TToolbox), null));
     }
 }
 ```
 
 ---
 
-## Step 5: Create `PanesStyleSelector`
+## Step 5: Create Child Views & `PanesStyleSelector`
 
-`PanesStyleSelector` maps ViewModel properties (`Model.Title`, `Model.Id`) onto the generated `LayoutAnchorableItem` and `LayoutDocumentItem` containers:
+Create simple `UserControl` views under `Views/` matching each ViewModel name (`Views/ExplorerView.xaml`, `Views/SearchView.xaml`, `Views/OutputView.xaml`, `Views/EditorTabView.xaml`). For example, `Views/ExplorerView.xaml` uses Caliburn's `x:Name` conventions (`Files` + `SelectedFile` + `OpenSelectedFile` button):
 
-**File: `PanesStyleSelector.cs`**
+```xml
+<UserControl x:Class="MvvmIdeApp.Views.ExplorerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Background="#252526" Margin="4">
+        <Button x:Name="OpenSelectedFile"
+                DockPanel.Dock="Bottom"
+                Content="Open Selected File"
+                Margin="4" Padding="6,4" />
+        <ListBox x:Name="Files"
+                 Background="#252526"
+                 Foreground="#CCCCCC"
+                 BorderThickness="0" />
+    </DockPanel>
+</UserControl>
+```
+
+And define `Views/PanesStyleSelector.cs`:
 
 ```csharp
 using System.Windows;
@@ -387,21 +516,17 @@ using System.Windows.Controls;
 using AvalonDock.Core;
 using MvvmIdeApp.ViewModels;
 
-namespace MvvmIdeApp;
+namespace MvvmIdeApp.Views;
 
-public class PanesStyleSelector : StyleSelector
+public sealed class PanesStyleSelector : StyleSelector
 {
     public Style? ToolboxStyle { get; set; }
     public Style? DocumentStyle { get; set; }
 
     public override Style? SelectStyle(object item, DependencyObject container)
     {
-        if (item is IToolbox)
-            return ToolboxStyle;
-
-        if (item is EditorTabViewModel)
-            return DocumentStyle;
-
+        if (item is IToolbox) return ToolboxStyle;
+        if (item is EditorTabViewModel) return DocumentStyle;
         return base.SelectStyle(item, container);
     }
 }
@@ -409,88 +534,40 @@ public class PanesStyleSelector : StyleSelector
 
 ---
 
-## Step 6: Build `MainWindow.xaml`
+## Step 6: Build `Views/ShellView.xaml` & `Views/ShellView.xaml.cs`
 
-Notice that both `ToolboxStyle` and `DocumentStyle` bind `ContentId` to **`{Binding Model.Id}`** (since `IDockable` / `ObservableDockableBase` exposes `Id`):
+Use a single **implicit `<DataTemplate DataType="{x:Type boilerplate:DockableScreen}">`** (leaving `DockingManager.LayoutItemTemplate` unset) so Caliburn.Micro hosts a single view instance per ViewModel across docked panes, floating windows, and standalone `DetachedAnchorableWindow`s:
 
-**File: `MainWindow.xaml`**
+**File: `Views/ShellView.xaml`**
 
 ```xml
-<Window x:Class="MvvmIdeApp.MainWindow"
+<Window x:Class="MvvmIdeApp.Views.ShellView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:avalonDock="https://github.com/NTLDR2/AvalonDock"
         xmlns:avalonDockControls="clr-namespace:AvalonDock.Controls;assembly=AvalonDock"
-        xmlns:local="clr-namespace:MvvmIdeApp"
-        xmlns:vm="clr-namespace:MvvmIdeApp.ViewModels"
-        Title="MVVM IDE — AvalonDock v5"
+        xmlns:cal="http://caliburnmicro.com"
+        xmlns:views="clr-namespace:MvvmIdeApp.Views"
         Width="1050" Height="700"
         Background="#252729">
 
     <Window.Resources>
-        <!-- Explorer content template -->
-        <DataTemplate DataType="{x:Type vm:ExplorerToolbox}">
-            <DockPanel Background="#252526" Margin="4">
-                <Button DockPanel.Dock="Bottom"
-                        Content="Open Selected File"
-                        Command="{Binding OpenSelectedFileCommand}"
-                        CommandParameter="{Binding SelectedItem, ElementName=FilesList}"
-                        Margin="4" Padding="6,4" />
-                <ListBox x:Name="FilesList"
-                         ItemsSource="{Binding Files}"
-                         SelectedIndex="0"
-                         Background="#252526"
-                         Foreground="#CCCCCC"
-                         BorderThickness="0" />
-            </DockPanel>
-        </DataTemplate>
-
-        <!-- Search content template -->
-        <DataTemplate DataType="{x:Type vm:SearchToolbox}">
-            <Border Background="#252526" Padding="12">
-                <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
-                         Background="#3C3C3C" Foreground="#CCCCCC"
-                         BorderThickness="0" Padding="6,4"
-                         VerticalAlignment="Top" />
-            </Border>
-        </DataTemplate>
-
-        <!-- Output content template -->
-        <DataTemplate DataType="{x:Type vm:OutputToolbox}">
-            <TextBox Text="{Binding OutputText, Mode=OneWay}"
-                     IsReadOnly="True" AcceptsReturn="True"
-                     FontFamily="Consolas" FontSize="12"
-                     VerticalScrollBarVisibility="Auto"
-                     Background="#1E1E1E" Foreground="#DCDCDC"
-                     BorderThickness="0" />
-        </DataTemplate>
-
-        <!-- Editor document template -->
-        <DataTemplate DataType="{x:Type vm:EditorTabViewModel}">
-            <TextBox Text="{Binding Content, UpdateSourceTrigger=PropertyChanged}"
-                     AcceptsReturn="True" AcceptsTab="True"
-                     FontFamily="Consolas" FontSize="13"
-                     VerticalScrollBarVisibility="Auto"
-                     Background="#1E1E1E" Foreground="#DCDCDC"
-                     BorderThickness="0" />
-        </DataTemplate>
-
         <!-- Container style selector bridging Model.Id -> ContentId -->
-        <local:PanesStyleSelector x:Key="PanesStyleSelector">
-            <local:PanesStyleSelector.ToolboxStyle>
+        <views:PanesStyleSelector x:Key="PanesStyleSelector">
+            <views:PanesStyleSelector.ToolboxStyle>
                 <Style TargetType="{x:Type avalonDockControls:LayoutAnchorableItem}">
                     <Setter Property="Title" Value="{Binding Model.Title}" />
                     <Setter Property="ContentId" Value="{Binding Model.Id}" />
                 </Style>
-            </local:PanesStyleSelector.ToolboxStyle>
-            <local:PanesStyleSelector.DocumentStyle>
+            </views:PanesStyleSelector.ToolboxStyle>
+            <views:PanesStyleSelector.DocumentStyle>
                 <Style TargetType="{x:Type avalonDockControls:LayoutDocumentItem}">
                     <Setter Property="Title" Value="{Binding Model.Title}" />
                     <Setter Property="ToolTip" Value="{Binding Model.ToolTip}" />
                     <Setter Property="ContentId" Value="{Binding Model.Id}" />
                 </Style>
-            </local:PanesStyleSelector.DocumentStyle>
-        </local:PanesStyleSelector>
+            </views:PanesStyleSelector.DocumentStyle>
+        </views:PanesStyleSelector>
     </Window.Resources>
 
     <Grid>
@@ -499,17 +576,16 @@ Notice that both `ToolboxStyle` and `DocumentStyle` bind `ContentId` to **`{Bind
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- Top Menu Bar -->
         <Menu Grid.Row="0" Background="#252729" Foreground="#CCCCCC" Padding="4">
             <MenuItem Header="_File" Foreground="#CCCCCC">
                 <MenuItem Header="E_xit" Click="OnExit" Foreground="Black" />
             </MenuItem>
             <MenuItem Header="_View" Foreground="#CCCCCC">
                 <MenuItem Header="Toggle Left Sidebar"
-                          Command="{Binding TogglePrimarySideBarCommand}"
+                          cal:Message.Attach="TogglePrimarySideBar"
                           Foreground="Black" />
                 <MenuItem Header="Toggle Bottom Panel"
-                          Command="{Binding ToggleBottomPanelCommand}"
+                          cal:Message.Attach="ToggleBottomPanel"
                           Foreground="Black" />
             </MenuItem>
             <MenuItem Header="_Layout" Foreground="#CCCCCC">
@@ -518,7 +594,6 @@ Notice that both `ToolboxStyle` and `DocumentStyle` bind `ContentId` to **`{Bind
             </MenuItem>
         </Menu>
 
-        <!-- ToggleDockingManager -->
         <avalonDock:ToggleDockingManager x:Name="dockManager" Grid.Row="1"
             Background="#252729"
             DockLayout="{Binding DockLayout}"
@@ -534,21 +609,9 @@ Notice that both `ToolboxStyle` and `DocumentStyle` bind `ContentId` to **`{Bind
                         <avalonDock:LayoutDocumentPane>
                             <avalonDock:LayoutDocument Title="Welcome" ContentId="welcome">
                                 <Border Background="#1E1E1E" Padding="40">
-                                    <StackPanel VerticalAlignment="Center"
-                                                HorizontalAlignment="Center">
-                                        <TextBlock Text="MVVM IDE" FontSize="28"
-                                                   FontWeight="Light" Foreground="#CCCCCC"
-                                                   HorizontalAlignment="Center" />
-                                        <TextBlock Text="Powered by AvalonDock v5" FontSize="14"
-                                                   Foreground="#808080"
-                                                   HorizontalAlignment="Center" Margin="0,8,0,24" />
-                                        <TextBlock Foreground="#808080" FontSize="13"
-                                                   TextAlignment="Center" LineHeight="24">
-                                            <Run Text="Press Ctrl+Shift+E, Ctrl+Shift+F, or Ctrl+Shift+U to toggle panels" />
-                                            <LineBreak />
-                                            <Run Text="Drag sidebar buttons to relocate tools across all 6 DockZones" />
-                                        </TextBlock>
-                                    </StackPanel>
+                                    <TextBlock Text="MVVM IDE — Powered by AvalonDock v5 + Caliburn.Micro"
+                                               FontSize="20" Foreground="#CCCCCC"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
                             </avalonDock:LayoutDocument>
                         </avalonDock:LayoutDocumentPane>
@@ -560,13 +623,7 @@ Notice that both `ToolboxStyle` and `DocumentStyle` bind `ContentId` to **`{Bind
 </Window>
 ```
 
----
-
-## Step 7: Wire Options & Layout Save/Load in `MainWindow.xaml.cs`
-
-`MainWindow` applies `ToggleDockOptions` and reconnects registered `IToolbox` view models by `t.Id == args.Model.ContentId` when loading a saved layout:
-
-**File: `MainWindow.xaml.cs`**
+**File: `Views/ShellView.xaml.cs`**
 
 ```csharp
 using System;
@@ -575,48 +632,32 @@ using System.Linq;
 using System.Windows;
 using AvalonDock;
 using AvalonDock.Core;
-using AvalonDock.DependencyInjection;
 using AvalonDock.Serializer.Xml;
 using MvvmIdeApp.ViewModels;
 
-namespace MvvmIdeApp;
+namespace MvvmIdeApp.Views;
 
-public partial class MainWindow : Window
+public partial class ShellView : Window
 {
     private static string LayoutFilePath =>
         Path.Combine(AppContext.BaseDirectory, "MvvmIdeLayout.xml");
 
-    public MainWindow(MainViewModel viewModel, ToggleDockOptions? dockOptions = null)
+    public ShellView()
     {
-        DataContext = viewModel;
         InitializeComponent();
-
-        if (dockOptions != null)
-        {
-            dockManager.ButtonSize = dockOptions.ButtonSize;
-            dockManager.DefaultDockWidth = dockOptions.DefaultDockWidth;
-            dockManager.DefaultDockHeight = dockOptions.DefaultDockHeight;
-            dockManager.ShowHeaderMinimizeButton = dockOptions.ShowHeaderMinimizeButton;
-            dockManager.ShowHeaderOptionsButton = dockOptions.ShowHeaderOptionsButton;
-
-            if (Enum.TryParse<DockLayoutPriority>(dockOptions.LayoutPriority, out var priority))
-            {
-                dockManager.LayoutPriority = priority;
-            }
-        }
+        dockManager.ButtonSize = 28;
+        dockManager.DefaultDockWidth = 260;
+        dockManager.DefaultDockHeight = 200;
+        dockManager.LayoutPriority = DockLayoutPriority.BottomFullWidth;
     }
 
     private void OnSaveLayout(object sender, RoutedEventArgs e)
-    {
-        new XmlLayoutSerializer(dockManager).Serialize(LayoutFilePath);
-    }
+        => new XmlLayoutSerializer(dockManager).Serialize(LayoutFilePath);
 
     private void OnLoadLayout(object sender, RoutedEventArgs e)
     {
-        if (!File.Exists(LayoutFilePath) || DataContext is not MainViewModel vm)
-        {
+        if (!File.Exists(LayoutFilePath) || DataContext is not ShellViewModel vm)
             return;
-        }
 
         var serializer = new XmlLayoutSerializer(dockManager);
         serializer.LayoutSerializationCallback += (_, args) =>
@@ -626,9 +667,7 @@ public partial class MainWindow : Window
                 .FirstOrDefault(t => t.Id == args.Model.ContentId);
 
             if (toolbox != null)
-            {
                 args.Content = toolbox;
-            }
         };
 
         serializer.Deserialize(LayoutFilePath);
@@ -646,13 +685,13 @@ dotnet run
 
 ---
 
-## Adding Another Tool Panel in 3 Lines
+## Adding Another Tool Panel in 3 Steps
 
-1. **Define the ViewModel:**
+1. **Define the ViewModel (`ViewModels/ProblemsViewModel.cs`):**
    ```csharp
-   public partial class ProblemsToolbox : ObservableToolboxBase
+   public sealed class ProblemsViewModel : ToolboxScreen
    {
-       public ProblemsToolbox()
+       public ProblemsViewModel()
        {
            Id = "Problems";
            Title = "Problems";
@@ -661,21 +700,17 @@ dotnet run
        }
    }
    ```
-2. **Register in `AddDockLayoutService`:**
+2. **Register in `Bootstrapper.Configure()`:**
    ```csharp
-   dock.AddToolbox<ProblemsToolbox>();
+   RegisterToolbox<ProblemsViewModel>();
    ```
-3. **Add a `DataTemplate` in `MainWindow.xaml`:**
-   ```xml
-   <DataTemplate DataType="{x:Type vm:ProblemsToolbox}">
-       <TextBlock Text="No problems detected" Foreground="#808080" Margin="12" />
-   </DataTemplate>
-   ```
+3. **Add `Views/ProblemsView.xaml`:** Caliburn.Micro's `ViewLocator` automatically binds it via the existing implicit `DockableScreen` `DataTemplate`.
 
 ---
 
 ## Next Steps
 
-- Explore advanced DI options and NUnit ViewModel testing in [Tutorial: Dependency Injection App]({{ site.baseurl }}{% link tutorials/dependency-injection-app.md %}).
+- Explore async document close guards (`CanCloseAsync`), conductors, and event aggregation in [Caliburn.Micro Integration]({{ site.baseurl }}{% link guides/caliburn-micro.md %}).
+- Explore `Microsoft.Extensions.DependencyInjection` (`AddDockLayoutService`) in [Tutorial: Dependency Injection App]({{ site.baseurl }}{% link tutorials/dependency-injection-app.md %}).
 - Persist open documents, XML layouts, and lazy plugin panels in [Tutorial: Layout Persistence]({{ site.baseurl }}{% link tutorials/layout-persistence.md %}).
-- Add runtime theme switching across `VS` and classic themes in [Tutorial: Styling & Theming]({{ site.baseurl }}{% link tutorials/styling-and-theming.md %}).
+- Add runtime theme switching across all 18 built-in themes in [Tutorial: Styling & Theming]({{ site.baseurl }}{% link tutorials/styling-and-theming.md %}).

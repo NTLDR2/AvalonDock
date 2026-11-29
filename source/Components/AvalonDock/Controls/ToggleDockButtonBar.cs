@@ -4,6 +4,8 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
 using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Data;
@@ -111,6 +113,65 @@ namespace AvalonDock.Controls
 			}
 
 			return false;
+		}
+
+		/// <inheritdoc/>
+		protected override AutomationPeer OnCreateAutomationPeer()
+			=> new ToggleDockButtonBarAutomationPeer(this);
+
+		private sealed class ToggleDockButtonBarAutomationPeer : ItemsControlAutomationPeer
+		{
+			public ToggleDockButtonBarAutomationPeer(ToggleDockButtonBar owner)
+				: base(owner)
+			{
+			}
+
+			protected override ItemAutomationPeer CreateItemAutomationPeer(object item)
+				=> new ToggleDockButtonItemAutomationPeer(item, this);
+
+			protected override AutomationControlType GetAutomationControlTypeCore()
+				=> AutomationControlType.List;
+
+			protected override string GetClassNameCore()
+				=> nameof(ToggleDockButtonBar);
+		}
+
+		private sealed class ToggleDockButtonItemAutomationPeer : ItemAutomationPeer
+		{
+			public ToggleDockButtonItemAutomationPeer(object item, ItemsControlAutomationPeer itemsControlAutomationPeer)
+				: base(item, itemsControlAutomationPeer)
+			{
+			}
+
+			protected override AutomationControlType GetAutomationControlTypeCore()
+				=> AutomationControlType.DataItem;
+
+			protected override string GetClassNameCore()
+				=> "ToggleDockButtonItem";
+
+			protected override string GetNameCore()
+			{
+				if (Item is ToggleDockButton btn && btn.Anchorable != null && !string.IsNullOrEmpty(btn.Anchorable.Title))
+				{
+					return btn.Anchorable.Title;
+				}
+
+				return base.GetNameCore();
+			}
+
+			public override object GetPattern(PatternInterface patternInterface)
+			{
+				if (patternInterface == PatternInterface.Toggle && Item is ToggleDockButton btn)
+				{
+					var btnPeer = UIElementAutomationPeer.CreatePeerForElement(btn);
+					if (btnPeer != null)
+					{
+						return btnPeer.GetPattern(patternInterface);
+					}
+				}
+
+				return base.GetPattern(patternInterface);
+			}
 		}
 	}
 
@@ -259,6 +320,7 @@ namespace AvalonDock.Controls
 			if (e.NewValue is LayoutAnchorable anc)
 			{
 				btn.Content = anc.Title;
+				AutomationProperties.SetName(btn, anc.Title ?? string.Empty);
 				btn.IsChecked = !anc.IsAutoHidden;
 
 				// Read attached properties from the LayoutAnchorable (set by developer in XAML)

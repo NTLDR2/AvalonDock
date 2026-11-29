@@ -20,9 +20,9 @@ This fork ([NTLDR2/AvalonDock](https://github.com/NTLDR2/AvalonDock)) refines [D
 **Mission & Core Goals:**
 
 - **Eliminate `System.Text.Json` DLL Hell:** Never reference or transitively import `System.Text.Json`. On `.NET Framework 4.8`, `System.Text.Json` drags in out-of-band `System.Memory`, `System.Buffers`, `System.Runtime.CompilerServices.Unsafe`, and `Microsoft.Bcl.AsyncInterfaces` packages—a notorious source of runtime `FileLoadException` binding-redirect conflicts in complex desktop hosts. `Serializer.Json` has been omitted in favor of inbox XML DTO persistence, and `Themes.Type3New` (`VsJsonThemeParser`) + `Themes.Type2Hybrid` have been refactored to pure zero-dependency C#.
-- **Target `.NET Framework 4.8` & WPF Strictly:** Target `net48` exclusively across all WPF controls, themes, samples, and automated test suites—never treating `.NET Framework 4.8` as an afterthought—paired with `netstandard2.0` UI-agnostic contracts (`Core`, `Mvvm*`, `DependencyInjection`, `Serializer.Xml`).
+- **Target `.NET Framework 4.8` & WPF Strictly:** Target `net48` exclusively across all WPF controls, themes, samples, and automated test suites—never treating `.NET Framework 4.8` as an afterthought—paired with `netstandard2.0` UI-agnostic contracts (`Core`, `Mvvm`, `DependencyInjection`, `Serializer.Xml`) and **zero** Microsoft out-of-band BCL packages (`System.Memory`, `Buffers`, `Unsafe`, `AsyncInterfaces`).
 - **Vendored Docking Dependency for SomaFrameQD:** Maintain a self-contained, warning-free (`--warnaserror`) component tree engineered to serve as the vendored docking engine inside [NTLDR2/SomaFrameQD](https://github.com/NTLDR2/SomaFrameQD).
-- **Caliburn.Micro MVVM Comfort:** Provide the modernized [ExperimentalTestApp](source/ExperimentalTestApp/README.md) reference sample (`Caliburn.Micro 6.0.15-beta` + classic `DockingManager`, documented in [Caliburn.Micro Integration](documentation/guides/caliburn-micro.md)) and plan an optional **Caliburn.Micro** Base Class Library (`AvalonDock.Mvvm.CaliburnMicro`), guided by [NTLDR2/Caliburn.Micro](https://github.com/NTLDR2/Caliburn.Micro) and detailed in [ROADMAP.md](ROADMAP.md).
+- **Caliburn.Micro First-Class MVVM:** Both flagship IDE samples—`source/AvalonDockCodeApp` (`ToggleDockingManager` 6-zone sidebars) and [ExperimentalTestApp](source/ExperimentalTestApp/README.md) (classic `DockingManager`, documented in [Caliburn.Micro Integration](documentation/guides/caliburn-micro.md))—run on **`Caliburn.Micro 6.0.15-beta`** (`SimpleContainer`), paving the way for the optional **Caliburn.Micro** Base Class Library (`AvalonDock.Mvvm.CaliburnMicro`) paired with [NTLDR2/Caliburn.Micro](https://github.com/NTLDR2/Caliburn.Micro) in [ROADMAP.md](ROADMAP.md).
 - **Inside-Out Documentation for AI Agents & Engineers:** Ship a complete 41-page v5 documentation suite ([documentation/](documentation/index.md)), always-loaded agent guardrails ([AGENTS.md](AGENTS.md)), and a deep engine-invariants reference ([SKILL.md](.agents/skills/avalondock-internals/SKILL.md)) so AI coding agents produce accurate v5 code without legacy v4 hallucinations.
 
 ---
@@ -35,7 +35,7 @@ Before installing or migrating code from upstream tutorials, note the deliberate
 
 | Area | Upstream (`Dirkster99/AvalonDock`) | This Fork (`NTLDR2/AvalonDock`) |
 |:-----|:-----------------------------------|:--------------------------------|
-| **Shipped Libraries** | 14 packages | **9 packages** — `Serializer.Json` and `Themes.Arc` are **permanently omitted**; the remaining themes are consolidated into 3 zero-`System.Text.Json` category assemblies (`Type1Legacy`, `Type2Hybrid`, `Type3New`) |
+| **Shipped Libraries** | 14 packages | **8 packages** — `AvalonDock.Mvvm.CommunityToolkit`, `Serializer.Json`, and `Themes.Arc` are **permanently omitted**; `AvalonDock.DependencyInjection` pins `Microsoft.Extensions.DependencyInjection.Abstractions 2.1.1` (zero OOB BCL packages on `net48`); the remaining themes are consolidated into 3 zero-`System.Text.Json` category assemblies (`Type1Legacy`, `Type2Hybrid`, `Type3New`) |
 | **`System.Text.Json` Policy** | Used by JSON serializer and VS2026 JSON theme parser | **Zero `System.Text.Json` anywhere** across all library, sample, and test projects to prevent `net48` DLL hell |
 | **Layout Persistence** | XML (`Serializer.Xml`) + JSON (`Serializer.Json`) | **XML DTO persistence (`AvalonDock.Serializer.Xml`)** using inbox `System.Xml.Serialization` (backward-compatible with v4 XML) + `LayoutSerializerBase` for custom formats |
 | **XAML Namespace URI** | `https://github.com/Dirkster99/AvalonDock` | **`https://github.com/NTLDR2/AvalonDock`** across core `AvalonDock` and all 18 built-in themes |
@@ -53,7 +53,7 @@ Because this fork removes upstream `System.Text.Json` dependencies and targets v
 git clone https://github.com/NTLDR2/AvalonDock.git
 cd AvalonDock
 
-# Build all 9 component libraries + samples & tests (net48 + netstandard2.0)
+# Build all 8 component libraries + samples & tests (net48 + netstandard2.0)
 dotnet restore source/AvalonDock.sln
 dotnet build source/AvalonDock.sln --configuration Release --no-restore --warnaserror
 
@@ -74,7 +74,7 @@ In a `.NET Framework 4.8` (`net48`) WPF host project, reference only the modules
 </ItemGroup>
 ```
 
-*(If consuming from a local NuGet feed, the package IDs are `Dirkster.AvalonDock`, `Dirkster.AvalonDock.Core`, `Dirkster.AvalonDock.Mvvm`, `Dirkster.AvalonDock.Mvvm.CommunityToolkit`, `Dirkster.AvalonDock.DependencyInjection`, `Dirkster.AvalonDock.Serializer.Xml`, and `Dirkster.AvalonDock.Themes.{Type1Legacy,Type2Hybrid,Type3New}`.)*
+*(If consuming from a local NuGet feed, the package IDs are `Dirkster.AvalonDock`, `Dirkster.AvalonDock.Core`, `Dirkster.AvalonDock.Mvvm`, `Dirkster.AvalonDock.DependencyInjection`, `Dirkster.AvalonDock.Serializer.Xml`, and `Dirkster.AvalonDock.Themes.{Type1Legacy,Type2Hybrid,Type3New}`.)*
 
 ### Step 2: Declare a Docking Layout in XAML
 
@@ -148,9 +148,9 @@ For the full walkthrough, see [Quick Start](documentation/getting-started/quick-
 
 ---
 
-## Modular Component Packages (9 Libraries)
+## Modular Component Packages (8 Libraries)
 
-All 9 libraries ship with embedded XML IntelliSense documentation (`CS1591` enforced under `--warnaserror`) and strong-name assembly signing.
+All 8 libraries ship with embedded XML IntelliSense documentation (`CS1591` enforced under `--warnaserror`) and strong-name assembly signing.
 
 ### Core, MVVM & Dependency Injection
 
@@ -159,11 +159,10 @@ All 9 libraries ship with embedded XML IntelliSense documentation (`CS1591` enfo
 | `Dirkster.AvalonDock` | `net48` | Core WPF docking controls (`DockingManager`, `ToggleDockingManager`, layout model, floating & detached windows, `GenericTheme`) |
 | `Dirkster.AvalonDock.Core` | `netstandard2.0` | UI-agnostic interfaces (`IDockable`, `IRootDock`, `IToolbox`, `IDockLayoutService`), enums, and 17 serialization DTOs — zero WPF or external dependencies |
 | `Dirkster.AvalonDock.Mvvm` | `netstandard2.0` | Ready-to-use MVVM base classes (`DockableBase`, `ToolboxBase`, `Document`, `Tool`, `DockLayoutService`, `SideToggleManager`) — **zero external dependencies** |
-| `Dirkster.AvalonDock.Mvvm.CommunityToolkit` | `netstandard2.0` | Optional `CommunityToolkit.Mvvm` (`ObservableObject`) base classes (`ObservableDockableBase`, `ObservableToolboxBase`, `ObservableDocument`, `ObservableTool`) supporting `[ObservableProperty]` and `[RelayCommand]` |
-| `Dirkster.AvalonDock.DependencyInjection` | `netstandard2.0` | `IServiceCollection` registration extensions (`AddDockLayoutService`, `DockLayoutBuilder`, `DockingOptions`, `ToggleDockOptions`) |
+| `Dirkster.AvalonDock.DependencyInjection` | `netstandard2.0` | `IServiceCollection` registration extensions (`AddDockLayoutService`, `DockLayoutBuilder`, `DockingOptions`, `ToggleDockOptions`) pinned to `Microsoft.Extensions.DependencyInjection.Abstractions 2.1.1` (zero OOB BCL packages on `net48`) |
 
 > [!TIP]
-> **Using Caliburn.Micro?** See the modernized [ExperimentalTestApp](source/ExperimentalTestApp/README.md) reference sample (`Caliburn.Micro 6.0.15-beta` + classic `DockingManager`) and [Caliburn.Micro Integration](documentation/guides/caliburn-micro.md); an optional dedicated BCL (`AvalonDock.Mvvm.CaliburnMicro`) paired with [NTLDR2/Caliburn.Micro](https://github.com/NTLDR2/Caliburn.Micro) is detailed in [ROADMAP.md](ROADMAP.md).
+> **Using Caliburn.Micro?** Both `source/AvalonDockCodeApp` (`ToggleDockingManager`) and [ExperimentalTestApp](source/ExperimentalTestApp/README.md) (classic `DockingManager`) demonstrate `Caliburn.Micro 6.0.15-beta` (`SimpleContainer` + `IDockLayoutService`); see [Caliburn.Micro Integration](documentation/guides/caliburn-micro.md) and the planned `AvalonDock.Mvvm.CaliburnMicro` BCL in [ROADMAP.md](ROADMAP.md).
 
 ### Layout Serializer
 
@@ -279,14 +278,14 @@ See the [Dependency Injection Guide](documentation/guides/dependency-injection.m
 
 ## MVVM Integration
 
-`AvalonDock.Mvvm` (zero external dependencies) and `AvalonDock.Mvvm.CommunityToolkit` (`ObservableObject`-backed) both implement the `AvalonDock.Core` contracts (`IDockable`, `IToolbox`, `IDock`) on `netstandard2.0` so ViewModel assemblies never reference WPF:
+`AvalonDock.Mvvm` (zero external dependencies) implements the `AvalonDock.Core` contracts (`IDockable`, `IToolbox`, `IDock`) on `netstandard2.0` so ViewModel assemblies never reference WPF, and `DockLayoutService` mixes freely with **Caliburn.Micro** `Screen` implementations (`IDockable` / `IToolbox`):
 
-| Role | `AvalonDock.Mvvm` *(zero external deps)* | `AvalonDock.Mvvm.CommunityToolkit` *(`ObservableObject`)* | Core Contract |
-|:-----|:-----------------------------------------|:----------------------------------------------------------|:--------------|
-| Abstract dockable base | `DockableBase` | `ObservableDockableBase` | `IDockable` |
-| Abstract toolbox base | `ToolboxBase` | `ObservableToolboxBase` | `IToolbox` |
-| Abstract dock container | `DockBase` | `ObservableDockBase` | `IDock` |
-| Leaf document / tool | `Document` / `Tool` | `ObservableDocument` / `ObservableTool` | `IDockable` |
+| Role | `AvalonDock.Mvvm` *(zero external deps)* | Caliburn.Micro Pattern *(`AvalonDockCodeApp` / `ExperimentalTestApp`)* | Core Contract |
+|:-----|:-----------------------------------------|:-----------------------------------------------------------------------|:--------------|
+| Abstract dockable base | `DockableBase` | `DockableScreen : Screen, IDockable` | `IDockable` |
+| Abstract toolbox base | `ToolboxBase` | `ToolboxScreen : DockableScreen, IToolbox` | `IToolbox` |
+| Abstract dock container | `DockBase` | `DockLayoutConductor<T> : Conductor<T>.Collection.OneActive` | `IDock` |
+| Leaf document / tool | `Document` / `Tool` | `DocumentScreen : DockableScreen` | `IDockable` |
 | Layout container VMs | `RootDock`, `DocumentDock`, `ToolDock` | *(managed by `DockLayoutService` via `AvalonDock.Mvvm`)* | `IRootDock`, `IDocumentDock`, `IToolDock` |
 
 ### Defining a Toolbox ViewModel
@@ -311,24 +310,30 @@ public class ExplorerToolbox : ToolboxBase
 }
 ```
 
-With `CommunityToolkit.Mvvm` source generators (`AvalonDock.Mvvm.CommunityToolkit`):
+With **Caliburn.Micro** (`Screen` + `Set(ref ...)`):
 
 ```csharp
 using AvalonDock.Core;
-using AvalonDock.Mvvm.CommunityToolkit;
-using CommunityToolkit.Mvvm.ComponentModel;
+using Caliburn.Micro;
 
-public partial class ExplorerToolbox : ObservableToolboxBase
+public class ExplorerViewModel : ToolboxScreen
 {
-    [ObservableProperty] private string _searchFilter = string.Empty;
+    private string _searchFilter = string.Empty;
 
-    public ExplorerToolbox()
+    public ExplorerViewModel()
     {
         Id = "Explorer";
         Title = "Explorer";
         Zone = DockZone.LeftTop;
+        Shortcut = "Ctrl+Shift+E";
         IsOpenByDefault = true;
         ToolTipText = "Solution Explorer";
+    }
+
+    public string SearchFilter
+    {
+        get => _searchFilter;
+        set => Set(ref _searchFilter, value);
     }
 }
 ```
@@ -400,8 +405,7 @@ See the [MVVM Integration Guide](documentation/guides/mvvm.md) and [MVVM IDE Tut
 ```text
 AvalonDock.Core                       UI-agnostic contracts & 17 serialization DTOs (netstandard2.0)
 ├── AvalonDock.Mvvm                   Zero-dependency MVVM base classes & DockLayoutService (netstandard2.0)
-│   └── AvalonDock.DependencyInjection  IServiceCollection & DockLayoutBuilder extensions (netstandard2.0)
-├── AvalonDock.Mvvm.CommunityToolkit  CommunityToolkit.Mvvm ObservableObject bridge (netstandard2.0)
+│   └── AvalonDock.DependencyInjection  IServiceCollection & DockLayoutBuilder extensions (netstandard2.0, M.E.DI 2.1.1)
 ├── AvalonDock.Serializer.Xml         Inbox XML DTO layout persistence (netstandard2.0, zero external deps)
 └── AvalonDock                        WPF DockingManager, ToggleDockingManager, Layout*, Controls*
     │                                 (net48)
@@ -411,7 +415,7 @@ AvalonDock.Core                       UI-agnostic contracts & 17 serialization D
 | Target Framework | Role in This Fork | OS Support |
 |:-----------------|:------------------|:-----------|
 | **`.NET Framework 4.8` (`net48`)** | **Exclusive desktop target** (WPF controls, themes, samples, and all test suites) | Windows 7 SP1 64-bit – Windows 11 |
-| **`.NET Standard 2.0` (`netstandard2.0`)** | UI-agnostic `Core`, `Mvvm*`, `DependencyInjection`, and `Serializer.Xml` | Shared across `net48` and `.NET Standard 2.0`-compatible runtimes |
+| **`.NET Standard 2.0` (`netstandard2.0`)** | UI-agnostic `Core`, `Mvvm`, `DependencyInjection`, and `Serializer.Xml` | Shared across `net48` and `.NET Standard 2.0`-compatible runtimes |
 
 ---
 
@@ -448,7 +452,7 @@ This repository tracks a **fork-specific `v5.1.0` baseline** built upon Dirkster
 | `IXmlSerializable` removed from layout classes | **Upstream `v5.0.0`** | Medium | Subclass `AvalonDock.Core.LayoutSerializerBase` over `LayoutRootDto` for custom formats |
 | Unresolved deserialized anchorables removed by default | **Upstream `v5.0.0`** | Medium | Opt into `UnresolvedContentHandling.Hide` if lazy-loading plugin panes after layout restore |
 | Frameworks `< net48` & `.NET Core 3.x / 5` dropped; `.NET 8`–`11` added upstream | **Upstream `v5.0.0`–`v5.1.0`** | High | Target `net48` in `NTLDR2 Fork v5.1.0` (`Upstream v5.0.2+` also ships `net8.0-windows`–`net11.0-windows`) |
-| `Serializer.Json` & `Themes.Arc` omitted; themes consolidated into `Themes.{Type1Legacy,Type2Hybrid,Type3New}`; XAML URI cut over to `https://github.com/NTLDR2/AvalonDock` (`9` libraries) | **`NTLDR2 Fork v5.1.0`** | High | Use `XmlLayoutSerializer`, `xmlns:avalonDock="https://github.com/NTLDR2/AvalonDock"`, and `AvalonDock.Themes.{Type1Legacy,Type2Hybrid,Type3New}` |
+| `AvalonDock.Mvvm.CommunityToolkit`, `Serializer.Json`, & `Themes.Arc` omitted; `DependencyInjection` pinned to `2.1.1` (zero OOB BCL packages on `net48`); themes consolidated into `Themes.{Type1Legacy,Type2Hybrid,Type3New}`; XAML URI cut over to `https://github.com/NTLDR2/AvalonDock` (`8` libraries) | **`NTLDR2 Fork v5.1.0`** | High | Use `AvalonDock.Mvvm` (or Caliburn.Micro `IDockable`/`IToolbox`), `XmlLayoutSerializer`, `xmlns:avalonDock="https://github.com/NTLDR2/AvalonDock"`, and `AvalonDock.Themes.{Type1Legacy,Type2Hybrid,Type3New}` |
 
 Read the complete [Migration Guide](documentation/migration/index.md) and [Breaking Changes Reference](documentation/migration/breaking-changes.md).
 

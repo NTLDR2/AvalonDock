@@ -140,7 +140,7 @@ By default, `serializer.UnresolvedContentHandling` is `UnresolvedContentHandling
 
 ## Part 2A: Modern v5 MVVM (`ToggleDockingManager` + `IDockLayoutService`)
 
-If you built an application with `ToggleDockingManager`, `AvalonDock.Mvvm` (`ObservableToolboxBase` / `ObservableDockableBase`), and `AvalonDock.DependencyInjection` (`IDockLayoutService`) as shown in [Tutorial: Build an MVVM IDE]({{ site.baseurl }}{% link tutorials/mvvm-ide.md %}), layout persistence connects directly to `IDockLayoutService`.
+If you built an application with `ToggleDockingManager` and `AvalonDock.Mvvm` (`IDockLayoutService` — wired via Caliburn.Micro `SimpleContainer` or `AvalonDock.DependencyInjection`) as shown in [Tutorial: Build an MVVM IDE]({{ site.baseurl }}{% link tutorials/mvvm-ide.md %}), layout persistence connects directly to `IDockLayoutService`.
 
 ### Step 1: Verify `Id` Mapping
 
@@ -164,9 +164,9 @@ If you built an application with `ToggleDockingManager`, `AvalonDock.Mvvm` (`Obs
 </Style>
 ```
 
-### Step 2: Save and Restore `ToggleDockingManager` in `MainWindow.xaml.cs`
+### Step 2: Save and Restore `ToggleDockingManager` in Code-Behind
 
-Modeled on `AvalonDockCodeApp/MainWindow.xaml.cs`, `LoadLayout` matches each deserialized tool window against `LayoutService.Anchorables.OfType<IToolbox>()` using `t.Id == args.Model.ContentId`, and matches (or lazily reopens) documents by `d.Id == args.Model.ContentId`:
+Modeled on `AvalonDockCodeApp/Views/ShellView.xaml.cs`, `LoadLayout` matches each deserialized tool window against `LayoutService.Anchorables.OfType<IToolbox>()` using `t.Id == args.Model.ContentId`, and matches (or lazily reopens) documents by `d.Id == args.Model.ContentId`:
 
 **File: `MainWindow.xaml.cs`**
 
@@ -332,18 +332,18 @@ When `serializer.Deserialize(...)` replaces `dockManager.Layout`:
 
 ## Part 2B: Classic MVVM (`DocumentsSource` + `AnchorablesSource`)
 
-If your application uses classic `DockingManager` collection bindings (`DocumentsSource` and `AnchorablesSource`) with `AvalonDock.Mvvm` base classes (`ObservableDockableBase` or `DockableBase`), keep the identifier property consistent across your ViewModels, XAML styles, and serialization callback.
+If your application uses classic `DockingManager` collection bindings (`DocumentsSource` and `AnchorablesSource`) with `AvalonDock.Mvvm` base classes (`DockableBase`, `Document`, `Tool`), keep the identifier property consistent across your ViewModels, XAML styles, and serialization callback.
 
 ### Step 1: Define ViewModels with Stable `Id` Values
 
 **File: `ViewModels/ToolViewModel.cs` & `ViewModels/DocumentViewModel.cs`**
 
 ```csharp
-using AvalonDock.Mvvm.CommunityToolkit;
+using AvalonDock.Mvvm;
 
 namespace ClassicMvvmApp.ViewModels;
 
-public partial class ToolViewModel : ObservableDockableBase
+public class ToolViewModel : Tool
 {
     public ToolViewModel(string id, string title)
     {
@@ -353,9 +353,8 @@ public partial class ToolViewModel : ObservableDockableBase
     }
 }
 
-public partial class DocumentViewModel : ObservableDockableBase
+public class DocumentViewModel : Document
 {
-    [CommunityToolkit.Mvvm.ComponentModel.ObservableProperty]
     private string _text = string.Empty;
 
     public DocumentViewModel(string id, string title, string text = "")
@@ -363,6 +362,12 @@ public partial class DocumentViewModel : ObservableDockableBase
         Id = id;       // Stable document identifier, e.g. file path or document key
         Title = title;
         _text = text;
+    }
+
+    public string Text
+    {
+        get => _text;
+        set => SetProperty(ref _text, value);
     }
 }
 ```
@@ -379,9 +384,25 @@ using System;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Windows.Input;
-using CommunityToolkit.Mvvm.Input;
 
 namespace ClassicMvvmApp.ViewModels;
+
+public sealed class SimpleActionCommand : ICommand
+{
+    private readonly Action _execute;
+
+    public SimpleActionCommand(Action execute) => _execute = execute;
+
+    public event EventHandler? CanExecuteChanged
+    {
+        add { }
+        remove { }
+    }
+
+    public bool CanExecute(object? parameter) => true;
+
+    public void Execute(object? parameter) => _execute();
+}
 
 public class WorkspaceViewModel
 {
@@ -405,8 +426,8 @@ public class WorkspaceViewModel
     public Action<string>? SaveLayoutRequested { get; set; }
     public Action<string>? RestoreLayoutRequested { get; set; }
 
-    public ICommand SaveLayoutCommand => new RelayCommand(() => SaveLayoutRequested?.Invoke(LayoutFilePath));
-    public ICommand RestoreLayoutCommand => new RelayCommand(() => RestoreLayoutRequested?.Invoke(LayoutFilePath));
+    public ICommand SaveLayoutCommand => new SimpleActionCommand(() => SaveLayoutRequested?.Invoke(LayoutFilePath));
+    public ICommand RestoreLayoutCommand => new SimpleActionCommand(() => RestoreLayoutRequested?.Invoke(LayoutFilePath));
 }
 ```
 

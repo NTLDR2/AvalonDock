@@ -23,7 +23,7 @@ A powerful WPF Document and Tool Window layout container for building Visual Stu
 AvalonDock is a mature WPF docking layout system for arranging tabbed documents and dockable tool windows. Version 5 modernizes the framework with a modular package architecture, first-class MVVM and `Microsoft.Extensions.DependencyInjection` support, a VS Code / Rider-style `ToggleDockingManager` sidebar control, DTO-based XML layout serialization with zero third-party serializer dependencies, standalone detached top-level tool windows, and Visual Studio 2013–2026 `.vstheme` / JSON themes.
 
 {: .important }
-**Scope & Version Attribution (`NTLDR2 Fork v5.1.0` vs. `Upstream v5.0.0`):** This site documents **[NTLDR2/AvalonDock](https://github.com/NTLDR2/AvalonDock) (`v5.1.0`)**, an opinionated fork of [Dirkster99/AvalonDock](https://github.com/Dirkster99/AvalonDock). Upstream `v5.0.0` introduced the modular v5 architecture across 14 NuGet packages (followed by `net8.0-windows` in `v5.0.2` and `net11.0-windows` in `v5.1.0`). **This `NTLDR2 Fork v5.1.0` baseline** prioritizes `.NET Framework 4.8` + WPF exclusively, omits `Serializer.Json` and `Themes.Arc`, consolidates themes into 3 zero-`System.Text.Json` category assemblies (`Themes.{Type1Legacy,Type2Hybrid,Type3New}`) to ship **9 component libraries**, unifies XAML under **`https://github.com/NTLDR2/AvalonDock`**, and targets vendored/source consumption (including [NTLDR2/SomaFrameQD](https://github.com/NTLDR2/SomaFrameQD)).
+**Scope & Version Attribution (`NTLDR2 Fork v5.1.0` vs. `Upstream v5.0.0`):** This site documents **[NTLDR2/AvalonDock](https://github.com/NTLDR2/AvalonDock) (`v5.1.0`)**, an opinionated fork of [Dirkster99/AvalonDock](https://github.com/Dirkster99/AvalonDock). Upstream `v5.0.0` introduced the modular v5 architecture across 14 NuGet packages (followed by `net8.0-windows` in `v5.0.2` and `net11.0-windows` in `v5.1.0`). **This `NTLDR2 Fork v5.1.0` baseline** prioritizes `.NET Framework 4.8` + WPF exclusively, omits `Serializer.Json`, `Themes.Arc`, and `Mvvm.CommunityToolkit`, consolidates themes into 3 zero-`System.Text.Json` category assemblies (`Themes.{Type1Legacy,Type2Hybrid,Type3New}`) to ship **8 component libraries** with zero Microsoft OOB BCL dependencies, unifies XAML under **`https://github.com/NTLDR2/AvalonDock`**, prioritizes **Caliburn.Micro** as a first-class citizen, and targets vendored/source consumption (including [NTLDR2/SomaFrameQD](https://github.com/NTLDR2/SomaFrameQD)).
 
 ![AvalonDock v5 ToggleDockingManager]({{ site.baseurl }}/images/AvalonDockCodeApp_Dark_Welcome.png)
 
@@ -39,7 +39,7 @@ AvalonDock is used by [many open source and commercial projects](https://github.
 | **Tabbed Documents** | Organize documents in tabbed groups, split horizontally or vertically, with optional tab icons and overflow menus. |
 | **Floating & Standalone Windows** | Tear off panels into owned floating windows or detach tool windows into independent top-level OS windows with taskbar entries. |
 | **DTO Layout Serialization** | Save and restore layouts via XML (`XmlLayoutSerializer`) with backward-compatible reading of v4 XML layouts and extensible `LayoutSerializerBase` DTO hooks. |
-| **First-Class MVVM** | Bind view-model trees via `AvalonDock.Mvvm` (zero external dependencies) or `AvalonDock.Mvvm.CommunityToolkit` (`[ObservableProperty]` / `[RelayCommand]` support). |
+| **First-Class MVVM** | Bind view-model trees via first-class **Caliburn.Micro** integration or zero-dependency `AvalonDock.Mvvm` (`DockableBase`, `ToolboxBase`, `IDockLayoutService`). |
 | **Dependency Injection** | Register `IDockLayoutService`, toolboxes, and docking options cleanly via `Microsoft.Extensions.DependencyInjection`. |
 | **3 Theme Category Packages + `GenericTheme`** | `Type3New` (VS 2015, 2022 & 2026 Dark/Light/Blue + `.vstheme`/JSON loader), `Type2Hybrid` (VS 2013 Dark/Light/Blue), and `Type1Legacy` (`VisualStudio2010-Blue`, `Expression` Dark & Light, `Metro`, `Aero`, plus core `GenericTheme`) — 18 built-in themes with live runtime switching. |
 | **Focused `.NET Framework 4.8` & `netstandard2.0` Targets** | Targets `.NET Framework 4.8` (`net48`) across all WPF controls, themes, samples, and test suites (Windows 7 SP1 through Windows 11 with zero `System.Text.Json` dependencies), plus `netstandard2.0` core/MVVM/DI/serializer packages. |
@@ -84,7 +84,7 @@ AvalonDock is used by [many open source and commercial projects](https://github.
 
 ## Component Libraries & Package IDs (`NTLDR2 Fork v5.1.0`)
 
-This fork builds **9 modular libraries** (all with embedded XML IntelliSense documentation and zero `System.Text.Json` references). Package IDs retain the `Dirkster.AvalonDock*` prefix until the planned `AvalonDox` rebrand; consume this fork via vendored `ProjectReference` or local `dotnet pack` *(installing from `nuget.org` pulls upstream `Dirkster99` packages)*.
+This fork builds **8 modular libraries** (all with embedded XML IntelliSense documentation, zero `System.Text.Json` references, and zero Microsoft OOB BCL dependencies). Package IDs retain the `Dirkster.AvalonDock*` prefix until the planned `AvalonDox` rebrand; consume this fork via vendored `ProjectReference` or local `dotnet pack` *(installing from `nuget.org` pulls upstream `Dirkster99` packages)*.
 
 ### Core, MVVM & Dependency Injection
 
@@ -93,8 +93,7 @@ This fork builds **9 modular libraries** (all with embedded XML IntelliSense doc
 | [Dirkster.AvalonDock](https://www.nuget.org/packages/Dirkster.AvalonDock) | `net48` | Main WPF docking controls (`DockingManager`, `ToggleDockingManager`, layout model, generic theme) |
 | [Dirkster.AvalonDock.Core](https://www.nuget.org/packages/Dirkster.AvalonDock.Core) | `netstandard2.0` | UI-agnostic interfaces (`IDockable`, `IRootDock`, `IToolbox`, `IDockLayoutService`), enums, and DTO contracts |
 | [Dirkster.AvalonDock.Mvvm](https://www.nuget.org/packages/Dirkster.AvalonDock.Mvvm) | `netstandard2.0` | MVVM base classes (`DockableBase`, `ToolboxBase`, `DockLayoutService`, `SideToggleManager`) with zero external dependencies |
-| [Dirkster.AvalonDock.Mvvm.CommunityToolkit](https://www.nuget.org/packages/Dirkster.AvalonDock.Mvvm.CommunityToolkit) | `netstandard2.0` | `CommunityToolkit.Mvvm` `ObservableObject`-based classes (`ObservableDockableBase`, `ObservableToolboxBase`, `ObservableDocument`, `ObservableTool`) |
-| [Dirkster.AvalonDock.DependencyInjection](https://www.nuget.org/packages/Dirkster.AvalonDock.DependencyInjection) | `netstandard2.0` | `IServiceCollection` builder extensions (`AddDockLayoutService`, `DockLayoutBuilder`, `DockingOptions`, `ToggleDockOptions`) |
+| [Dirkster.AvalonDock.DependencyInjection](https://www.nuget.org/packages/Dirkster.AvalonDock.DependencyInjection) | `netstandard2.0` | `IServiceCollection` builder extensions (`AddDockLayoutService`, `DockLayoutBuilder`, `DockingOptions`, `ToggleDockOptions`; targets `Abstractions` `2.1.1+` with zero OOB dependencies) |
 
 ### Layout Serializer
 
@@ -117,11 +116,11 @@ This fork builds **9 modular libraries** (all with embedded XML IntelliSense doc
 | Target Framework | Status | Introduced In / Scope |
 |:-----------------|:-------|:----------------------|
 | `.NET Framework 4.8` (`net48`) | ✅ Supported | **Exclusive desktop WPF target in `NTLDR2 Fork v5.1.0`** (supported since `Upstream v5.0.0`, Win7 SP1 64-bit – Win11) |
-| `.NET Standard 2.0` (`netstandard2.0`) | ✅ Supported | UI-agnostic packages (`Core`, `Mvvm*`, `DependencyInjection`, `Serializer.Xml`) since `Upstream v5.0.0` |
+| `.NET Standard 2.0` (`netstandard2.0`) | ✅ Supported | UI-agnostic packages (`Core`, `Mvvm`, `DependencyInjection`, `Serializer.Xml`) since `Upstream v5.0.0` |
 | `.NET 8`–`.NET 11` (`net8.0-windows`..`net11.0-windows`) | Upstream only | `NTLDR2 Fork v5.1.0` targets `net48` strictly on WPF assemblies (`Upstream v5.0.2`–`v5.1.0` additionally ships `net8.0-windows`–`net11.0-windows` builds) |
 
 {: .note }
-`Dirkster.AvalonDock` and `Dirkster.AvalonDock.Themes.*` are WPF packages targeting `.NET Framework 4.8` (`net48`) on Windows. Your UI-agnostic ViewModel and service projects can reference `Dirkster.AvalonDock.Core`, `Dirkster.AvalonDock.Mvvm*`, `Dirkster.AvalonDock.DependencyInjection`, and `Dirkster.AvalonDock.Serializer.Xml` via `netstandard2.0` without a WPF dependency.
+`Dirkster.AvalonDock` and `Dirkster.AvalonDock.Themes.*` are WPF packages targeting `.NET Framework 4.8` (`net48`) on Windows. Your UI-agnostic ViewModel and service projects can reference `Dirkster.AvalonDock.Core`, `Dirkster.AvalonDock.Mvvm`, `Dirkster.AvalonDock.DependencyInjection`, and `Dirkster.AvalonDock.Serializer.Xml` via `netstandard2.0` without a WPF dependency.
 
 ---
 

@@ -83,14 +83,19 @@ dockManager.Theme = new GenericTheme(); // or null
 
 ```csharp
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using AvalonDock.Themes;
 using AvalonDock.Themes.Type1Legacy;
 using AvalonDock.Themes.Type2Hybrid;
 using AvalonDock.Themes.Type3New;
-using CommunityToolkit.Mvvm.ComponentModel;
 
-public partial class MainViewModel : ObservableObject
+public class MainViewModel : INotifyPropertyChanged
 {
+    private Theme _selectedTheme;
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
     public IReadOnlyList<Theme> AvailableThemes { get; } = new Theme[]
     {
         new VS2026DarkTheme(),
@@ -105,13 +110,26 @@ public partial class MainViewModel : ObservableObject
         new GenericTheme()
     };
 
-    [ObservableProperty]
-    private Theme _selectedTheme;
+    public Theme SelectedTheme
+    {
+        get => _selectedTheme;
+        set
+        {
+            if (!ReferenceEquals(_selectedTheme, value))
+            {
+                _selectedTheme = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     public MainViewModel()
     {
         _selectedTheme = AvailableThemes[0];
     }
+
+    protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 }
 ```
 

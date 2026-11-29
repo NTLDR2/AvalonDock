@@ -15,7 +15,7 @@ Practical how-to guides covering AvalonDock v5's MVVM architecture, sidebar togg
 
 | Guide | Description |
 |:------|:------------|
-| [MVVM Integration]({{ site.baseurl }}{% link guides/mvvm.md %}) | Build decoupled docking view models with `AvalonDock.Mvvm`, `AvalonDock.Mvvm.CommunityToolkit`, `IDockLayoutService`, or classic source collections. |
+| [MVVM Integration]({{ site.baseurl }}{% link guides/mvvm.md %}) | Build decoupled docking view models with first-class **Caliburn.Micro**, zero-dependency `AvalonDock.Mvvm`, `IDockLayoutService`, or classic source collections. |
 | [ToggleDockingManager]({{ site.baseurl }}{% link guides/toggle-docking-manager.md %}) | Configure VS Code / JetBrains Rider-style 6-zone sidebar toggle docking, shortcuts, and layout priority. |
 | [Dependency Injection]({{ site.baseurl }}{% link guides/dependency-injection.md %}) | Register `IDockLayoutService`, toolboxes, `DockingOptions`, and custom services with `Microsoft.Extensions.DependencyInjection`. |
 | [Layout Serialization]({{ site.baseurl }}{% link guides/serialization.md %}) | Save and restore complex layouts in XML using AvalonDock v5's DTO serialization pipeline. |

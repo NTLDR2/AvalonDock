@@ -173,7 +173,7 @@ if (parked != null)
 ## MVVM Serialization
 
 {: .important }
-**`Id` vs `ContentId`:** Layout elements (`LayoutContent` / `ISerializableLayoutContent`) persist their identifier in **`ContentId`**, whereas AvalonDock v5 MVVM contracts (`IDockable`, `DockableBase`, `ToolboxBase`, `ObservableDockableBase`, `ObservableToolboxBase`) expose **`Id`**. Always compare **`vm.Id == args.Model.ContentId`** in `LayoutSerializationCallback`.
+**`Id` vs `ContentId`:** Layout elements (`LayoutContent` / `ISerializableLayoutContent`) persist their identifier in **`ContentId`**, whereas AvalonDock v5 MVVM contracts (`IDockable`, `DockableBase`, `ToolboxBase`) expose **`Id`**. Always compare **`vm.Id == args.Model.ContentId`** in `LayoutSerializationCallback`.
 
 ### Modern v5 MVVM: `ToggleDockingManager` + `IDockLayoutService` (`DockLayout`)
 
@@ -231,7 +231,7 @@ See the [ToggleDockingManager Guide]({{ site.baseurl }}{% link guides/toggle-doc
 
 When binding `DocumentsSource` and `AnchorablesSource` (without `DockLayout`), `LayoutSerializerBase` automatically sets `SuspendDocumentsSourceBinding = true` and `SuspendAnchorablesSourceBinding = true` inside a `try`/`finally` block while deserializing.
 
-Make sure your `LayoutItemContainerStyleSelector` binds `ContentId` to `Model.Id` when using `DockableBase` / `ObservableDockableBase`:
+Make sure your `LayoutItemContainerStyleSelector` binds `ContentId` to `Model.Id` when using `DockableBase` or custom `IDockable` view models:
 
 ```xml
 <Style x:Key="ToolItemStyle" TargetType="{x:Type avalonDockControls:LayoutAnchorableItem}">

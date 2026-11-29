@@ -125,7 +125,7 @@ dockManager.LayoutPriority = DockLayoutPriority.BottomFullWidth;
 
 ## MVVM Integration with `IToolbox`
 
-Inherit your tool-window view models from `ToolboxBase` (`AvalonDock.Mvvm`) or `ObservableToolboxBase` (`AvalonDock.Mvvm.CommunityToolkit`) and register them via `AddDockLayoutService`:
+Inherit your tool-window view models from `ToolboxBase` (`AvalonDock.Mvvm`) — or a Caliburn.Micro `Screen` implementing `IToolbox` — and register them with `IDockLayoutService` (via Caliburn.Micro `SimpleContainer` or `AddDockLayoutService`):
 
 ```csharp
 using AvalonDock.Core;

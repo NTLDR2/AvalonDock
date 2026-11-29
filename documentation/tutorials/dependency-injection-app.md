@@ -11,7 +11,7 @@ description: "Deep-dive tutorial on building scalable, testable AvalonDock v5 ap
 This tutorial builds on the [MVVM IDE Application tutorial]({{ site.baseurl }}{% link tutorials/mvvm-ide.md %}) and walks through every Dependency Injection registration pattern, options object, lifecycle hook, and unit-testing technique available in `Dirkster.AvalonDock.DependencyInjection`.
 
 {: .tip }
-The patterns in this tutorial mirror `source/AvalonDockCodeApp` in the AvalonDock repository.
+`Dirkster.AvalonDock.DependencyInjection` targets `Microsoft.Extensions.DependencyInjection.Abstractions` `2.1.1+`, so pairing it with `Microsoft.Extensions.DependencyInjection` `2.1.1` on `.NET Framework 4.8` adds **zero Microsoft OOB BCL DLLs** and requires **zero `.exe.config` binding redirects** (while hosts using `8.0.x` or `10.0.x` unify upward automatically).
 
 ---
 
@@ -32,8 +32,7 @@ dotnet add package Dirkster.AvalonDock
 dotnet add package Dirkster.AvalonDock.Mvvm
 dotnet add package Dirkster.AvalonDock.DependencyInjection
 dotnet add package Dirkster.AvalonDock.Themes.Type3New
-dotnet add package Microsoft.Extensions.DependencyInjection
-dotnet add package CommunityToolkit.Mvvm
+dotnet add package Microsoft.Extensions.DependencyInjection --version 2.1.1
 ```
 
 ---
@@ -202,17 +201,19 @@ public partial class App : Application
 ## Step 3: Inject `IDockLayoutService` & `SideToggleManager` into `MainViewModel`
 
 ```csharp
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using AvalonDock.Core;
 using AvalonDock.Mvvm;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 
 namespace MyApp.ViewModels;
 
-public partial class MainViewModel : ObservableObject
+public class MainViewModel : INotifyPropertyChanged
 {
     private readonly IDockLayoutService _dockService;
     private readonly SideToggleManager _sideToggle;
+
+    public event PropertyChangedEventHandler? PropertyChanged;
 
     public IRootDock DockLayout => _dockService.Layout;
 
@@ -243,8 +244,10 @@ public partial class MainViewModel : ObservableObject
 
     public void CloseFile(IDockable tab) => _dockService.CloseDocument(tab);
 
-    [RelayCommand]
-    private void ToggleLeftSidebar() => _sideToggle.Toggle(ToolboxSide.Left);
+    public void ToggleLeftSidebar() => _sideToggle.Toggle(ToolboxSide.Left);
+
+    protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 }
 ```
 

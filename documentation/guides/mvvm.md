@@ -3,60 +3,66 @@ title: MVVM Integration
 layout: default
 parent: Guides
 nav_order: 1
-description: "How to build decoupled MVVM docking applications with AvalonDock.Mvvm, CommunityToolkit.Mvvm, and IDockLayoutService."
+description: "How to build decoupled MVVM docking applications with Caliburn.Micro, AvalonDock.Mvvm, and IDockLayoutService."
 ---
 
 # MVVM Integration
 
-AvalonDock v5 provides first-class MVVM support through three `netstandard2.0` packages—`Dirkster.AvalonDock.Core`, `Dirkster.AvalonDock.Mvvm`, and `Dirkster.AvalonDock.Mvvm.CommunityToolkit`—so your view-model project never needs a reference to WPF.
+AvalonDock v5 provides first-class MVVM support through two `netstandard2.0` packages—`Dirkster.AvalonDock.Core` and `Dirkster.AvalonDock.Mvvm` (zero external dependencies)—so your view-model project never needs a reference to WPF, alongside first-class **Caliburn.Micro** integration in this fork.
 
-This guide covers both:
-1. **Recommended v5 Architecture:** `IDockLayoutService` + `DockLayout` binding (works with both `ToggleDockingManager` and classic `DockingManager`).
+This guide covers:
+1. **Recommended v5 Architecture (`DockLayout` + `IDockLayoutService`):** Works identically with both `ToggleDockingManager` and classic `DockingManager`—either via **Caliburn.Micro `6.0.15-beta`** (see [Caliburn.Micro Integration]({{ site.baseurl }}{% link guides/caliburn-micro.md %})) or zero-dependency **`AvalonDock.Mvvm`**.
 2. **Classic v4/v5 Architecture:** `DocumentsSource` + `AnchorablesSource` collection bindings.
 
 {: .tip }
-For a complete step-by-step walkthrough, follow [Tutorial: Build an MVVM IDE Application]({{ site.baseurl }}{% link tutorials/mvvm-ide.md %}). The `source/AvalonDockCodeApp` sample in the repository is the live reference implementation.
+For a complete step-by-step IDE walkthrough using `Caliburn.Micro 6.0.15-beta` + `ToggleDockingManager`, follow [Tutorial: Build an MVVM IDE Application]({{ site.baseurl }}{% link tutorials/mvvm-ide.md %}) (`source/AvalonDockCodeApp`), or inspect `source/ExperimentalTestApp` and `source/ThemeSuperTestApp` for classic `DockingManager` hosting.
 
 ---
 
 ## Install
 
-For zero external dependencies (hand-written properties using `SetProperty`):
+For zero external dependencies (`DockableBase`, `ToolboxBase`, `Document`, `Tool`, `DockLayoutService`, `SideToggleManager`):
 
 ```bash
 dotnet add package Dirkster.AvalonDock.Mvvm
-dotnet add package Dirkster.AvalonDock.DependencyInjection
 ```
 
-For [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) source-generator support (`[ObservableProperty]` and `[RelayCommand]`):
+If your application uses **Caliburn.Micro** (`Screen`, `Conductor<T>`, `SimpleContainer`, action conventions), pair `Dirkster.AvalonDock.Mvvm` with `Caliburn.Micro` (`6.0.15-beta` — zero `System.Text.Json` and zero Microsoft OOB BCL dependencies on `net48`):
 
 ```bash
-dotnet add package Dirkster.AvalonDock.Mvvm.CommunityToolkit
-dotnet add package Dirkster.AvalonDock.DependencyInjection
+dotnet add package Dirkster.AvalonDock.Mvvm
+dotnet add package Caliburn.Micro --version 6.0.15-beta
 ```
 
-### Choosing Between `AvalonDock.Mvvm` and `AvalonDock.Mvvm.CommunityToolkit`
+If your application uses `Microsoft.Extensions.DependencyInjection`, also add `Dirkster.AvalonDock.DependencyInjection` (targets `Microsoft.Extensions.DependencyInjection.Abstractions` `2.1.1+`, adding zero OOB BCL dependencies on `net48`):
 
-Both packages implement the exact same `AvalonDock.Core` interfaces (`IDockable`, `IToolbox`, `IDock`) and can even be mixed within the same application:
+```bash
+dotnet add package Dirkster.AvalonDock.DependencyInjection
+dotnet add package Microsoft.Extensions.DependencyInjection --version 2.1.1
+```
 
-| Role | `AvalonDock.Mvvm` *(zero external deps)* | `AvalonDock.Mvvm.CommunityToolkit` *(uses `ObservableObject`)* | Core Interface |
-|:-----|:-----------------------------------------|:---------------------------------------------------------------|:---------------|
-| Abstract dockable base | `DockableBase` | `ObservableDockableBase` | `IDockable` |
-| Abstract toolbox base | `ToolboxBase` | `ObservableToolboxBase` | `IToolbox` |
-| Abstract dock container | `DockBase` | `ObservableDockBase` | `IDock` |
-| Concrete leaf document | `Document` | `ObservableDocument` | `IDockable` |
-| Concrete leaf tool | `Tool` | `ObservableTool` | `IDockable` |
-| Layout container VMs | `RootDock`, `DocumentDock`, `ToolDock` | *(provided by `AvalonDock.Mvvm` via `DockLayoutService`)* | `IRootDock`, `IDocumentDock`, `IToolDock` |
+### Choosing Your MVVM Layer in This Fork
+
+All MVVM approaches implement the exact same `AvalonDock.Core` interfaces (`IDockable`, `IToolbox`, `IDock`) and work seamlessly with `IDockLayoutService`:
+
+| Role | `Caliburn.Micro` *(First-Class Fork Citizen)* | `AvalonDock.Mvvm` *(Zero External Deps)* | Core Interface |
+|:-----|:----------------------------------------------|:-----------------------------------------|:---------------|
+| Abstract dockable base | `Screen` + `IDockable` *(see [Caliburn.Micro Guide]({{ site.baseurl }}{% link guides/caliburn-micro.md %}))* | `DockableBase` | `IDockable` |
+| Abstract toolbox base | `Screen` + `IToolbox` | `ToolboxBase` | `IToolbox` |
+| Abstract dock container | `Conductor<IDockable>.Collection.OneActive` + `IDock` | `DockBase` | `IDock` |
+| Concrete leaf document | `DocumentScreen` (`: Screen, IDockable`) | `Document` | `IDockable` |
+| Concrete leaf tool | `ToolboxScreen` (`: Screen, IToolbox`) | `Tool` | `IDockable` |
+| Layout container VMs | `RootDock`, `DocumentDock`, `ToolDock` *(via `DockLayoutService`)* | `RootDock`, `DocumentDock`, `ToolDock` | `IRootDock`, `IDocumentDock`, `IToolDock` |
 
 ---
 
 ## Recommended v5 Pattern: `IDockLayoutService` + `DockLayout`
 
-In the v5 service pattern, `DockLayoutService` automatically constructs and maintains an `IRootDock` tree from all registered `IToolbox` instances. Your `MainViewModel` injects `IDockLayoutService` to open/close documents and query toolboxes without touching UI controls.
+In the v5 service pattern, `DockLayoutService` automatically constructs and maintains an `IRootDock` tree from all registered `IToolbox` instances. Your shell ViewModel injects `IDockLayoutService` to open/close documents and query toolboxes without touching UI controls.
 
 ### 1. Define a Toolbox View Model
 
-Inherit from `ToolboxBase` (or `ObservableToolboxBase`) and configure its `Id`, `Title`, `Zone`, and optional keyboard `Shortcut`:
+Inherit from `ToolboxBase` (or a Caliburn.Micro `Screen` implementing `IToolbox`) and configure its `Id`, `Title`, `Zone`, and optional keyboard `Shortcut`:
 
 ```csharp
 using AvalonDock.Core;
@@ -78,32 +84,7 @@ public class ExplorerToolbox : ToolboxBase
 
 ### 2. Define a Document View Model
 
-Using `AvalonDock.Mvvm.CommunityToolkit` (with `[ObservableProperty]` source generators):
-
-```csharp
-using System.IO;
-using AvalonDock.Mvvm.CommunityToolkit;
-using CommunityToolkit.Mvvm.ComponentModel;
-
-public partial class EditorTabViewModel : ObservableDocument
-{
-    [ObservableProperty] private string _content = string.Empty;
-    [ObservableProperty] private string _filePath = string.Empty;
-    [ObservableProperty] private string _toolTip = string.Empty;
-
-    public void LoadFile(string path)
-    {
-        FilePath = path;
-        Id = path;
-        Title = Path.GetFileName(path);
-        ToolTip = path;
-        Content = File.ReadAllText(path);
-        IsModified = false;
-    }
-}
-```
-
-Or using `AvalonDock.Mvvm` (`Document` / `DockableBase`, zero external dependencies):
+Using `AvalonDock.Mvvm` (`Document` / `DockableBase`, zero external dependencies):
 
 ```csharp
 using System.IO;
@@ -113,6 +94,7 @@ public class EditorTabViewModel : Document
 {
     private string _content = string.Empty;
     private string _filePath = string.Empty;
+    private string _toolTip = string.Empty;
 
     public string Content
     {
@@ -126,31 +108,40 @@ public class EditorTabViewModel : Document
         set => SetProperty(ref _filePath, value);
     }
 
+    public string ToolTip
+    {
+        get => _toolTip;
+        set => SetProperty(ref _toolTip, value);
+    }
+
     public void LoadFile(string path)
     {
         FilePath = path;
         Id = path;
         Title = Path.GetFileName(path);
+        ToolTip = path;
         Content = File.ReadAllText(path);
         IsModified = false;
     }
 }
 ```
 
-### 3. Drive the Layout from `MainViewModel`
+### 3. Drive the Layout from Your Shell ViewModel
 
-`AddDockLayoutService` registers both `IDockLayoutService` and `SideToggleManager` as singletons in DI, so both can be injected directly:
+Both `IDockLayoutService` and `SideToggleManager` are pure UI-agnostic services that can be injected via Caliburn.Micro's `SimpleContainer`, `AvalonDock.DependencyInjection` (`AddDockLayoutService`), or constructor wiring:
 
 ```csharp
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using AvalonDock.Core;
 using AvalonDock.Mvvm;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 
-public partial class MainViewModel : ObservableObject
+public class MainViewModel : INotifyPropertyChanged
 {
     private readonly IDockLayoutService _dockService;
     private readonly SideToggleManager _sideToggle;
+
+    public event PropertyChangedEventHandler? PropertyChanged;
 
     // Bind this property to ToggleDockingManager.DockLayout or DockingManager.DockLayout
     public IRootDock DockLayout => _dockService.Layout;
@@ -176,18 +167,18 @@ public partial class MainViewModel : ObservableObject
             });
     }
 
-    [RelayCommand]
-    private void TogglePrimarySideBar() => _sideToggle.Toggle(ToolboxSide.Left);
+    public void TogglePrimarySideBar() => _sideToggle.Toggle(ToolboxSide.Left);
 
-    [RelayCommand]
-    private void ToggleBottomPanel() => _sideToggle.Toggle(ToolboxSide.Bottom);
+    public void ToggleBottomPanel() => _sideToggle.Toggle(ToolboxSide.Bottom);
 
-    [RelayCommand]
-    private void ToggleSecondarySideBar() => _sideToggle.Toggle(ToolboxSide.Right);
+    public void ToggleSecondarySideBar() => _sideToggle.Toggle(ToolboxSide.Right);
+
+    protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 }
 ```
 
-*(If you are not using Dependency Injection, instantiate `new DockLayoutService(toolboxes)` and `new SideToggleManager(dockService)` directly.)*
+*(In Caliburn.Micro applications, `TogglePrimarySideBar`, `ToggleBottomPanel`, and `ToggleSecondarySideBar` bind directly via `cal:Message.Attach` or `x:Name` conventions with zero `ICommand` boilerplate — see [Caliburn.Micro Integration]({{ site.baseurl }}{% link guides/caliburn-micro.md %}).)*
 
 ### 4. Bind `DockLayout` in XAML
 
@@ -286,16 +277,16 @@ public class PanesStyleSelector : StyleSelector
 ```
 
 {: .important }
-**Bind `ContentId` to `Model.Id`:** `IDockable`, `DockableBase`, `ToolboxBase`, `ObservableDockableBase`, and `ObservableToolboxBase` name their unique identifier property **`Id`**, whereas WPF `LayoutItem` names its dependency property **`ContentId`**. Always write `<Setter Property="ContentId" Value="{Binding Model.Id}" />` (unless you define a custom `ContentId` property on your own view model) so layout serialization can match items accurately.
+**Bind `ContentId` to `Model.Id`:** `IDockable`, `DockableBase`, and `ToolboxBase` name their unique identifier property **`Id`**, whereas WPF `LayoutItem` names its dependency property **`ContentId`**. Always write `<Setter Property="ContentId" Value="{Binding Model.Id}" />` (unless you define a custom `ContentId` property on your own view model) so layout serialization can match items accurately.
 
 ---
 
 ## Classic Approach: `DocumentsSource` + `AnchorablesSource`
 
-Applications that manage raw `ObservableCollection<T>` properties without `IDockLayoutService` can continue binding `DocumentsSource` and `AnchorablesSource` directly on `DockingManager`:
+Applications that manage raw `ObservableCollection<T>` properties without `IDockLayoutService` can continue binding `DocumentsSource` and `AnchorablesSource` directly on `DockingManager` (for a Caliburn.Micro Mode-B reference, see `source/CaliburnDockTestApp`):
 
 {: .warning }
-**Going 100% FrameWorkless (`source/FrameWorklessMVVMTestApp`):** If you intentionally forgo `AvalonDock.Mvvm`, `CommunityToolkit.Mvvm`, and `Caliburn.Micro` altogether (strictly for bold engineers going frameworkless on raw `INotifyPropertyChanged` + `ICommand`, or when circumventing `Caliburn.Micro` for a low-level edge case), inspect `source/FrameWorklessMVVMTestApp/README.md` for the five required Mode-B synchronization seams: filtering `ActiveContent` (`ActiveDocumentConverter`), three-way active tab / `Open Documents` / dynamic `0..N` `_Window` single-checkmark menu sync (`DocumentActivationSynchronizer`), leaving `LayoutDocumentItem.CloseCommand` unset (`DocumentCloseSynchronizer`), setting `CanClose = false` on singleton tools, and syncing `ToolViewModel.IsVisible` in code (`AnchorableVisibilitySynchronizer`) rather than a local-value-shadowed `Visibility` style setter.
+**Going 100% FrameWorkless (`source/FrameWorklessMVVMTestApp`):** If you intentionally forgo `AvalonDock.Mvvm` and `Caliburn.Micro` altogether (strictly for bold engineers going frameworkless on raw `INotifyPropertyChanged` + `ICommand`, or when circumventing `Caliburn.Micro` for a low-level edge case), inspect `source/FrameWorklessMVVMTestApp/README.md` for the five required Mode-B synchronization seams: filtering `ActiveContent` (`ActiveDocumentConverter`), three-way active tab / `Open Documents` / dynamic `0..N` `_Window` single-checkmark menu sync (`DocumentActivationSynchronizer`), leaving `LayoutDocumentItem.CloseCommand` unset (`DocumentCloseSynchronizer`), setting `CanClose = false` on singleton tools, and syncing `ToolViewModel.IsVisible` in code (`AnchorableVisibilitySynchronizer`) rather than a local-value-shadowed `Visibility` style setter.
 
 ```csharp
 using AvalonDock.Mvvm;

@@ -1,23 +1,30 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using ToggleTestApp.ViewModels;
+using AvalonDockCodeApp.ViewModels;
 
-namespace ToggleTestApp.Views;
-
-public partial class SearchView : UserControl
+namespace AvalonDockCodeApp.Views
 {
-	public SearchView()
+	/// <summary>
+	/// Workspace search view paired with <see cref="SearchViewModel"/>.
+	/// </summary>
+	public partial class SearchView : UserControl
 	{
-		InitializeComponent();
-	}
-
-	private void OnMatchClick(object sender, MouseButtonEventArgs e)
-	{
-		if (sender is FrameworkElement fe && fe.DataContext is SearchMatch match
-			&& DataContext is SearchViewModel vm)
+		/// <summary>
+		/// Initializes a new instance of the <see cref="SearchView"/> class.
+		/// </summary>
+		public SearchView()
 		{
-			vm.OpenMatchCommand.Execute(match);
+			InitializeComponent();
+		}
+
+		private void OnMatchClick(object sender, MouseButtonEventArgs e)
+		{
+			if (sender is FrameworkElement { DataContext: SearchMatch match } &&
+				DataContext is SearchViewModel vm)
+			{
+				vm.OpenMatch(match);
+			}
 		}
 	}
 }

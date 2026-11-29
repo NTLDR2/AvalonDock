@@ -1,153 +1,194 @@
 using System;
+using System.Globalization;
 using System.IO;
+using System.Windows;
 using System.Windows.Media;
-using AvalonDock.Mvvm.CommunityToolkit;
-using CommunityToolkit.Mvvm.ComponentModel;
+using AvalonDockCodeApp.Boilerplate;
 
-namespace ToggleTestApp.ViewModels;
-
-public partial class EditorTabViewModel : ObservableDocument
+namespace AvalonDockCodeApp.ViewModels
 {
-	[ObservableProperty] private string _toolTip = string.Empty;
-
-	[ObservableProperty] private string _filePath = string.Empty;
-
-	[ObservableProperty] private string _content = string.Empty;
-
-	[ObservableProperty] private string _syntaxHighlighting = "Text";
-
-	[ObservableProperty] private ImageSource? _iconSource;
-
-	public string ContentId => Id;
-
-	public void LoadFile(string path)
+	/// <summary>
+	/// Document screen representing an open text/code file in the editor area.
+	/// </summary>
+	public sealed class EditorTabViewModel : DocumentScreen
 	{
-		FilePath = path;
-		Title = Path.GetFileName(path);
-		Id = path;
-		ToolTip = path;
-		IconSource = FileIconHelper.GetIconForExtension(Path.GetExtension(path));
-		SyntaxHighlighting = GetHighlightingForExtension(Path.GetExtension(path));
+		private string _filePath = string.Empty;
+		private string _content = string.Empty;
+		private string _syntaxHighlighting = "Text";
+		private ImageSource? _iconSource;
 
-		try
+		/// <summary>Gets or sets the full file path displayed in the editor header bar.</summary>
+		public string FilePath
 		{
-			if (IsBinaryFile(path))
+			get => _filePath;
+			set => Set(ref _filePath, value);
+		}
+
+		/// <summary>Gets or sets the text content loaded from disk.</summary>
+		public string Content
+		{
+			get => _content;
+			set => Set(ref _content, value);
+		}
+
+		/// <summary>Gets or sets the AvalonEdit syntax highlighting definition name.</summary>
+		public string SyntaxHighlighting
+		{
+			get => _syntaxHighlighting;
+			set => Set(ref _syntaxHighlighting, value);
+		}
+
+		/// <summary>Gets or sets the file-extension icon displayed in the document tab header.</summary>
+		public ImageSource? IconSource
+		{
+			get => _iconSource;
+			set => Set(ref _iconSource, value);
+		}
+
+		/// <summary>Gets the serialization content identifier (aliases <see cref="DockableScreen.Id"/>).</summary>
+		public string ContentId => Id;
+
+		/// <summary>Loads file metadata and text content from <paramref name="path"/>.</summary>
+		/// <param name="path">Full path to the file on disk.</param>
+		public void LoadFile(string path)
+		{
+			FilePath = path;
+			Title = Path.GetFileName(path);
+			Id = path;
+			ToolTip = path;
+			IconSource = FileIconHelper.GetIconForExtension(Path.GetExtension(path));
+			SyntaxHighlighting = GetHighlightingForExtension(Path.GetExtension(path));
+
+			try
 			{
-				Content = $"[Binary file — {new FileInfo(path).Length:N0} bytes]";
+				if (IsBinaryFile(path))
+				{
+					Content = $"[Binary file — {new FileInfo(path).Length:N0} bytes]";
+				}
+				else
+				{
+					Content = File.ReadAllText(path);
+				}
+
+				IsModified = false;
 			}
-			else
+			catch (Exception ex)
 			{
-				Content = File.ReadAllText(path);
+				Content = $"Error loading file: {ex.Message}";
 			}
-
-			IsModified = false;
 		}
-		catch (Exception ex)
-		{
-			Content = $"Error loading file: {ex.Message}";
-		}
-	}
 
-	private static bool IsBinaryFile(string path)
-	{
-		try
+		private static bool IsBinaryFile(string path)
 		{
-			var buffer = new byte[8192];
-			using var stream = File.OpenRead(path);
-			var bytesRead = stream.Read(buffer, 0, buffer.Length);
-			for (int i = 0; i < bytesRead; i++)
+			try
 			{
-				if (buffer[i] == 0) return true;
+				var buffer = new byte[8192];
+				using var stream = File.OpenRead(path);
+				var bytesRead = stream.Read(buffer, 0, buffer.Length);
+				for (int i = 0; i < bytesRead; i++)
+				{
+					if (buffer[i] == 0)
+					{
+						return true;
+					}
+				}
+
+				return false;
 			}
-
-			return false;
+			catch
+			{
+				return false;
+			}
 		}
-		catch
+
+		private static string GetHighlightingForExtension(string ext)
 		{
-			return false;
+			return ext.ToLowerInvariant() switch
+			{
+				".cs" => "C#",
+				".xml" or ".xaml" or ".csproj" or ".sln" or ".config" or ".props" => "XML",
+				".js" => "JavaScript",
+				".html" or ".htm" => "HTML",
+				".css" => "CSS",
+				".json" => "JSON",
+				".py" => "Python",
+				".md" => "MarkDown",
+				".sql" => "TSQL",
+				".cpp" or ".c" or ".h" => "C++",
+				_ => "Text"
+			};
 		}
 	}
 
-	private static string GetHighlightingForExtension(string ext)
+	/// <summary>
+	/// Provides frozen file-extension icons as <see cref="DrawingImage"/> instances for tab headers.
+	/// </summary>
+	public static class FileIconHelper
 	{
-		return ext.ToLowerInvariant() switch
+		/// <summary>Creates a frozen <see cref="ImageSource"/> glyph for a file extension.</summary>
+		/// <param name="ext">The file extension (including leading dot).</param>
+		/// <returns>A frozen <see cref="ImageSource"/>.</returns>
+		public static ImageSource? GetIconForExtension(string ext)
 		{
-			".cs" => "C#",
-			".xml" or ".xaml" or ".csproj" or ".sln" or ".config" or ".props" => "XML",
-			".js" => "JavaScript",
-			".html" or ".htm" => "HTML",
-			".css" => "CSS",
-			".json" => "JSON",
-			".py" => "Python",
-			".md" => "MarkDown",
-			".sql" => "TSQL",
-			".cpp" or ".c" or ".h" => "C++",
-			_ => "Text"
-		};
-	}
-}
+			var color = GetColorForExtension(ext);
+			var glyph = GetGlyphForExtension(ext);
+			return CreateTextIcon(glyph, color);
+		}
 
-/// <summary>
-/// Provides file extension icons as DrawingImage for MVVM binding to ImageSource.
-/// </summary>
-public static class FileIconHelper
-{
-	public static ImageSource? GetIconForExtension(string ext)
-	{
-		var color = GetColorForExtension(ext);
-		var glyph = GetGlyphForExtension(ext);
-		return CreateTextIcon(glyph, color);
-	}
-
-	private static ImageSource CreateTextIcon(string text, Color color)
-	{
-		var formatted = new FormattedText(
-			text,
-			System.Globalization.CultureInfo.InvariantCulture,
-			System.Windows.FlowDirection.LeftToRight,
-			new Typeface("Segoe MDL2 Assets"),
-			12,
-			new SolidColorBrush(color),
-			1.0);
-
-		var drawing = new GeometryDrawing(
-			new SolidColorBrush(color),
-			null,
-			formatted.BuildGeometry(new System.Windows.Point(0, 0)));
-
-		var image = new DrawingImage(drawing);
-		image.Freeze();
-		return image;
-	}
-
-	private static string GetGlyphForExtension(string ext)
-	{
-		return ext.ToLowerInvariant() switch
+		private static ImageSource CreateTextIcon(string text, Color color)
 		{
-			".cs" => "\uE943", // Code
-			".xaml" or ".xml" => "\uE9D5", // FileExplorer
-			".json" => "\uE9D5",
-			".csproj" or ".sln" or ".props" => "\uE90F", // Settings
-			".md" => "\uE8A5", // Document
-			".png" or ".jpg" or ".jpeg" or ".gif" or ".bmp" or ".ico" => "\uEB9F", // Photo
-			_ => "\uE8A5" // Document
-		};
-	}
+			var brush = new SolidColorBrush(color);
+			brush.Freeze();
 
-	private static Color GetColorForExtension(string ext)
-	{
-		return ext.ToLowerInvariant() switch
+			var formatted = new FormattedText(
+				text,
+				CultureInfo.InvariantCulture,
+				FlowDirection.LeftToRight,
+				new Typeface("Segoe MDL2 Assets"),
+				12,
+				brush,
+				1.0);
+
+			var geometry = formatted.BuildGeometry(new Point(0, 0));
+			geometry.Freeze();
+
+			var drawing = new GeometryDrawing(brush, null, geometry);
+			drawing.Freeze();
+
+			var image = new DrawingImage(drawing);
+			image.Freeze();
+			return image;
+		}
+
+		private static string GetGlyphForExtension(string ext)
 		{
-			".cs" => Color.FromRgb(0x6A, 0x9F, 0x55), // Green for C#
-			".xaml" => Color.FromRgb(0x56, 0x9C, 0xD6), // Blue for XAML
-			".xml" or ".config" => Color.FromRgb(0xD4, 0x9C, 0x56), // Orange for XML
-			".json" => Color.FromRgb(0xCE, 0x91, 0x78), // Salmon for JSON
-			".csproj" or ".sln" or ".props" => Color.FromRgb(0xB8, 0x86, 0xDB), // Purple for project
-			".md" => Color.FromRgb(0x56, 0x9C, 0xD6), // Blue for Markdown
-			".js" => Color.FromRgb(0xDC, 0xDC, 0x8B), // Yellow for JS
-			".css" => Color.FromRgb(0x56, 0x9C, 0xD6), // Blue for CSS
-			".html" or ".htm" => Color.FromRgb(0xD4, 0x6B, 0x56), // Red-ish for HTML
-			_ => Color.FromRgb(0xCC, 0xCC, 0xCC) // Gray default
-		};
+			return ext.ToLowerInvariant() switch
+			{
+				".cs" => "\uE943",
+				".xaml" or ".xml" => "\uE9D5",
+				".json" => "\uE9D5",
+				".csproj" or ".sln" or ".props" => "\uE90F",
+				".md" => "\uE8A5",
+				".png" or ".jpg" or ".jpeg" or ".gif" or ".bmp" or ".ico" => "\uEB9F",
+				_ => "\uE8A5"
+			};
+		}
+
+		private static Color GetColorForExtension(string ext)
+		{
+			return ext.ToLowerInvariant() switch
+			{
+				".cs" => Color.FromRgb(0x6A, 0x9F, 0x55),
+				".xaml" => Color.FromRgb(0x56, 0x9C, 0xD6),
+				".xml" or ".config" => Color.FromRgb(0xD4, 0x9C, 0x56),
+				".json" => Color.FromRgb(0xCE, 0x91, 0x78),
+				".csproj" or ".sln" or ".props" => Color.FromRgb(0xB8, 0x86, 0xDB),
+				".md" => Color.FromRgb(0x56, 0x9C, 0xD6),
+				".js" => Color.FromRgb(0xDC, 0xDC, 0x8B),
+				".css" => Color.FromRgb(0x56, 0x9C, 0xD6),
+				".html" or ".htm" => Color.FromRgb(0xD4, 0x6B, 0x56),
+				_ => Color.FromRgb(0xCC, 0xCC, 0xCC)
+			};
+		}
 	}
 }

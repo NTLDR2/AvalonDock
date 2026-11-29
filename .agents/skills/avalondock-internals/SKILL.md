@@ -119,7 +119,7 @@ AvalonDock v5 supports two MVVM binding modes on `DockingManager` (and `ToggleDo
 1. **6 Zones Mapped onto 2 Vertical Sidebars (`SetupToggleDockButtonBars`):**
    - Collapses classic `LeftSidePanel`, `RightSidePanel`, `TopSidePanel`, and `BottomSidePanel`.
    - Calls `AutoHideAllDockedAnchorables()` (`ToggleSingleAutoHide()`) to gather all non-floating anchorables onto `Layout.LeftSide`, `RightSide`, and `BottomSide`.
-   - Creates 6 `ToggleDockButtonBar` controls with stable UI Automation IDs (`ToggleDockBar_LeftTop`, `ToggleDockBar_LeftBottom`, `ToggleDockBar_RightTop`, `ToggleDockBar_RightBottom`, `ToggleDockBar_BottomLeft`, `ToggleDockBar_BottomRight`).
+   - Creates 6 `ToggleDockButtonBar` controls with stable UI Automation IDs (`ToggleDockBar_LeftTop`, `ToggleDockBar_LeftBottom`, `ToggleDockBar_RightTop`, `ToggleDockBar_RightBottom`, `ToggleDockBar_BottomLeft`, `ToggleDockBar_BottomRight`). Because `ItemsControl.OnCreateAutomationPeer()` returns `null` on `.NET Framework 4.8`, `ToggleDockButtonBar` overrides `OnCreateAutomationPeer()` (`ItemsControlAutomationPeer` + `ItemAutomationPeer` exposing `AutomationControlType.DataItem` and forwarding `PatternInterface.Toggle` to `ToggleDockButton`) so UIA3 / FlaUI and screen readers discover both bar `AutomationId`s and button titles on `net48`.
    - Injects two `DockPanel` rails (`_injectedLeftDockPanel` at column `0` and `_injectedRightDockPanel` at column `2`, `RowSpan = 3`) directly into the `DockingManager` template root `Grid`:
      - **Left Rail:** `[LeftTop]` → separator → `[LeftBottom]` → `Hidden Panels (⋯)` button → `[BottomLeft]` (docked bottom).
      - **Right Rail:** `[RightTop]` → separator → `[RightBottom]` → `[BottomRight]` (docked bottom).
